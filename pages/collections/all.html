@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="Browse Double Dot clothing by fit and design theme."
+    >
+    <title>Collections | Double Dot</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/pages/collections.css">
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <div id="site-header"></div>
+
+      <main id="main-content" tabindex="-1">
+        <div id="collection-page" data-page="collection">
+          <section class="collection-hero" aria-labelledby="collection-title">
+            <div class="collection-hero__inner">
+              <p class="collection-hero__eyebrow">Explore Double Dot</p>
+              <h1 class="collection-hero__title" id="collection-title">
+                All Collections
+              </h1>
+              <p class="collection-hero__description">
+                Clean lines, draped sculptural tops, oversized graphic canvases, and tailored pleats.
+              </p>
+            </div>
+          </section>
+
+          <section class="collection-content" aria-label="Browse products">
+            <div class="collection-filter-bar">
+              <div
+                class="collection-filter-group"
+                role="group"
+                aria-label="Filter by fit"
+              >
+                <button
+                  class="collection-filter is-active"
+                  type="button"
+                  data-filter-group="fit"
+                  data-filter-value="all"
+                  aria-pressed="true"
+                >
+                  All Styles
+                </button>
+
+                <button
+                  class="collection-filter"
+                  type="button"
+                  data-filter-group="fit"
+                  data-filter-value="everyday"
+                  aria-pressed="false"
+                >
+                  Everyday Fits
+                </button>
+
+                <button
+                  class="collection-filter"
+                  type="button"
+                  data-filter-group="fit"
+                  data-filter-value="oversized"
+                  aria-pressed="false"
+                >
+                  Oversized Fits
+                </button>
+
+                <button
+                  class="collection-filter"
+                  type="button"
+                  data-filter-group="fit"
+                  data-filter-value="relaxed"
+                  aria-pressed="false"
+                >
+                  Relaxed Fits
+                </button>
+              </div>
+
+              <div
+                class="collection-filter-group collection-filter-group--theme"
+                role="group"
+                aria-label="Filter by theme"
+              >
+                <span class="collection-filter-group__label">Theme:</span>
+
+                <button
+                  class="collection-filter is-active"
+                  type="button"
+                  data-filter-group="theme"
+                  data-filter-value="all"
+                  aria-pressed="true"
+                >
+                  All
+                </button>
+
+                <button
+                  class="collection-filter"
+                  type="button"
+                  data-filter-group="theme"
+                  data-filter-value="retro"
+                  aria-pressed="false"
+                >
+                  Retro
+                </button>
+
+                <button
+                  class="collection-filter"
+                  type="button"
+                  data-filter-group="theme"
+                  data-filter-value="graphic"
+                  aria-pressed="false"
+                >
+                  Graphic
+                </button>
+
+                <button
+                  class="collection-filter"
+                  type="button"
+                  data-filter-group="theme"
+                  data-filter-value="minimalism"
+                  aria-pressed="false"
+                >
+                  Minimalism
+                </button>
+
+                <button
+                  class="collection-filter"
+                  type="button"
+                  data-filter-group="theme"
+                  data-filter-value="tattoo"
+                  aria-pressed="false"
+                >
+                  Tattoo
+                </button>
+
+                <button
+                  class="collection-filter"
+                  type="button"
+                  data-filter-group="theme"
+                  data-filter-value="typography"
+                  aria-pressed="false"
+                >
+                  Typography
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="collection-product-grid"
+              data-collection-grid
+              aria-live="polite"
+              aria-label="Collection products"
+            ></div>
+
+            <p
+              class="visually-hidden"
+              data-collection-status
+              role="status"
+              aria-live="polite"
+            ></p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script defer src="../../js/navigation.js"></script>
+    <script type="module" src="../../js/footer.js"></script>
+    <script type="module" src="../../js/pages/collections.js"></script>
+  </body>
+</html>

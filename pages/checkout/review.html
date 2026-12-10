@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Choose how to pay for your Double Dot order.">
+    <title>Payment Method | Double Dot</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/pages/review.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <div id="site-header"></div>
+      <main id="main-content" tabindex="-1">
+        <div class="review-page" data-page="order-review" aria-busy="true">
+          <header class="review-heading">
+            <p class="review-heading__eyebrow">Payment</p>
+            <h1 class="review-heading__title">Payment Method</h1>
+            <p class="review-heading__description">Select a payment method to finish your checkout.</p>
+          </header>
+
+          <p class="review-message" data-review-message role="status" aria-live="polite">Loading payment options…</p>
+          <div class="review-empty" data-review-empty hidden>
+            <h2>Your bag is empty</h2>
+            <p>Add something to your bag before continuing.</p>
+            <a href="../collections/all.html">Continue shopping</a>
+          </div>
+
+          <form class="payment-layout" data-review-content hidden>
+            <fieldset class="payment-methods">
+              <legend>Choose a payment option</legend>
+              <label class="payment-method">
+                <input type="radio" name="payment-method" value="upi" required>
+                <span><strong>UPI</strong><small>Pay via UPI apps</small></span>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="payment-method" value="card" required>
+                <span><strong>Credit / Debit Card</strong></span>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="payment-method" value="net-banking" required>
+                <span><strong>Net Banking</strong></span>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="payment-method" value="wallet" required>
+                <span><strong>Wallets</strong></span>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="payment-method" value="cash-on-delivery" required>
+                <span><strong>Cash On Delivery</strong><small>Pay when you receive your order</small></span>
+              </label>
+            </fieldset>
+
+            <section class="payment-qr" aria-label="UPI QR code">
+              <p class="payment-qr__total">Order total <strong data-review-total>—</strong></p>
+              <img src="../../assets/images/rectangle-99-3894.png" alt="Preview QR code for payment">
+              <button class="review-summary__button" type="submit" data-review-place-order>Save Address</button>
+              <p class="payment-qr__note">Payment is shown as a frontend preview.</p>
+            </section>
+          </form>
+          <a class="payment-back" href="checkout.html">Back to shipping address</a>
+        </div>
+      </main>
+    </div>
+    <div id="site-footer"></div>
+    <script defer src="../../js/pages/review.js"></script>
+    <script defer src="../../js/navigation.js"></script>
+    <script type="module" src="../../js/footer.js"></script>
+  </body>
+</html>

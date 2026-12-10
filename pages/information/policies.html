@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Policies | Double Dot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    .policies-page {
+      width: min(1325px, 85.5vw);
+      min-height: 1240px;
+      margin: 0 auto;
+      padding: 84px 0 72px;
+      color: #111;
+      font-family: "Raleway", Arial, sans-serif;
+    }
+
+    .policies-page *,
+    .policies-page *::before,
+    .policies-page *::after {
+      box-sizing: border-box;
+    }
+
+    .policies-page__heading {
+      margin: 0;
+      padding: 0 0 24px;
+      border-bottom: 1px solid #e8e8e8;
+      color: #c19b62;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 62px;
+      letter-spacing: 0.83px;
+    }
+
+    .policies-page__layout {
+      display: grid;
+      grid-template-columns: 20% 72%;
+      column-gap: 6.6%;
+      align-items: start;
+      padding-top: 23px;
+    }
+
+    .policies-page__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .policies-page__nav a {
+      display: flex;
+      min-height: 53px;
+      align-items: center;
+      padding: 10px 20px;
+      border: 1px solid #ebd9a8;
+      border-radius: 8px;
+      color: #444;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: background-color 160ms ease;
+    }
+
+    .policies-page__nav a:hover,
+    .policies-page__nav a[aria-current="page"] {
+      background: #fdfaf0;
+    }
+
+    .policies-page__nav a:focus-visible {
+      outline: 2px solid #c19b62;
+      outline-offset: 3px;
+    }
+
+    .policies-page__content {
+      min-width: 0;
+    }
+
+    .policies-page__item {
+      margin: 0;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .policies-page__item summary {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      padding: 16px 0;
+      color: #111;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 21px;
+      list-style: none;
+    }
+
+    .policies-page__item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .policies-page__body {
+      padding: 0 0 20px;
+      color: #555;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24.32px;
+      letter-spacing: 0.8px;
+    }
+
+    .policies-page__body p {
+      margin: 0;
+    }
+
+    .policies-page__email {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (max-width: 760px) {
+      .policies-page {
+        width: auto;
+        min-height: 0;
+        margin: 0 24px;
+        padding: 48px 0 64px;
+      }
+
+      .policies-page__heading {
+        padding-bottom: 18px;
+        font-size: 34px;
+        line-height: 1.25;
+      }
+
+      .policies-page__layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 24px;
+      }
+
+      .policies-page__nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .policies-page__nav a {
+        min-height: 48px;
+        padding: 9px 12px;
+        font-size: 16px;
+      }
+
+      .policies-page__item summary {
+        min-height: 52px;
+      }
+
+      .policies-page__body {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .policies-page__nav {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-shell">
+    <div id="site-header"></div>
+
+    <main id="main-content" tabindex="-1">
+      <section class="policies-page" aria-labelledby="policies-title">
+        <h1 class="policies-page__heading" id="policies-title">Policies</h1>
+
+        <div class="policies-page__layout">
+          <nav class="policies-page__nav" aria-label="Policies">
+            <a href="policies.html" aria-current="page">Privacy &amp; policies</a>
+            <a href="returns.html">Exchange &amp; return</a>
+            <a href="terms.html">T&amp;C</a>
+          </nav>
+
+          <div class="policies-page__content">
+            <details class="policies-page__item" open>
+              <summary>Information We Collect</summary>
+              <div class="policies-page__body">
+                <p>We may collect your name, email address, phone number, shipping address, order details, payment information, and website browsing data.</p>
+              </div>
+            </details>
+
+            <details class="policies-page__item" open>
+              <summary>How We Use Your Information</summary>
+              <div class="policies-page__body">
+                <p>We use your information to process orders, arrange deliveries, manage returns, provide customer support, and improve your shopping experience.</p>
+              </div>
+            </details>
+
+            <details class="policies-page__item" open>
+              <summary>Payments &amp; Security</summary>
+              <div class="policies-page__body">
+                <p>Payments are processed through secure third-party payment providers. We take reasonable steps to protect your personal information from unauthorised access or misuse.</p>
+              </div>
+            </details>
+
+            <details class="policies-page__item" open>
+              <summary>Cookies</summary>
+              <div class="policies-page__body">
+                <p>Our website uses cookies to remember preferences, maintain your shopping bag, and improve website performance. You can manage cookies through your browser settings.</p>
+              </div>
+            </details>
+
+            <details class="policies-page__item" open>
+              <summary>Sharing Information</summary>
+              <div class="policies-page__body">
+                <p>We do not sell your personal information. We share necessary details only with trusted payment, delivery, and website service providers or when required by law.</p>
+              </div>
+            </details>
+
+            <details class="policies-page__item" open>
+              <summary>Your Rights</summary>
+              <div class="policies-page__body">
+                <p>You may request access to, correction of, or deletion of your personal information, subject to applicable law. You can unsubscribe from promotional emails at any time.</p>
+              </div>
+            </details>
+
+            <details class="policies-page__item" open>
+              <summary>Third-Party Links</summary>
+              <div class="policies-page__body">
+                <p>Our website may contain links to external websites. We are not responsible for their privacy practices.</p>
+              </div>
+            </details>
+
+            <details class="policies-page__item" open>
+              <summary>Policy Updates</summary>
+              <div class="policies-page__body">
+                <p>We may update this policy when our practices or legal requirements change. Updates will be published on this page.</p>
+              </div>
+            </details>
+
+            <details class="policies-page__item" open>
+              <summary>Contact Us</summary>
+              <div class="policies-page__body">
+                <p>For privacy-related questions, contact us at:</p>
+                <p>Email: <span class="policies-page__email">hello@dubledot.com</span></p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="site-footer"></div>
+
+  <script type="module" src="../../js/footer.js"></script>
+  <script type="module" src="../../js/navigation.js"></script>
+</body>
+</html>

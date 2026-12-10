@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Double Dot Header</title>
+  <link rel="stylesheet" href="../css/pages/header.css">
+</head>
+
+<body>
+  <header class="site-header" data-site-header>
+    <div class="site-header__inner">
+      <div class="site-header__brand">
+        <button class="site-header__menu-button" type="button" aria-label="Open menu" aria-expanded="false"
+          data-header-action="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a class="site-header__logo" href="#/" aria-label="Double Dot home">
+          <img src="../assets/images/Logo.png" alt="Double Dot">
+        </a>
+      </div>
+
+      <nav class="site-header__nav" aria-label="Main navigation">
+        <a href="#/" data-header-scroll="new-arrivals">New Arrival</a>
+        <a href="#/" data-header-scroll="categories">Categories</a>
+        <a href="pages/collections/all.html?audience=men">Men</a>
+        <a href="pages/collections/all.html?audience=women">Women</a>
+        <a href="pages/information/contact.html">Contact us</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="site-header__icon-button" type="button" aria-label="Search" data-header-action="search">
+          <img src="../assets/icons/search-icon.svg" alt="">
+
+        </button>
+
+        <a class="site-header__icon-button" href="pages/account/profile.html" aria-label="My account">
+          <img src="../assets/icons/profile-icon.svg" alt="">
+
+        </a>
+
+        <button class="site-header__bag" type="button" aria-label="Open shopping bag" data-header-action="cart">
+          <img src="../assets/icons/paper-bag-75.svg" alt="">
+          <span data-cart-count>(0)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+</body>
+
+</html>

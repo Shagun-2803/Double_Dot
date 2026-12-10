@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Help &amp; Support | Double Dot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    .support-page {
+      width: min(1325px, 85.5vw);
+      min-height: 641px;
+      margin: 0 auto;
+      padding: 84px 0 64px;
+      color: #111;
+      font-family: "Raleway", Arial, sans-serif;
+    }
+
+    .support-page *,
+    .support-page *::before,
+    .support-page *::after {
+      box-sizing: border-box;
+    }
+
+    .support-page__heading {
+      margin: 0;
+      padding: 0 0 24px;
+      border-bottom: 1px solid #e8e8e8;
+      color: #c19b62;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 62px;
+      letter-spacing: 0.83px;
+    }
+
+    .support-page__layout {
+      display: grid;
+      grid-template-columns: 20% 34% 34%;
+      align-items: start;
+      padding-top: 23px;
+    }
+
+    .support-page__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .support-page__nav a {
+      display: flex;
+      min-height: 53px;
+      align-items: center;
+      padding: 10px 20px;
+      border: 1px solid #ebd9a8;
+      border-radius: 8px;
+      color: #444;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: background-color 160ms ease;
+    }
+
+    .support-page__nav a:hover,
+    .support-page__nav a[aria-current="page"] {
+      background: #fdfaf0;
+    }
+
+    .support-page__nav a:focus-visible {
+      outline: 2px solid #c19b62;
+      outline-offset: 3px;
+    }
+
+    .support-page__section {
+      min-width: 0;
+    }
+
+    .support-page__section--office {
+      margin-left: 3%;
+    }
+
+    .support-page__section--care {
+      margin-left: 22%;
+    }
+
+    .support-page__section h2 {
+      margin: 0 0 12px;
+      color: #111;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 29px;
+      letter-spacing: 1.2px;
+    }
+
+    .support-page__card {
+      min-height: 139px;
+      padding: 18px 22px;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      background: #f3f3f3;
+      color: #555;
+      font-size: 19px;
+      line-height: 1.5;
+      letter-spacing: 0.4px;
+    }
+
+    .support-page__card--office {
+      min-height: 208px;
+    }
+
+    .support-page__address,
+    .support-page__hours,
+    .support-page__care-details p {
+      margin: 0;
+    }
+
+    .support-page__hours {
+      margin-top: 12px;
+    }
+
+    .support-page__hours strong,
+    .support-page__care-details strong {
+      font-weight: 600;
+    }
+
+    .support-page__care-details {
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .support-page {
+        width: auto;
+        min-height: 0;
+        margin: 0 24px;
+        padding: 48px 0 64px;
+      }
+
+      .support-page__heading {
+        padding-bottom: 18px;
+        font-size: 34px;
+        line-height: 1.25;
+      }
+
+      .support-page__layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-top: 24px;
+      }
+
+      .support-page__nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .support-page__nav a {
+        min-height: 48px;
+        padding: 9px 12px;
+        font-size: 16px;
+      }
+
+      .support-page__section--office,
+      .support-page__section--care {
+        margin-left: 0;
+      }
+
+      .support-page__card,
+      .support-page__card--office {
+        min-height: 0;
+        padding: 18px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .support-page__nav {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-shell">
+    <div id="site-header"></div>
+
+    <main id="main-content" tabindex="-1">
+      <section class="support-page" aria-labelledby="support-page-title">
+        <h1 class="support-page__heading" id="support-page-title">My Account</h1>
+
+        <div class="support-page__layout">
+          <nav class="support-page__nav" aria-label="My account">
+            <a href="../account/profile.html">Profile</a>
+            <a href="../account/wishlist.html">Wishlist</a>
+            <a href="../account/orders.html">My orders</a>
+            <a href="../account/tracking.html">Track orders</a>
+            <a href="support.html" aria-current="page">Help &amp; support</a>
+          </nav>
+
+          <section class="support-page__section support-page__section--office" aria-labelledby="support-office-title">
+            <h2 id="support-office-title">Our Office</h2>
+            <div class="support-page__card support-page__card--office">
+              <p class="support-page__address">
+                Dhruvadarshan society, S10, Sector No. 26, Pradhikaran, Nigdi, Pimpri-Chinchwad, 411044, Maharashtra, India
+              </p>
+              <p class="support-page__hours">
+                <strong>Monday – Saturday:</strong> 10:30 AM – 7:30 PM<br>
+                <strong>Sunday:</strong> Closed
+              </p>
+            </div>
+          </section>
+
+          <section class="support-page__section support-page__section--care" aria-labelledby="support-care-title">
+            <h2 id="support-care-title">Customer Care</h2>
+            <div class="support-page__card">
+              <div class="support-page__care-details">
+                <p><strong>Client Care:</strong> concierge@doubledots.in</p>
+                <p><strong>WhatsApp:</strong> +91 84920 16800</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="site-footer"></div>
+
+  <script type="module" src="../../js/footer.js"></script>
+  <script type="module" src="../../js/navigation.js"></script>
+</body>
+</html>

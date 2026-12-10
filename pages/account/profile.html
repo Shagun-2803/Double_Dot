@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="View and manage your Double Dot contact details and address."
+    >
+    <title>My Account | Double Dot</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/pages/profile.css">
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <div id="site-header"></div>
+
+      <main id="main-content" tabindex="-1">
+        <div class="profile-page" data-page="profile">
+          <header class="profile-heading">
+            <h1>My Account</h1>
+          </header>
+
+          <div class="profile-layout">
+            <nav class="profile-nav" aria-label="Account pages">
+              <a href="profile.html" aria-current="page">Profile</a>
+              <a href="wishlist.html">Wishlist</a>
+              <a href="orders.html">My orders</a>
+              <a href="tracking.html">Track orders</a>
+              <a href="../information/support.html">Help &amp; support</a>
+            </nav>
+
+            <section class="profile-content" aria-label="Profile details">
+              <section
+                class="profile-details"
+                data-profile-details
+                aria-labelledby="profile-details-title"
+              >
+                <div class="profile-details__heading">
+                  <h2 id="profile-details-title">Details</h2>
+                  <button
+                    class="profile-details__edit"
+                    type="button"
+                    data-profile-edit
+                    aria-label="Edit profile details"
+                    aria-controls="profile-form"
+                  >
+                    <img src="../../assets/images/image-60-4117.png" alt="">
+                  </button>
+                </div>
+
+                <div class="profile-details__card">
+                  <div class="profile-details__top">
+                    <p class="profile-details__name" data-profile-name></p>
+                    <p class="profile-details__mobile" data-profile-mobile></p>
+                  </div>
+
+                  <p class="profile-details__email" data-profile-email></p>
+                  <p class="profile-details__address" data-profile-address></p>
+                </div>
+              </section>
+
+              <form
+                class="profile-form"
+                id="profile-form"
+                data-profile-form
+                hidden
+              >
+                <section
+                  class="profile-form__section"
+                  aria-labelledby="profile-contact-title"
+                >
+                  <h2 id="profile-contact-title">Contact Details</h2>
+
+                  <div class="profile-form__grid">
+                    <label class="profile-field">
+                      <span>Name <strong aria-hidden="true">*</strong></span>
+                      <input
+                        name="fullName"
+                        type="text"
+                        autocomplete="name"
+                        required
+                      >
+                    </label>
+
+                    <label class="profile-field">
+                      <span>
+                        Mobile No. <strong aria-hidden="true">*</strong>
+                      </span>
+                      <input
+                        name="mobile"
+                        type="tel"
+                        autocomplete="tel"
+                        inputmode="tel"
+                        required
+                      >
+                    </label>
+
+                    <label class="profile-field profile-field--wide">
+                      <span>
+                        Email ID <strong aria-hidden="true">*</strong>
+                      </span>
+                      <input
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                      >
+                    </label>
+
+                    <label class="profile-field">
+                      <span>
+                        Gender <strong aria-hidden="true">*</strong>
+                      </span>
+                      <select name="gender" required>
+                        <option value="" selected disabled>Select</option>
+                        <option value="woman">Woman</option>
+                        <option value="man">Man</option>
+                        <option value="non-binary">Non-binary</option>
+                        <option value="prefer-not-to-say">
+                          Prefer not to say
+                        </option>
+                      </select>
+                    </label>
+                  </div>
+                </section>
+
+                <section
+                  class="profile-form__section"
+                  aria-labelledby="profile-address-title"
+                >
+                  <h2 id="profile-address-title">Address</h2>
+
+                  <div class="profile-form__grid">
+                    <label class="profile-field">
+                      <span>House/Flat no, Floor, Tower/Block (Line 1)</span>
+                      <input
+                        name="addressLine1"
+                        type="text"
+                        autocomplete="address-line1"
+                      >
+                    </label>
+
+                    <label class="profile-field">
+                      <span>House/Flat no, Floor, Tower/Block (Line 2)</span>
+                      <input
+                        name="addressLine2"
+                        type="text"
+                        autocomplete="address-line2"
+                      >
+                    </label>
+
+                    <label class="profile-field">
+                      <span>Locality / Town</span>
+                      <input
+                        name="locality"
+                        type="text"
+                        autocomplete="address-level3"
+                      >
+                    </label>
+
+                    <label class="profile-field">
+                      <span>
+                        Pincode <strong aria-hidden="true">*</strong>
+                      </span>
+                      <input
+                        name="pincode"
+                        type="text"
+                        autocomplete="postal-code"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        required
+                      >
+                    </label>
+
+                    <label class="profile-field">
+                      <span>City <strong aria-hidden="true">*</strong></span>
+                      <input
+                        name="city"
+                        type="text"
+                        autocomplete="address-level2"
+                        readonly
+                        required
+                      >
+                    </label>
+
+                    <label class="profile-field">
+                      <span>State <strong aria-hidden="true">*</strong></span>
+                      <input
+                        name="state"
+                        type="text"
+                        autocomplete="address-level1"
+                        readonly
+                        required
+                      >
+                    </label>
+                  </div>
+                </section>
+
+                <fieldset class="profile-address-type">
+                  <legend>Address Type</legend>
+
+                  <label>
+                    <input type="radio" name="addressType" value="Home" checked>
+                    <span>Home</span>
+                  </label>
+
+                  <label>
+                    <input type="radio" name="addressType" value="Office">
+                    <span>Office</span>
+                  </label>
+
+                  <label>
+                    <input type="radio" name="addressType" value="Others">
+                    <span>Others</span>
+                  </label>
+                </fieldset>
+
+                <div class="profile-form__actions">
+                  <label class="profile-default-address">
+                    <input name="defaultAddress" type="checkbox">
+                    <span>Make this my default address</span>
+                  </label>
+
+                  <div class="profile-form__buttons">
+                    <button
+                      class="profile-form__cancel"
+                      type="button"
+                      data-profile-cancel
+                    >
+                      Cancel
+                    </button>
+                    <button type="submit">Save address</button>
+                  </div>
+                </div>
+
+                <p
+                  class="profile-form__message"
+                  data-profile-message
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </form>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script defer src="../../js/pages/profile.js"></script>
+    <script defer src="../../js/navigation.js"></script>
+    <script type="module" src="../../js/footer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="View and manage your saved Double Dot products."
+    >
+    <title>My Wishlist | Double Dot</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/pages/profile.css">
+    <link rel="stylesheet" href="../../css/pages/wishlist.css">
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <div id="site-header"></div>
+
+      <main id="main-content" tabindex="-1">
+        <div class="profile-page wishlist-page" data-page="wishlist">
+          <header class="profile-heading">
+            <h1>My Account</h1>
+          </header>
+
+          <div class="profile-layout">
+            <nav class="profile-nav" aria-label="Account pages">
+              <a href="profile.html">Profile</a>
+              <a href="wishlist.html" aria-current="page">Wishlist</a>
+              <a href="orders.html">My orders</a>
+              <a href="tracking.html">Track orders</a>
+              <a href="../information/support.html">Help &amp; support</a>
+            </nav>
+
+            <section class="profile-content wishlist-content" aria-labelledby="wishlist-title">
+              <div class="wishlist-heading">
+                <div>
+                  <h2 id="wishlist-title">My Wishlist</h2>
+                  <p data-wishlist-count>Saved items</p>
+                </div>
+              </div>
+
+              <p
+                class="wishlist-status"
+                data-wishlist-status
+                role="status"
+                aria-live="polite"
+              ></p>
+
+              <div class="wishlist-empty" data-wishlist-empty hidden>
+                <h3>Your wishlist is empty</h3>
+                <p>Save the pieces you love and find them here whenever you’re ready.</p>
+                <a href="../collections/all.html">Explore the collection</a>
+              </div>
+
+              <div
+                class="wishlist-grid"
+                data-wishlist-grid
+                aria-label="Saved products"
+              ></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script defer src="../../js/pages/wishlist.js"></script>
+    <script defer src="../../js/navigation.js"></script>
+    <script type="module" src="../../js/footer.js"></script>
+  </body>
+</html>

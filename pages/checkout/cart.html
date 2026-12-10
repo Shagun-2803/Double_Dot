@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="Review the items in your Double Dot shopping bag."
+    >
+    <title>Your Shopping Bag | Double Dot</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/pages/cart.css">
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <div id="site-header"></div>
+
+      <main id="main-content" tabindex="-1">
+        <div class="cart-page" data-page="cart">
+          <section class="cart-hero" aria-labelledby="cart-title">
+            <div class="cart-hero__heading">
+              <p class="cart-hero__eyebrow">Checkout Review</p>
+              <h1 class="cart-hero__title" id="cart-title">
+                Your Shopping Bag
+              </h1>
+            </div>
+
+            <aside class="cart-shipping" aria-label="Free shipping offer">
+              <p>
+                Add items above ₹1,999 to unlock Free Express Shipping across
+                India.
+              </p>
+              <p class="cart-shipping__eligibility">
+                Eligible on orders &gt; ₹1,999
+              </p>
+            </aside>
+
+            <div class="cart-empty" data-cart-empty>
+              <div class="cart-empty__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16 22h32l3 32H13l3-32Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M23 25v-5a9 9 0 0 1 18 0v5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+
+              <h2 class="cart-empty__title">Your Shopping Bag is Empty</h2>
+
+              <p class="cart-empty__message">
+                Explore our architectural cuts, minimal t-shirts, and<br>
+                structured overshirts.
+              </p>
+
+              <nav class="cart-empty__actions" aria-label="Shop collections">
+                <a
+                  class="cart-empty__button cart-empty__button--primary"
+                  href="../collections/all.html?audience=men"
+                >
+                  Shop Men
+                </a>
+                <a
+                  class="cart-empty__button cart-empty__button--secondary"
+                  href="../collections/all.html?audience=women"
+                >
+                  Shop Women
+                </a>
+              </nav>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div id="site-footer"></div>
+    <script defer src="../../js/pages/cart.js"></script>
+    <script defer src="../../js/navigation.js"></script>
+    <script type="module" src="../../js/footer.js"></script>
+  </body>
+</html>

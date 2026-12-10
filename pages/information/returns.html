@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Exchange &amp; Return | Double Dot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    .returns-page {
+      width: min(1325px, 85.5vw);
+      min-height: 1150px;
+      margin: 0 auto;
+      padding: 84px 0 72px;
+      color: #111;
+      font-family: "Raleway", Arial, sans-serif;
+    }
+
+    .returns-page *,
+    .returns-page *::before,
+    .returns-page *::after {
+      box-sizing: border-box;
+    }
+
+    .returns-page__heading {
+      margin: 0;
+      padding: 0 0 24px;
+      border-bottom: 1px solid #e8e8e8;
+      color: #c19b62;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 62px;
+      letter-spacing: 0.83px;
+    }
+
+    .returns-page__layout {
+      display: grid;
+      grid-template-columns: 20% 72%;
+      column-gap: 6.6%;
+      align-items: start;
+      padding-top: 23px;
+    }
+
+    .returns-page__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .returns-page__nav a {
+      display: flex;
+      min-height: 53px;
+      align-items: center;
+      padding: 10px 20px;
+      border: 1px solid #ebd9a8;
+      border-radius: 8px;
+      color: #444;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: background-color 160ms ease;
+    }
+
+    .returns-page__nav a:hover,
+    .returns-page__nav a[aria-current="page"] {
+      background: #fdfaf0;
+    }
+
+    .returns-page__nav a:focus-visible {
+      outline: 2px solid #c19b62;
+      outline-offset: 3px;
+    }
+
+    .returns-page__content {
+      min-width: 0;
+    }
+
+    .returns-page__item {
+      margin: 0;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .returns-page__item summary {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      padding: 16px 0;
+      color: #111;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 21px;
+      list-style: none;
+    }
+
+    .returns-page__item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .returns-page__body {
+      padding: 0 0 20px;
+      color: #555;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24.32px;
+      letter-spacing: 0.8px;
+    }
+
+    .returns-page__body p {
+      margin: 0;
+    }
+
+    .returns-page__email {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (max-width: 760px) {
+      .returns-page {
+        width: auto;
+        min-height: 0;
+        margin: 0 24px;
+        padding: 48px 0 64px;
+      }
+
+      .returns-page__heading {
+        padding-bottom: 18px;
+        font-size: 34px;
+        line-height: 1.25;
+      }
+
+      .returns-page__layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 24px;
+      }
+
+      .returns-page__nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .returns-page__nav a {
+        min-height: 48px;
+        padding: 9px 12px;
+        font-size: 16px;
+      }
+
+      .returns-page__item summary {
+        min-height: 52px;
+      }
+
+      .returns-page__body {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .returns-page__nav {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-shell">
+    <div id="site-header"></div>
+
+    <main id="main-content" tabindex="-1">
+      <section class="returns-page" aria-labelledby="returns-title">
+        <h1 class="returns-page__heading" id="returns-title">Policies</h1>
+
+        <div class="returns-page__layout">
+          <nav class="returns-page__nav" aria-label="Policies">
+            <a href="policies.html">Privacy &amp; policies</a>
+            <a href="returns.html" aria-current="page">Exchange &amp; return</a>
+            <a href="terms.html">T&amp;C</a>
+          </nav>
+
+          <div class="returns-page__content">
+            <details class="returns-page__item" open>
+              <summary>Return Eligibility</summary>
+              <div class="returns-page__body">
+                <p>Products can be returned within 7 days of delivery, provided they are unused, unworn, unwashed, and returned with their original tags and packaging.</p>
+              </div>
+            </details>
+
+            <details class="returns-page__item" open>
+              <summary>Exchanges</summary>
+              <div class="returns-page__body">
+                <p>Need a different size? You can request an exchange within 7 days of delivery, subject to product availability.</p>
+              </div>
+            </details>
+
+            <details class="returns-page__item" open>
+              <summary>Non-Returnable Items</summary>
+              <div class="returns-page__body">
+                <p>Products that are worn, washed, damaged after delivery, or missing original tags may not be eligible for return or exchange.</p>
+              </div>
+            </details>
+
+            <details class="returns-page__item" open>
+              <summary>Refunds</summary>
+              <div class="returns-page__body">
+                <p>Once your return is received and inspected, eligible refunds will be processed to your original payment method. Processing time may vary depending on your payment provider.</p>
+              </div>
+            </details>
+
+            <details class="returns-page__item" open>
+              <summary>How to Request a Return</summary>
+              <div class="returns-page__body">
+                <p>Contact us with your order number and reason for return. Our team will guide you through the process.</p>
+                <p>Email: <span class="returns-page__email">hello@dubledot.com</span></p>
+              </div>
+            </details>
+
+            <details class="returns-page__item" open>
+              <summary>Damaged or Incorrect Items</summary>
+              <div class="returns-page__body">
+                <p>If you receive a damaged, defective, or incorrect product, contact us with photographs and your order details as soon as possible so we can assist you.</p>
+              </div>
+            </details>
+
+            <details class="returns-page__item" open>
+              <summary>Important Notes</summary>
+              <div class="returns-page__body">
+                <p>Return shipping charges and exchange availability will be communicated during the return process. This policy is subject to applicable consumer protection laws.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="site-footer"></div>
+
+  <script type="module" src="../../js/footer.js"></script>
+  <script type="module" src="../../js/navigation.js"></script>
+</body>
+</html>

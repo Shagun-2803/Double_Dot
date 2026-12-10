@@ -1,0 +1,240 @@
+.confirmation-page {
+  display: grid;
+  width: 100%;
+  max-width: 1550px;
+  min-height: 560px;
+  place-items: center;
+  margin: 0 auto;
+  padding: 64px clamp(20px, 7.25vw, 112px) 88px;
+  color: #111111;
+  font-family: "Raleway", Arial, sans-serif;
+}
+
+.confirmation-card {
+  display: flex;
+  width: min(100%, 680px);
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(36px, 6vw, 72px) clamp(20px, 5vw, 56px);
+  border: 1px solid #e8e8e8;
+  background: #ffffff;
+  text-align: center;
+}
+
+.confirmation-card__icon {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 1px solid #ebd9a8;
+  border-radius: 50%;
+  background: #fdfaf0;
+  color: #b88b16;
+}
+
+.confirmation-card__icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.confirmation-card__eyebrow {
+  margin: 28px 0 0;
+  color: #d69d06;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.confirmation-card__title {
+  max-width: 540px;
+  margin: 10px 0 0;
+  color: #111111;
+  font-size: clamp(30px, 4.5vw, 46px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.confirmation-card__message {
+  max-width: 430px;
+  margin: 16px 0 0;
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.confirmation-card__button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 34px;
+  padding: 12px 26px;
+  border: 1px solid #111111;
+  background: #111111;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.confirmation-card__button:hover {
+  background: #333333;
+}
+
+@media (max-width: 600px) {
+  .confirmation-page {
+    min-height: 480px;
+    padding: 40px 20px 60px;
+  }
+
+  .confirmation-card {
+    padding: 40px 22px;
+  }
+
+  .confirmation-card__icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .confirmation-card__icon svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .confirmation-card__eyebrow {
+    margin-top: 24px;
+  }
+
+  .confirmation-card__message {
+    font-size: 15px;
+  }
+
+  .confirmation-card__button {
+    width: 100%;
+    max-width: 280px;
+    margin-top: 28px;
+  }
+}
+.confirmation-details {
+  width: 100%;
+  margin-top: 34px;
+  border-top: 1px solid #e8e8e8;
+  text-align: left;
+}
+
+.confirmation-details__section {
+  padding: 20px 0;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.confirmation-details__section h2 {
+  margin: 0;
+  color: #111111;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.confirmation-details__items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.confirmation-details__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.confirmation-details__item-name {
+  color: #111111;
+  font-weight: 500;
+}
+
+.confirmation-details__item-meta {
+  display: block;
+  color: #777777;
+  font-size: 13px;
+}
+
+.confirmation-details__item-price {
+  color: #111111;
+  white-space: nowrap;
+}
+
+.confirmation-details__address {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px;
+  color: #555555;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-details__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.confirmation-details__summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.confirmation-details__summary > div[hidden] {
+  display: none;
+}
+
+.confirmation-details__summary dt,
+.confirmation-details__summary dd {
+  margin: 0;
+}
+
+.confirmation-details__summary dd {
+  color: #111111;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .confirmation-details {
+    margin-top: 28px;
+  }
+
+  .confirmation-details__section {
+    padding: 18px 0;
+  }
+
+  .confirmation-details__item {
+    gap: 10px;
+    font-size: 13px;
+  }
+}

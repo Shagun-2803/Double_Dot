@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>About Double Dot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    .about-page {
+      color: #111;
+      font-family: "Raleway", Arial, sans-serif;
+    }
+
+    .about-page *,
+    .about-page *::before,
+    .about-page *::after {
+      box-sizing: border-box;
+    }
+
+    .about-eyebrow {
+      margin: 0;
+      color: #d69d06;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 24px;
+      letter-spacing: 2.7px;
+      text-transform: uppercase;
+    }
+
+    .about-hero {
+      display: flex;
+      min-height: 412px;
+      align-items: center;
+      padding: 70px max(4vw, calc((100vw - 1435px) / 2));
+      border-bottom: 1px solid #e8e8e8;
+      background: #111;
+    }
+
+    .about-hero__content {
+      width: 100%;
+      max-width: 1435px;
+      margin: 0 auto;
+    }
+
+    .about-hero__label {
+      color: #f5ce66;
+    }
+
+    .about-hero h1 {
+      max-width: 1380px;
+      margin: 10px 0 18px;
+      color: #fff;
+      font-size: clamp(42px, 4vw, 61px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .about-hero__intro {
+      margin: 0;
+      color: #aaa;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .about-story {
+      padding: 100px max(4vw, calc((100vw - 1435px) / 2));
+      background: #fff;
+    }
+
+    .about-story__grid {
+      display: grid;
+      min-height: 500px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(48px, 9.3vw, 144px);
+      max-width: 1435px;
+      margin: 0 auto;
+    }
+
+    .about-story__copy {
+      padding: 24px 0;
+    }
+
+    .about-story__copy h2,
+    .about-process__copy h2 {
+      margin: 10px 0 28px;
+      color: #111;
+      font-size: clamp(34px, 3vw, 44px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.8px;
+    }
+
+    .about-story__copy p:not(.about-eyebrow),
+    .about-process__copy > p:not(.about-eyebrow) {
+      margin: 0 0 22px;
+      color: #444;
+      font-size: 17px;
+      line-height: 1.78;
+    }
+
+    .about-story__image,
+    .about-process__image {
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #e5e5e5;
+    }
+
+    .about-story__image img,
+    .about-process__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-benchmark {
+      padding: 101px max(4vw, calc((100vw - 1435px) / 2));
+      border-top: 1px solid #e8e8e8;
+      border-bottom: 1px solid #e8e8e8;
+      background: #d8d8d8;
+    }
+
+    .about-benchmark__inner {
+      max-width: 1435px;
+      margin: 0 auto;
+    }
+
+    .about-benchmark__heading {
+      max-width: 780px;
+      margin: 0 auto 60px;
+      text-align: center;
+    }
+
+    .about-benchmark__heading h2 {
+      margin: 16px 0 14px;
+      color: #111;
+      font-size: clamp(34px, 3vw, 44px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.8px;
+    }
+
+    .about-benchmark__heading > p:last-child {
+      margin: 0;
+      color: #666;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .about-benchmark__cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .about-benchmark__card {
+      min-height: 284px;
+      padding: 32px;
+      border: 1px solid #e8e8e8;
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .about-benchmark__number {
+      margin: 0 0 14px;
+      color: #d69d06;
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .about-benchmark__card h3 {
+      margin: 0 0 12px;
+      color: #111;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .about-benchmark__card > p:last-child {
+      margin: 0;
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .about-process {
+      padding: 100px max(4vw, calc((100vw - 1440px) / 2));
+      background: #fff;
+    }
+
+    .about-process__grid {
+      display: grid;
+      min-height: 500px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 60px;
+      max-width: 1325px;
+      margin: 0 auto;
+    }
+
+    .about-process__copy h2 {
+      margin-bottom: 24px;
+    }
+
+    .about-process__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .about-process__button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border: 1px solid #111;
+      border-radius: 25px;
+      color: #111;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: 1.36px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .about-process__button--primary {
+      background: #111;
+      color: #fff;
+    }
+
+    .about-process__button--primary:hover {
+      background: #333;
+    }
+
+    .about-process__button--secondary:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    @media (max-width: 850px) {
+      .about-hero {
+        min-height: 360px;
+        padding: 64px 24px;
+      }
+
+      .about-story,
+      .about-benchmark,
+      .about-process {
+        padding: 64px 24px;
+      }
+
+      .about-story__grid,
+      .about-process__grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .about-story__image {
+        grid-row: 1;
+      }
+
+      .about-story__copy {
+        padding: 0;
+      }
+
+      .about-benchmark__cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .about-benchmark__card {
+        min-height: 0;
+      }
+
+      .about-process__image {
+        height: auto;
+        aspect-ratio: 1.26;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .about-hero h1 {
+        font-size: 38px;
+      }
+
+      .about-hero__intro,
+      .about-story__copy p:not(.about-eyebrow),
+      .about-process__copy > p:not(.about-eyebrow) {
+        font-size: 15px;
+      }
+
+      .about-story__image {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-shell">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="about-page" tabindex="-1">
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="about-hero__content">
+          <p class="about-eyebrow about-hero__label">Our Story</p>
+          <h1 id="about-title">Sculptural Simplicity in an Age of Fast Distraction.</h1>
+          <p class="about-hero__intro">
+            DOUBLE DOTS exists at the exact intersection where structural tailoring<br>
+            meets graphic storytelling.
+          </p>
+        </div>
+      </section>
+
+      <section class="about-story" aria-labelledby="about-origin-title">
+        <div class="about-story__grid">
+          <div class="about-story__copy">
+            <p class="about-eyebrow">Origin &amp; Symbol</p>
+            <h2 id="about-origin-title">The Anatomy of the Double Dot</h2>
+            <p>
+              The two eyelet dots embedded in our emblem symbolize two foundational
+              anchors: Form and Expression. We believe that an everyday t-shirt
+              shouldn’t collapse under its own weight or surrender to fleeting trends.
+            </p>
+            <p>
+              By utilizing high-density 240 to 280 GSM combed cotton jerseys, we give
+              our pieces an architectural firmness. They hold their shape over your
+              shoulders, creating clean geometric silhouettes that function as
+              wearable art canvases.
+            </p>
+          </div>
+
+          <div class="about-story__image">
+            <img src="../../assets/images/node-133.png" alt="Model wearing a Double Dot graphic t-shirt">
+          </div>
+        </div>
+      </section>
+
+      <section class="about-benchmark" aria-labelledby="about-benchmark-title">
+        <div class="about-benchmark__inner">
+          <div class="about-benchmark__heading">
+            <p class="about-eyebrow">Textile Integrity</p>
+            <h2 id="about-benchmark-title">The 240 GSM Benchmark</h2>
+            <p>
+              We reject flimsy fast-fashion knits. Every yard of cotton is spun and
+              finished under uncompromising quality standards.
+            </p>
+          </div>
+
+          <div class="about-benchmark__cards">
+            <article class="about-benchmark__card">
+              <p class="about-benchmark__number">01</p>
+              <h3>Ring-Spun Combing</h3>
+              <p>
+                Short fibers and impurities are rigorously combed out, leaving only
+                long, resilient cotton staples that withstand countless washes
+                without pilling.
+              </p>
+            </article>
+
+            <article class="about-benchmark__card">
+              <p class="about-benchmark__number">02</p>
+              <h3>Drop-Shoulder Boxy Drape</h3>
+              <p>
+                Patterned with precision armhole depth and extended ribbing, creating
+                an effortless genderless fit that feels substantial yet breathable.
+              </p>
+            </article>
+
+            <article class="about-benchmark__card">
+              <p class="about-benchmark__number">03</p>
+              <h3>Water-Based Screenprint</h3>
+              <p>
+                Our artwork inks permeate the cotton fibers directly rather than
+                sitting as a plastic layer on top, preserving fabric softness and air
+                permeability.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-process" aria-labelledby="about-process-title">
+        <div class="about-process__grid">
+          <div class="about-process__image">
+            <img src="../../assets/images/node-77.png" alt="Model wearing a Double Dot t-shirt">
+          </div>
+
+          <div class="about-process__copy">
+            <p class="about-eyebrow">Conscious Small Batches</p>
+            <h2 id="about-process-title">Built to Last Decades,<br>Not Seasons</h2>
+            <p>
+              We operate on a limited-capsule release model. Rather than flooding
+              inventory with excess garments, each design theme (Retro, Minimalism,
+              Graphic, Typography, Tatto) is produced in mindful quantities.
+            </p>
+            <div class="about-process__buttons">
+              <a class="about-process__button about-process__button--primary"
+                 href="../collections/all.html?audience=men">Explore Men</a>
+              <a class="about-process__button about-process__button--secondary"
+                 href="../collections/all.html?audience=women">Explore Women</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="site-footer"></div>
+
+  <script type="module" src="../../js/footer.js"></script>
+  <script type="module" src="../../js/navigation.js"></script>
+</body>
+</html>

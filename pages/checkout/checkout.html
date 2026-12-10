@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Enter your Double Dot shipping address.">
+    <title>Shipping Address | Double Dot</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/pages/checkout.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <div id="site-header"></div>
+      <main id="main-content" tabindex="-1">
+        <div class="checkout-page" data-page="checkout">
+          <section class="checkout-hero" aria-labelledby="checkout-title">
+            <header class="checkout-hero__heading">
+              <p class="checkout-hero__eyebrow">Address</p>
+              <h1 class="checkout-hero__title" id="checkout-title">Shipping Address</h1>
+              <p class="checkout-hero__description">Enter the details for your delivery.</p>
+            </header>
+
+            <form id="shipping-address-form" class="checkout-address-layout" data-checkout-form data-checkout-address-form>
+              <fieldset class="checkout-address checkout-address--contact">
+                <legend class="checkout-address__legend">Contact Details</legend>
+                <div class="checkout-address__grid">
+                  <label class="checkout-address__field">
+                    <span>Name <strong aria-hidden="true">*</strong></span>
+                    <input type="text" name="name" autocomplete="name" required>
+                  </label>
+                  <label class="checkout-address__field">
+                    <span>Mobile No. <strong aria-hidden="true">*</strong></span>
+                    <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout-address">
+                <legend class="checkout-address__legend">Address</legend>
+                <div class="checkout-address__grid">
+                  <label class="checkout-address__field">
+                    <span>House/Flat no, Floor, Tower/Block (Line 1)</span>
+                    <input type="text" name="address-line1" autocomplete="address-line1" required>
+                  </label>
+                  <label class="checkout-address__field">
+                    <span>House/Flat no, Floor, Tower/Block (Line 2)</span>
+                    <input type="text" name="address-line2" autocomplete="address-line2">
+                  </label>
+                  <label class="checkout-address__field">
+                    <span>Locality / Town</span>
+                    <input type="text" name="locality" autocomplete="address-level3">
+                  </label>
+                  <label class="checkout-address__field">
+                    <span>Pincode <strong aria-hidden="true">*</strong></span>
+                    <input type="text" name="postal-code" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+                  </label>
+                  <label class="checkout-address__field">
+                    <span>City <strong aria-hidden="true">*</strong></span>
+                    <input type="text" name="city" autocomplete="address-level2" readonly required>
+                  </label>
+                  <label class="checkout-address__field">
+                    <span>State <strong aria-hidden="true">*</strong></span>
+                    <input type="text" name="state" autocomplete="address-level1" readonly required>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout-address-type">
+                <legend>Address Type</legend>
+                <label><input type="radio" name="addressType" value="Home" checked><span>Home</span></label>
+                <label><input type="radio" name="addressType" value="Office"><span>Office</span></label>
+                <label><input type="radio" name="addressType" value="Others"><span>Others</span></label>
+              </fieldset>
+
+              <div class="checkout-address-actions">
+                <label class="checkout-address-default">
+                  <input type="checkbox" name="defaultAddress">
+                  <span>Make this my default address</span>
+                </label>
+                <button class="checkout-save-address" type="button" data-checkout-save-address>Save Address</button>
+              </div>
+              <p class="checkout-payment__message" data-checkout-message role="status" aria-live="polite"></p>
+            </form>
+            <button class="checkout-submit checkout-address-proceed" type="submit" form="shipping-address-form" data-checkout-submit>Confirm and Pay</button>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div id="site-footer"></div>
+    <script defer src="../../js/pages/checkout.js"></script>
+    <script defer src="../../js/navigation.js"></script>
+    <script type="module" src="../../js/footer.js"></script>
+  </body>
+</html>

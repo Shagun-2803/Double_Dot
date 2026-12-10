@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="View your Double Dot order history."
+    >
+    <title>My Orders | Double Dot</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/pages/profile.css">
+    <link rel="stylesheet" href="../../css/pages/orders.css">
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <div id="site-header"></div>
+
+      <main id="main-content" tabindex="-1">
+        <div class="profile-page orders-page" data-page="orders">
+          <header class="profile-heading">
+            <h1>My Account</h1>
+          </header>
+
+          <div class="profile-layout">
+            <nav class="profile-nav" aria-label="Account pages">
+              <a href="profile.html">Profile</a>
+              <a href="wishlist.html">Wishlist</a>
+              <a href="orders.html" aria-current="page">My orders</a>
+              <a href="tracking.html">Track orders</a>
+              <a href="../information/support.html">Help &amp; support</a>
+            </nav>
+
+            <section class="profile-content orders-content" aria-labelledby="orders-title">
+              <h2 id="orders-title">My Orders</h2>
+
+              <p
+                class="orders-status"
+                data-orders-status
+                role="status"
+                aria-live="polite"
+              ></p>
+
+              <div class="orders-list" data-orders-list>
+                <article
+                  class="order-card"
+                  data-order-card
+                  data-status="in-transit"
+                >
+                  <div class="order-card__main">
+                    <img
+                      class="order-card__image"
+                      src="../../assets/images/rectangle-78-764.png"
+                      alt="Model wearing the Double Dot graphic T-shirt"
+                    >
+
+                    <div class="order-card__details">
+                      <div class="order-card__heading">
+                        <h3>Oversized Fit T-shirt</h3>
+                        <button
+                          class="order-card__remove"
+                          type="button"
+                          data-order-remove
+                          aria-label="Remove example order from this preview"
+                        >
+                          <span aria-hidden="true">×</span>
+                        </button>
+                      </div>
+
+                      <p class="order-card__options">
+                        <span>Size: <strong>S</strong></span>
+                        <span aria-hidden="true">•</span>
+                        <span>Color: <strong>Beige color</strong></span>
+                        <span aria-hidden="true">•</span>
+                        <span>Quantity: <strong>1</strong></span>
+                      </p>
+
+                      <div class="order-card__payment">
+                        <span>Mode of payment:</span>
+                        <strong>COD</strong>
+                        <span class="order-card__payment-options">
+                          /GPAY/CARD
+                        </span>
+                      </div>
+                    </div>
+
+                    <p class="order-card__price">₹1,404</p>
+                  </div>
+
+                  <div class="order-card__footer">
+                    <p>
+                      Delivery status:
+                      <strong>Delivered / In Transit</strong>
+                    </p>
+                    <button
+                      class="order-card__pay"
+                      type="button"
+                      data-order-pay
+                    >
+                      Pay now
+                    </button>
+                  </div>
+                </article>
+
+                <section class="orders-empty" data-orders-empty hidden>
+                  <h3>Sorry, we couldn't find any orders.</h3>
+                  <p>
+                    Discover our minimal cuts and signature graphic artworks.
+                  </p>
+                  <nav class="orders-empty__actions" aria-label="Shop collections">
+                    <a
+                      class="orders-empty__button orders-empty__button--primary"
+                      href="../collections/all.html?audience=men"
+                    >
+                      Shop men
+                    </a>
+                    <a
+                      class="orders-empty__button orders-empty__button--secondary"
+                      href="../collections/all.html?audience=women"
+                    >
+                      Shop women
+                    </a>
+                  </nav>
+                </section>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script defer src="../../js/pages/orders.js"></script>
+    <script defer src="../../js/navigation.js"></script>
+    <script type="module" src="../../js/footer.js"></script>
+  </body>
+</html>

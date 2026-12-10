@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="Look up a Double Dot order tracking preview."
+    >
+    <title>Track Orders | Double Dot</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/pages/profile.css">
+    <link rel="stylesheet" href="../../css/pages/tracking.css">
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <div id="site-header"></div>
+
+      <main id="main-content" tabindex="-1">
+        <div class="profile-page tracking-page" data-page="tracking">
+          <header class="profile-heading">
+            <h1>My Account</h1>
+          </header>
+
+          <div class="profile-layout">
+            <nav class="profile-nav" aria-label="Account pages">
+              <a href="profile.html">Profile</a>
+              <a href="wishlist.html">Wishlist</a>
+              <a href="orders.html">My orders</a>
+              <a href="tracking.html" aria-current="page">Track orders</a>
+              <a href="../information/support.html">Help &amp; support</a>
+            </nav>
+
+            <section
+              class="profile-content tracking-content"
+              aria-labelledby="tracking-title"
+            >
+              <h2 id="tracking-title">Track Order</h2>
+
+              <form class="tracking-form" data-tracking-form>
+                <label class="visually-hidden" for="tracking-number">
+                  Order or tracking number
+                </label>
+                <input
+                  id="tracking-number"
+                  name="orderNumber"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="ENTER THE ORDER / TRACK NUMBER"
+                  required
+                >
+                <button type="submit">Search</button>
+              </form>
+
+              <p
+                class="tracking-form__message"
+                data-tracking-message
+                role="status"
+                aria-live="polite"
+              ></p>
+
+              <section
+                class="tracking-result"
+                aria-labelledby="tracking-result-title"
+                data-tracking-result
+                hidden
+              >
+                <div class="tracking-result__header">
+                  <div>
+                    <p class="tracking-result__eyebrow">Order status</p>
+                    <h3 id="tracking-result-title">Tracking preview</h3>
+                  </div>
+                  <span class="tracking-result__badge">Preview</span>
+                </div>
+
+                <p class="tracking-result__notice">
+                  This is a frontend preview. Live order and carrier tracking
+                  are not connected.
+                </p>
+
+                <dl class="tracking-result__details">
+                  <div>
+                    <dt>Order / tracking number</dt>
+                    <dd data-tracking-order>—</dd>
+                  </div>
+                </dl>
+
+                <ol class="tracking-timeline">
+                  <li
+                    class="tracking-timeline__step tracking-timeline__step--current"
+                  >
+                    <span
+                      class="tracking-timeline__marker"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <h4>Details received</h4>
+                      <p>
+                        Your number was entered in this frontend preview.
+                      </p>
+                    </div>
+                  </li>
+                  <li class="tracking-timeline__step">
+                    <span
+                      class="tracking-timeline__marker"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <h4>Preparing your order</h4>
+                      <p>Shipment updates are not available in this preview.</p>
+                    </div>
+                  </li>
+                  <li class="tracking-timeline__step">
+                    <span
+                      class="tracking-timeline__marker"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <h4>On the way</h4>
+                      <p>Carrier tracking is not connected.</p>
+                    </div>
+                  </li>
+                  <li class="tracking-timeline__step">
+                    <span
+                      class="tracking-timeline__marker"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <h4>Delivered</h4>
+                      <p>No delivery date is available.</p>
+                    </div>
+                  </li>
+                </ol>
+              </section>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script defer src="../../js/pages/tracking.js"></script>
+    <script defer src="../../js/navigation.js"></script>
+    <script type="module" src="../../js/footer.js"></script>
+  </body>
+</html>

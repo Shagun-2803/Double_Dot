@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="Your Double Dot order confirmation."
+    >
+    <title>Order Confirmed | Double Dot</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/pages/confirmation.css">
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <div id="site-header"></div>
+
+      <main id="main-content" tabindex="-1">
+        <div class="confirmation-page" data-page="confirmation">
+         <section
+  class="confirmation-card"
+  aria-labelledby="confirmation-title"
+  data-confirmation-card
+>
+  <div class="confirmation-card__icon" aria-hidden="true">
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        cx="32"
+        cy="32"
+        r="27"
+        stroke="currentColor"
+        stroke-width="1.8"
+      />
+      <path
+        d="m20 32 8 8 16-17"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  <p class="confirmation-card__eyebrow">Checkout preview</p>
+  <h1 class="confirmation-card__title" id="confirmation-title">
+    Your order details are ready.
+  </h1>
+  <p class="confirmation-card__message">
+    This is a frontend preview. Your order has not been placed, and no
+    payment has been processed.
+  </p>
+
+  <div class="confirmation-details" data-confirmation-details>
+    <section
+      class="confirmation-details__section"
+      aria-labelledby="confirmation-items-title"
+    >
+      <h2 id="confirmation-items-title">Items reviewed</h2>
+      <ul class="confirmation-details__items" data-confirmation-items></ul>
+    </section>
+
+    <section
+      class="confirmation-details__section"
+      aria-labelledby="confirmation-delivery-title"
+    >
+      <h2 id="confirmation-delivery-title">Delivery address</h2>
+      <address
+        class="confirmation-details__address"
+        data-confirmation-address
+      ></address>
+    </section>
+
+    <dl class="confirmation-details__summary">
+      <div>
+        <dt>Payment method</dt>
+        <dd data-confirmation-payment>—</dd>
+      </div>
+      <div>
+        <dt>Item subtotal</dt>
+        <dd data-confirmation-subtotal>—</dd>
+      </div>
+      <div>
+        <dt>Estimated Taxes (GST 5%)</dt>
+        <dd data-confirmation-tax>—</dd>
+      </div>
+      <div data-confirmation-discount-row hidden>
+        <dt>Promo discount</dt>
+        <dd data-confirmation-discount>—</dd>
+      </div>
+      <div>
+        <dt>Shipping</dt>
+        <dd data-confirmation-shipping>—</dd>
+      </div>
+      <div>
+        <dt>Grand total</dt>
+        <dd data-confirmation-total>—</dd>
+      </div>
+    </dl>
+  </div>
+
+  <a class="confirmation-card__button" href="../collections/all.html">
+    Continue Shopping
+  </a>
+</section>
+        </div>
+      </main>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script defer src="../../js/pages/confirmation.js"></script>
+<script defer src="../../js/navigation.js"></script>
+<script type="module" src="../../js/footer.js"></script>
+  </body>
+</html>
