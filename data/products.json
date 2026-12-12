@@ -1,0 +1,464 @@
+[
+  {
+    "id": "retro-muse",
+    "name": "Oversized Fit T-Shirt",
+    "images": [
+      "rectangle-62-3609.png",
+      "image-57-3614.png",
+      "image-58-3616.png",
+      "graphic-theme_4-3-2176.png",
+      "node-119.png"
+    ],
+    "theme": null,
+    "fit": "oversized",
+    "audience": "men",
+    "price": null,
+    "originalPrice": null,
+    "colors": null,
+    "unconfirmedFields": [
+      "theme",
+      "price",
+      "originalPrice",
+      "colors"
+    ]
+  },
+  {
+    "id": "everyday-cap-sleeve",
+    "name": "Everyday Fit T-Shirt",
+    "images": [
+      "top.png",
+      "typo_5-2-1473.png"
+    ],
+    "theme": "minimalism",
+    "fit": "everyday",
+    "audience": "men",
+    "price": 999,
+    "originalPrice": 1299,
+    "colors": [
+      {
+        "name": "Grey",
+        "value": "#74797d"
+      },
+      {
+        "name": "Black",
+        "value": "#171717"
+      },
+      {
+        "name": "White",
+        "value": "#f7f7f7"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "relaxed-cotton-linen",
+    "name": "Relaxed Fit Cotton-Linen Shirt",
+    "images": [
+      "shirt.png",
+      "overshirt.png"
+    ],
+    "theme": "minimalism",
+    "fit": "relaxed",
+    "audience": "men",
+    "price": 1599,
+    "originalPrice": 1899,
+    "colors": [
+      {
+        "name": "Cloud",
+        "value": "#d5dce0"
+      },
+      {
+        "name": "Sand",
+        "value": "#dfd5c4"
+      },
+      {
+        "name": "White",
+        "value": "#f7f7f7"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "everyday-overshirt",
+    "name": "Everyday Overshirt",
+    "images": [
+      "overshirt.png"
+    ],
+    "theme": null,
+    "fit": null,
+    "audience": "men",
+    "price": 1400,
+    "originalPrice": null,
+    "colors": null,
+    "description": null,
+    "fabric": null,
+    "care": null,
+    "sizes": null,
+    "modelNotes": null,
+    "unconfirmedFields": [
+      "theme",
+      "fit",
+      "colors",
+      "description",
+      "fabric",
+      "care",
+      "sizes",
+      "modelNotes",
+      "originalPrice"
+    ]
+  },
+  {
+    "id": "straight-fit-trousers",
+    "name": "Straight Fit Trousers",
+    "images": [
+      "trousers.png"
+    ],
+    "theme": null,
+    "fit": null,
+    "audience": null,
+    "price": 1400,
+    "originalPrice": null,
+    "colors": null,
+    "description": null,
+    "fabric": null,
+    "care": null,
+    "sizes": null,
+    "modelNotes": null,
+    "unconfirmedFields": [
+      "theme",
+      "fit",
+      "audience",
+      "colors",
+      "description",
+      "fabric",
+      "care",
+      "sizes",
+      "modelNotes",
+      "originalPrice"
+    ]
+  },
+  {
+    "id": "brain-blossom-heavyweight-drape",
+    "name": "Brain Blossom Heavyweight Drape",
+    "images": [
+      "theme-minimalism.jpg",
+      "node-126.png"
+    ],
+    "theme": "minimalism",
+    "fit": null,
+    "audience": null,
+    "price": null,
+    "originalPrice": null,
+    "colors": null,
+    "description": null,
+    "fabric": null,
+    "care": null,
+    "sizes": null,
+    "modelNotes": null,
+    "unconfirmedFields": [
+      "fit",
+      "audience",
+      "price",
+      "colors",
+      "description",
+      "fabric",
+      "care",
+      "sizes",
+      "modelNotes"
+    ]
+  },
+  {
+    "id": "vintage-phone-whimsy",
+    "name": "Oversized T-Shirt",
+    "images": [
+      "graphic-theme_4-3-835.png",
+      "node-77.png"
+    ],
+    "theme": "graphic",
+    "fit": "oversized",
+    "audience": "men",
+    "price": 1249,
+    "originalPrice": 1549,
+    "colors": [
+      {
+        "name": "Slate",
+        "value": "#6c727a"
+      },
+      {
+        "name": "Black",
+        "value": "#121212"
+      },
+      {
+        "name": "White",
+        "value": "#f8f8f8"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "dotted-geometry",
+    "name": "Relaxed Fit T-Shirt",
+    "images": [
+      "tattoo_4-1-1353.png",
+      "tattoo_4-1-1372.png"
+    ],
+    "theme": "tattoo",
+    "fit": "relaxed",
+    "audience": "men",
+    "price": 1149,
+    "originalPrice": 1549,
+    "colors": null,
+    "unconfirmedFields": [
+      "colors"
+    ]
+  },
+  {
+    "id": "studio-pleated-typography",
+    "name": "Everyday Fit T-Shirt",
+    "images": [
+      "typo_5-2-1454.png",
+      "typo_5-2-2214.png"
+    ],
+    "theme": "typography",
+    "fit": "everyday",
+    "audience": "men",
+    "price": 999,
+    "originalPrice": 1299,
+    "colors": [
+      {
+        "name": "White",
+        "value": "#f7f7f7"
+      },
+      {
+        "name": "Black",
+        "value": "#171717"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "studio-pleated-retro",
+    "name": "Oversized Fit T-Shirt",
+    "images": [
+      "retro-theme_15-11-419.png",
+      "minimalism_11-3-115.png"
+    ],
+    "theme": "retro",
+    "fit": "oversized",
+    "audience": "men",
+    "price": 1299,
+    "originalPrice": 1599,
+    "colors": null,
+    "unconfirmedFields": [
+      "colors"
+    ]
+  },
+  {
+    "id": "studio-pleated-typography-2",
+    "name": "Relaxed Fit T-Shirt",
+    "images": [
+      "typo_7-2-1492.png",
+      "typo_7-2-2515.png"
+    ],
+    "theme": "typography",
+    "fit": "relaxed",
+    "audience": "men",
+    "price": 1549,
+    "originalPrice": 1899,
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#121212"
+      },
+      {
+        "name": "White",
+        "value": "#f8f8f8"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "women-retro-muse",
+    "name": "Oversized Fit T-Shirt",
+    "images": [
+      "node-119.png",
+      "rectangle-62-3363.png"
+    ],
+    "theme": "retro",
+    "fit": "oversized",
+    "audience": "women",
+    "price": 1299,
+    "originalPrice": 1599,
+    "colors": [
+      {
+        "name": "Charcoal",
+        "value": "#303030"
+      },
+      {
+        "name": "Sand",
+        "value": "#c19b62"
+      },
+      {
+        "name": "Ivory",
+        "value": "#f7f7f7"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "women-everyday-top",
+    "name": "Everyday Fit T-Shirt",
+    "images": [
+      "top.png"
+    ],
+    "theme": "minimalism",
+    "fit": "everyday",
+    "audience": "women",
+    "price": 999,
+    "originalPrice": 1299,
+    "colors": [
+      {
+        "name": "White",
+        "value": "#f7f7f7"
+      },
+      {
+        "name": "Black",
+        "value": "#171717"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "women-relaxed-shirt",
+    "name": "Relaxed Fit Cotton-Linen Shirt",
+    "images": [
+      "shirt.png"
+    ],
+    "theme": "minimalism",
+    "fit": "relaxed",
+    "audience": "women",
+    "price": 1599,
+    "originalPrice": 1899,
+    "colors": [
+      {
+        "name": "Cloud",
+        "value": "#d5dce0"
+      },
+      {
+        "name": "Sand",
+        "value": "#dfd5c4"
+      },
+      {
+        "name": "White",
+        "value": "#f7f7f7"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "women-graphic-tee",
+    "name": "Oversized Graphic T-Shirt",
+    "images": [
+      "graphic-theme_4-3-835.png",
+      "graphic-theme_4-3-1862.png"
+    ],
+    "theme": "graphic",
+    "fit": "oversized",
+    "audience": "women",
+    "price": 1249,
+    "originalPrice": 1549,
+    "colors": null,
+    "unconfirmedFields": [
+      "colors"
+    ]
+  },
+  {
+    "id": "women-tattoo-tee",
+    "name": "Relaxed Fit T-Shirt",
+    "images": [
+      "tattoo_4-1-1353.png"
+    ],
+    "theme": "tattoo",
+    "fit": "relaxed",
+    "audience": "women",
+    "price": 1149,
+    "originalPrice": 1549,
+    "colors": null,
+    "unconfirmedFields": [
+      "colors"
+    ]
+  },
+  {
+    "id": "women-typography-tee",
+    "name": "Everyday Fit T-Shirt",
+    "images": [
+      "typo_5-2-1454.png"
+    ],
+    "theme": "typography",
+    "fit": "everyday",
+    "audience": "women",
+    "price": 999,
+    "originalPrice": 1299,
+    "colors": [
+      {
+        "name": "White",
+        "value": "#f7f7f7"
+      },
+      {
+        "name": "Black",
+        "value": "#171717"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "women-retro-tee",
+    "name": "Oversized Fit T-Shirt",
+    "images": [
+      "retro-theme_15-11-419.png"
+    ],
+    "theme": "retro",
+    "fit": "oversized",
+    "audience": "women",
+    "price": 1299,
+    "originalPrice": 1599,
+    "colors": [
+      {
+        "name": "Charcoal",
+        "value": "#303030"
+      },
+      {
+        "name": "Sand",
+        "value": "#c19b62"
+      },
+      {
+        "name": "Ivory",
+        "value": "#f7f7f7"
+      }
+    ],
+    "unconfirmedFields": []
+  },
+  {
+    "id": "women-typography-tee-2",
+    "name": "Relaxed Fit T-Shirt",
+    "images": [
+      "typo_7-2-1492.png"
+    ],
+    "theme": "typography",
+    "fit": "relaxed",
+    "audience": "women",
+    "price": 1549,
+    "originalPrice": 1899,
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#121212"
+      },
+      {
+        "name": "White",
+        "value": "#f8f8f8"
+      }
+    ],
+    "unconfirmedFields": []
+  }
+]

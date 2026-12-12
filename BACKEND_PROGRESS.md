@@ -11,12 +11,12 @@
 - Copied the project to `C:\Projects\Double_Dot`, outside OneDrive.
 - Confirmed Node.js `v24.15.0` and Git `2.50.0.windows.1`.
 - Created `.gitignore`, initialized Git, and made the initial commit `8785d1d`.
+- Reviewed and created `data/products.json` from the approved draft; image choices remain provisional and undecided values are marked unconfirmed.
 
 ## Next
 
-1. Finish resolving or marking product catalog fields as unconfirmed.
-2. Review the complete proposed `data/products.json` in chat, including its structure and field meanings.
-3. After approval, build the small read-only Express API that serves `GET /api/products`.
+1. Review the proposed `package.json` and `server.js` contents and explanations.
+2. After approval, create those backend files and start the read-only API at `GET /api/products`.
 
 ## Decisions and why
 
