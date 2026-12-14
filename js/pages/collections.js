@@ -1,321 +1,74 @@
-// Add `image: "variant-file.png"` to a color entry to show that color's photo.
-const collectionProducts = {
-  men: [
-    {
-      id: "retro-muse",
-      name: "Oversized Fit T-Shirt",
-      image: "graphic-theme_4-3-2176.png",
-      theme: "retro",
-      fit: "oversized",
-      price: 1299,
-      originalPrice: 1599,
-      discount: "18% Discount",
-      colors: [
-        { name: "Charcoal", value: "#303030" },
-        { name: "Sand", value: "#c19b62" },
-        { name: "Ivory", value: "#f7f7f7" },
-      ],
-    },
-    {
-      id: "everyday-cap-sleeve",
-      name: "Everyday Fit T-Shirt",
-      image: "typo_5-2-1473.png",
-      theme: "minimalism",
-      fit: "everyday",
-      price: 999,
-      originalPrice: 1299,
-      discount: "20% Discount",
-      colors: [
-        { name: "Grey", value: "#74797d" },
-        { name: "Black", value: "#171717" },
-        { name: "White", value: "#f7f7f7" },
-      ],
-    },
-    {
-      id: "relaxed-cotton-linen",
-      name: "Relaxed Fit Cotton-Linen Shirt",
-      image: "overshirt.png",
-      theme: "minimalism",
-      fit: "relaxed",
-      price: 1599,
-      originalPrice: 1899,
-      discount: "15% Discount",
-      colors: [
-        { name: "Cloud", value: "#d5dce0" },
-        { name: "Sand", value: "#dfd5c4" },
-        { name: "White", value: "#f7f7f7" },
-      ],
-    },
-    {
-      id: "everyday-overshirt",
-      name: "Everyday Overshirt",
-      image: "overshirt.png",
-      theme: "requires-confirmation",
-      fit: "requires-confirmation",
-      price: 1400,
-      originalPrice: null,
-      discount: null,
-      colors: [],
-      confirmationRequired: [
-        "fit",
-        "available colours",
-        "fabric",
-        "product description",
-        "size range",
-        "model notes",
-      ],
-    },
-    {
-      id: "vintage-phone-whimsy",
-      name: "Oversized T-Shirt",
-      image: "node-77.png",
-      theme: "graphic",
-      fit: "oversized",
-      price: 1249,
-      originalPrice: 1549,
-      discount: "20% Discount",
-      colors: [
-        { name: "Slate", value: "#6c727a" },
-        { name: "Black", value: "#121212" },
-        { name: "White", value: "#f8f8f8" },
-      ],
-    },
-    {
-      id: "dotted-geometry",
-      name: "Relaxed Fit T-Shirt",
-      image: "tattoo_4-1-1372.png",
-      theme: "tattoo",
-      fit: "relaxed",
-      price: 1149,
-      originalPrice: 1549,
-      discount: "25% Discount",
-      colors: [
-        { name: "White", value: "#f7f7f7" },
-        { name: "Black", value: "#171717" },
-      ],
-    },
-    {
-      id: "studio-pleated-typography",
-      name: "Everyday Fit T-Shirt",
-      image: "typo_5-2-2214.png",
-      theme: "typography",
-      fit: "everyday",
-      price: 999,
-      originalPrice: 1299,
-      discount: "20% Discount",
-      colors: [
-        { name: "White", value: "#f7f7f7" },
-        { name: "Black", value: "#171717" },
-      ],
-    },
-    {
-      id: "studio-pleated-retro",
-      name: "Oversized Fit T-Shirt",
-      image: "minimalism_11-3-115.png",
-      theme: "retro",
-      fit: "oversized",
-      price: 1299,
-      originalPrice: 1599,
-      discount: "18% Discount",
-      colors: [
-        { name: "White", value: "#f7f7f7" },
-        { name: "Black", value: "#171717" },
-      ],
-    },
-    {
-      id: "studio-pleated-typography-2",
-      name: "Relaxed Fit T-Shirt",
-      image: "typo_7-2-2515.png",
-      theme: "typography",
-      fit: "relaxed",
-      price: 1549,
-      originalPrice: 1899,
-      discount: "15% Discount",
-      colors: [
-        { name: "Black", value: "#121212" },
-        { name: "White", value: "#f8f8f8" },
-      ],
-    },
-  ],
+const PRODUCTS_API_URL = "/api/products";
 
-  women: [
-    {
-      id: "women-retro-muse",
-      name: "Oversized Fit T-Shirt",
-      image: "rectangle-62-3363.png",
-      theme: "retro",
-      fit: "oversized",
-      price: 1299,
-      originalPrice: 1599,
-      discount: "18% Discount",
-      colors: [
-        { name: "Charcoal", value: "#303030" },
-        { name: "Sand", value: "#c19b62" },
-        { name: "Ivory", value: "#f7f7f7" },
-      ],
-    },
-    {
-      id: "women-everyday-top",
-      name: "Everyday Fit T-Shirt",
-      image: "top.png",
-      theme: "minimalism",
-      fit: "everyday",
-      price: 999,
-      originalPrice: 1299,
-      discount: "20% Discount",
-      colors: [
-        { name: "White", value: "#f7f7f7" },
-        { name: "Black", value: "#171717" },
-      ],
-    },
-    {
-      id: "women-relaxed-shirt",
-      name: "Relaxed Fit Cotton-Linen Shirt",
-      image: "shirt.png",
-      theme: "minimalism",
-      fit: "relaxed",
-      price: 1599,
-      originalPrice: 1899,
-      discount: "15% Discount",
-      colors: [
-        { name: "Cloud", value: "#d5dce0" },
-        { name: "Sand", value: "#dfd5c4" },
-        { name: "White", value: "#f7f7f7" },
-      ],
-    },
-    {
-      id: "women-graphic-tee",
-      name: "Oversized T-Shirt",
-      image: "graphic-theme_4-3-1862.png",
-      theme: "graphic",
-      fit: "oversized",
-      price: 1249,
-      originalPrice: 1549,
-      discount: "20% Discount",
-      colors: [
-        { name: "White", value: "#f8f8f8" },
-        { name: "Ochre", value: "#efc94c" },
-      ],
-    },
-    {
-      id: "women-tattoo-tee",
-      name: "Relaxed Fit T-Shirt",
-      image: "tattoo_4-1-1353.png",
-      theme: "tattoo",
-      fit: "relaxed",
-      price: 1149,
-      originalPrice: 1549,
-      discount: "25% Discount",
-      colors: [
-        { name: "White", value: "#f7f7f7" },
-        { name: "Black", value: "#171717" },
-      ],
-    },
-    {
-      id: "women-typography-tee",
-      name: "Everyday Fit T-Shirt",
-      image: "typo_5-2-1454.png",
-      theme: "typography",
-      fit: "everyday",
-      price: 999,
-      originalPrice: 1299,
-      discount: "20% Discount",
-      colors: [
-        { name: "White", value: "#f7f7f7" },
-        { name: "Black", value: "#171717" },
-      ],
-    },
-    {
-      id: "women-retro-tee",
-      name: "Oversized Fit T-Shirt",
-      image: "retro-theme_15-11-419.png",
-      theme: "retro",
-      fit: "oversized",
-      price: 1299,
-      originalPrice: 1599,
-      discount: "18% Discount",
-      colors: [
-        { name: "Charcoal", value: "#303030" },
-        { name: "Sand", value: "#c19b62" },
-        { name: "Ivory", value: "#f7f7f7" },
-      ],
-    },
-    {
-      id: "women-typography-tee-2",
-      name: "Relaxed Fit T-Shirt",
-      image: "typo_7-2-1492.png",
-      theme: "typography",
-      fit: "relaxed",
-      price: 1549,
-      originalPrice: 1899,
-      discount: "15% Discount",
-      colors: [
-        { name: "Black", value: "#121212" },
-        { name: "White", value: "#f8f8f8" },
-      ],
-    },
-  ],
+const COLLECTION_IMAGE_OVERRIDES = {
+  "retro-muse": "graphic-theme_4-3-2176.png",
+  "everyday-cap-sleeve": "typo_5-2-1473.png",
+  "relaxed-cotton-linen": "overshirt.png",
+  "everyday-overshirt": "overshirt.png",
+  "straight-fit-trousers": "trousers.png",
+  "brain-blossom-heavyweight-drape": "theme-minimalism.jpg",
+  "vintage-phone-whimsy": "node-77.png",
+  "dotted-geometry": "tattoo_4-1-1372.png",
+  "studio-pleated-typography": "typo_5-2-2214.png",
+  "studio-pleated-retro": "minimalism_11-3-115.png",
+  "studio-pleated-typography-2": "typo_7-2-2515.png",
+  "women-retro-muse": "rectangle-62-3363.png",
+  "women-everyday-top": "top.png",
+  "women-relaxed-shirt": "shirt.png",
+  "women-graphic-tee": "graphic-theme_4-3-1862.png",
+  "women-tattoo-tee": "tattoo_4-1-1353.png",
+  "women-typography-tee": "typo_5-2-1454.png",
+  "women-retro-tee": "retro-theme_15-11-419.png",
+  "women-typography-tee-2": "typo_7-2-1492.png",
 };
 
-const productsRequiringAudienceConfirmation = [
-  {
-    id: "straight-fit-trousers",
-    name: "Straight Fit Trousers",
-    image: "trousers.png",
-    theme: "requires-confirmation",
-    fit: "requires-confirmation",
-    price: 1400,
-    originalPrice: null,
-    discount: null,
-    colors: [],
-    confirmationRequired: [
-      "audience",
-      "theme",
-      "fit",
-      "available colours",
-      "fabric",
-      "product description",
-      "size range",
-      "model notes",
-    ],
-  },
-  {
-    id: "brain-blossom-heavyweight-drape",
-    name: "Brain Blossom Heavyweight Drape",
-    image: "theme-minimalism.jpg",
-    theme: "minimalism",
-    fit: "requires-confirmation",
-    price: null,
-    originalPrice: null,
-    discount: null,
-    colors: [],
-    confirmationRequired: [
-      "audience",
-      "fit",
-      "current price",
-      "available colours",
-      "fabric",
-      "product description",
-      "size range",
-      "model notes",
-    ],
-  },
-];
+function normalizeProduct(product) {
+  const unconfirmedFields = Array.isArray(product.unconfirmedFields)
+    ? product.unconfirmedFields
+    : [];
+  const unconfirmed = new Set(unconfirmedFields);
+  const apiImages = Array.isArray(product.images) ? product.images : [];
+  const colors = Array.isArray(product.colors)
+    ? product.colors.filter(
+        (color) =>
+          color &&
+          typeof color === "object" &&
+          !Array.isArray(color) &&
+          typeof color.name === "string" &&
+          color.name.trim() &&
+          typeof color.value === "string" &&
+          color.value.trim() &&
+          (color.image == null || typeof color.image === "string")
+      )
+    : [];
+  const sizes =
+    !unconfirmed.has("sizes") && Array.isArray(product.sizes)
+      ? product.sizes.filter(
+          (size) => typeof size === "string" && size.trim()
+        )
+      : [];
 
-const allCollectionProducts = [
-  ...collectionProducts.men.map((product) => ({
-    ...product,
-    audience: "men",
-  })),
-  ...collectionProducts.women.map((product) => ({
-    ...product,
-    audience: "women",
-  })),
-  ...productsRequiringAudienceConfirmation.map((product) => ({
-    ...product,
-    audience: "requires-confirmation",
-  })),
-];
+  return {
+    id: product.id,
+    name: product.name,
+    image:
+      COLLECTION_IMAGE_OVERRIDES[product.id] ??
+      apiImages.find((filename) => typeof filename === "string") ??
+      null,
+    theme: unconfirmed.has("theme") ? null : product.theme ?? null,
+    fit: unconfirmed.has("fit") ? null : product.fit ?? null,
+    audience: unconfirmed.has("audience")
+      ? null
+      : product.audience ?? null,
+    price: unconfirmed.has("price") ? null : product.price ?? null,
+    originalPrice: unconfirmed.has("originalPrice")
+      ? null
+      : product.originalPrice ?? null,
+    colors: unconfirmed.has("colors") ? [] : colors,
+    sizes,
+    unconfirmedFields,
+  };
+}
 
 const imageUrl = (filename) =>
   new URL(`../../assets/images/${filename}`, import.meta.url).href;
@@ -412,9 +165,10 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
     for (const group of Object.keys(activeFilters)) {
       const value = params.get(group);
       if (value) activeFilters[group] = value;
-      updateCollectionHeading();
     }
   }
+
+  updateCollectionHeading();
 
   filterButtons.forEach((button) => {
     const isActive =
@@ -435,6 +189,7 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
 
   function getSelectedColor(product) {
     const selectedName = selectedColorByProduct.get(product.id);
+
     return (
       product.colors.find((color) => color.name === selectedName) ||
       product.colors[0] ||
@@ -442,23 +197,60 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
     );
   }
 
+  function productHasUnconfirmedField(product, field) {
+    return product.unconfirmedFields.includes(field);
+  }
+
   function productCard(product, savedIds) {
     const isSaved = savedIds.includes(product.id);
     const selectedColor = getSelectedColor(product);
-    const hasPendingDetails = Boolean(product.confirmationRequired?.length);
-    const currentPrice =
-      product.price == null ? "Price pending confirmation" : money(product.price);
+
+    const priceIsConfirmed =
+      typeof product.price === "number" &&
+      Number.isFinite(product.price) &&
+      !productHasUnconfirmedField(product, "price");
+
+    const colorsAreConfirmed =
+      product.colors.length > 0 &&
+      !productHasUnconfirmedField(product, "colors");
+
+    const sizesAreConfirmed =
+      product.sizes.length > 0 &&
+      !productHasUnconfirmedField(product, "sizes");
+
+    const canQuickAdd =
+      priceIsConfirmed && colorsAreConfirmed && sizesAreConfirmed;
+
+    const currentPrice = priceIsConfirmed
+      ? money(product.price)
+      : "Price pending confirmation";
+
+    const originalPriceIsConfirmed =
+      typeof product.originalPrice === "number" &&
+      Number.isFinite(product.originalPrice) &&
+      !productHasUnconfirmedField(product, "originalPrice");
+
     const originalPrice =
-      product.originalPrice == null
-        ? ""
-        : `<del>${money(product.originalPrice)}</del>`;
-    const discount = product.discount
-      ? `<small>${product.discount}</small>`
-      : "";
-    const themeLabel =
-      product.theme === "requires-confirmation"
-        ? "Theme pending confirmation"
-        : product.theme;
+      originalPriceIsConfirmed && priceIsConfirmed
+        ? `<del>${money(product.originalPrice)}</del>`
+        : "";
+
+    const discount =
+      originalPriceIsConfirmed &&
+      priceIsConfirmed &&
+      product.originalPrice > product.price
+        ? `<small>${Math.round(
+            ((product.originalPrice - product.price) / product.originalPrice) *
+              100
+          )}% Discount</small>`
+        : "";
+
+    const themeIsConfirmed =
+      product.theme != null && !productHasUnconfirmedField(product, "theme");
+
+    const themeLabel = themeIsConfirmed
+      ? product.theme
+      : "Theme pending confirmation";
 
     const swatches = product.colors.length
       ? `
@@ -487,12 +279,15 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
       `
       : "";
 
+    const imageFilename = selectedColor?.image || product.image;
+    const imageSource = imageFilename ? imageUrl(imageFilename) : "";
+
     return `
       <article
         class="collection-product-card"
         data-product-id="${product.id}"
-        data-fit="${product.fit}"
-        data-theme="${product.theme}"
+        data-fit="${product.fit ?? ""}"
+        data-theme="${product.theme ?? ""}"
         tabindex="0"
         aria-label="${product.name}. Press Enter to open product details."
       >
@@ -500,7 +295,7 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
           <img
             class="collection-product-card__image"
             data-product-image="${product.id}"
-            src="${imageUrl(selectedColor?.image || product.image)}"
+            ${imageSource ? `src="${imageSource}"` : ""}
             alt="${selectedColor ? `${selectedColor.name} ` : ""}${product.name}"
             loading="lazy"
           >
@@ -534,15 +329,12 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
             class="collection-product-card__quick-add"
             type="button"
             data-quick-add="${product.id}"
-            ${hasPendingDetails ? "disabled aria-disabled=\"true\"" : ""}
+            ${canQuickAdd ? "" : "disabled aria-disabled=\"true\""}
           >Quick Add</button>
         </div>
       </article>
     `;
   }
-
-  updateCollectionHeading();
-  renderProducts();
 
   function renderProducts() {
     const visibleProducts = products.filter((product) => {
@@ -614,7 +406,9 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
     });
 
     const image = card.querySelector(`[data-product-image="${productId}"]`);
-    image.src = imageUrl(color.image || product.image);
+    const filename = color.image || product.image;
+
+    if (filename) image.src = imageUrl(filename);
     image.alt = `${color.name} ${product.name}`;
   }
 
@@ -679,19 +473,12 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
 
         <label>
           Size
-          <select name="size" required>
-            <option value="">Choose a size</option>
-            <option value="XS">XS</option>
-            <option value="S">S</option>
-            <option value="M">M</option>
-            <option value="L">L</option>
-            <option value="XL">XL</option>
-          </select>
+          <select name="size" required></select>
         </label>
 
         <label>
           Colour
-          <select name="color"></select>
+          <select name="color" required></select>
         </label>
 
         <button class="collection-product-card__quick-add" type="submit">
@@ -718,25 +505,32 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
       .querySelector('select[name="color"]')
       .addEventListener("change", (event) => {
         if (!quickAddProduct) return;
+
         const color = quickAddProduct.colors.find(
           (item) => item.name === event.currentTarget.value
         );
         if (!color) return;
+
         selectedColorByProduct.set(quickAddProduct.id, color.name);
+
         const card = grid.querySelector(
           `[data-product-id="${quickAddProduct.id}"]`
         );
+
         card?.querySelectorAll("[data-color-select]").forEach((swatch) => {
           swatch.setAttribute(
             "aria-pressed",
             String(swatch.dataset.colorName === color.name)
           );
         });
+
         const cardImage = grid.querySelector(
           `[data-product-image="${quickAddProduct.id}"]`
         );
-        if (cardImage) {
-          cardImage.src = imageUrl(color.image || quickAddProduct.image);
+        const filename = color.image || quickAddProduct.image;
+
+        if (cardImage && filename) {
+          cardImage.src = imageUrl(filename);
           cardImage.alt = `${color.name} ${quickAddProduct.name}`;
         }
       });
@@ -754,9 +548,15 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
 
     if (
       !quickAddProduct ||
-      quickAddProduct.confirmationRequired?.length ||
-      quickAddProduct.price == null
+      typeof quickAddProduct.price !== "number" ||
+      !Number.isFinite(quickAddProduct.price) ||
+      productHasUnconfirmedField(quickAddProduct, "price") ||
+      !quickAddProduct.colors.length ||
+      productHasUnconfirmedField(quickAddProduct, "colors") ||
+      !quickAddProduct.sizes.length ||
+      productHasUnconfirmedField(quickAddProduct, "sizes")
     ) {
+      quickAddProduct = null;
       return;
     }
 
@@ -765,18 +565,23 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
     quickAddDialog.querySelector("[data-quick-add-price]").textContent =
       money(quickAddProduct.price);
 
-    const colorSelect = quickAddDialog.querySelector('select[name="color"]');
-    const colors = quickAddProduct.colors.length
-      ? quickAddProduct.colors
-      : [{ name: "Black", value: "#111111" }];
+    const sizeSelect = quickAddDialog.querySelector('select[name="size"]');
+    sizeSelect.innerHTML = `
+      <option value="">Choose a size</option>
+      ${quickAddProduct.sizes
+        .map((size) => `<option value="${size}">${size}</option>`)
+        .join("")}
+    `;
 
-    colorSelect.innerHTML = colors
+    const colorSelect = quickAddDialog.querySelector('select[name="color"]');
+    colorSelect.innerHTML = quickAddProduct.colors
       .map((color) => `<option value="${color.name}">${color.name}</option>`)
       .join("");
+
     const selectedColor = getSelectedColor(quickAddProduct);
     if (selectedColor) colorSelect.value = selectedColor.name;
 
-    quickAddDialog.querySelector('select[name="size"]').value = "";
+    sizeSelect.value = "";
 
     if (typeof quickAddDialog.showModal === "function") {
       quickAddDialog.showModal();
@@ -798,7 +603,22 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
       return;
     }
 
+    if (!color) {
+      event.currentTarget.elements.color.reportValidity();
+      return;
+    }
+
     const cartItems = readStorage("dd_cart", []);
+    if (!Array.isArray(cartItems)) {
+      if (status) status.textContent = "Could not update your shopping bag.";
+      return;
+    }
+
+    const selectedColor = quickAddProduct.colors.find(
+      (item) => item.name === color
+    );
+    if (!selectedColor) return;
+
     const existing = cartItems.find(
       (item) =>
         item.productId === quickAddProduct.id &&
@@ -812,14 +632,10 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
       cartItems.push({
         productId: quickAddProduct.id,
         name: quickAddProduct.name,
-        image: imageUrl(
-          quickAddProduct.colors.find((item) => item.name === color)?.image ||
-            quickAddProduct.image
-        ),
+        image: imageUrl(selectedColor.image || quickAddProduct.image),
         size,
         color,
-        colorValue: quickAddProduct.colors.find((item) => item.name === color)
-          ?.value,
+        colorValue: selectedColor.value,
         price: quickAddProduct.price,
         qty: 1,
       });
@@ -868,6 +684,7 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
           item.setAttribute("aria-pressed", String(isActive));
         });
 
+      updateCollectionHeading();
       renderProducts();
     });
   });
@@ -875,17 +692,76 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
   renderProducts();
 }
 
-const menPage = document.querySelector("#men-collection-page");
-const womenPage = document.querySelector("#women-collection-page");
-const sharedCollectionPage = document.querySelector("#collection-page");
+async function loadCollectionProducts() {
+  const menPage = document.querySelector("#men-collection-page");
+  const womenPage = document.querySelector("#women-collection-page");
+  const sharedCollectionPage = document.querySelector("#collection-page");
+  const pages = [menPage, womenPage, sharedCollectionPage].filter(Boolean);
 
-if (menPage) initializeCollectionPage(menPage, collectionProducts.men);
-if (womenPage) initializeCollectionPage(womenPage, collectionProducts.women);
+  if (pages.length === 0) return;
 
-if (sharedCollectionPage) {
-  initializeCollectionPage(
-    sharedCollectionPage,
-    allCollectionProducts,
-    true
-  );
+  for (const page of pages) {
+    const grid = page.querySelector("[data-collection-grid]");
+    const status = page.querySelector("[data-collection-status]");
+
+    if (grid) grid.replaceChildren();
+    if (status) status.textContent = "Loading products…";
+  }
+
+  try {
+    const response = await fetch(PRODUCTS_API_URL);
+
+    if (!response.ok) {
+      throw new Error(`Product request failed (${response.status}).`);
+    }
+
+    const data = await response.json();
+
+    if (
+      !Array.isArray(data) ||
+      data.some(
+        (product) =>
+          !product ||
+          typeof product.id !== "string" ||
+          typeof product.name !== "string"
+      )
+    ) {
+      throw new Error("The product API returned an invalid product list.");
+    }
+
+    const products = data.map(normalizeProduct);
+
+    if (menPage) {
+      initializeCollectionPage(
+        menPage,
+        products.filter((product) => product.audience === "men")
+      );
+    }
+
+    if (womenPage) {
+      initializeCollectionPage(
+        womenPage,
+        products.filter((product) => product.audience === "women")
+      );
+    }
+
+    if (sharedCollectionPage) {
+      initializeCollectionPage(sharedCollectionPage, products, true);
+    }
+  } catch (error) {
+    for (const page of pages) {
+      const grid = page.querySelector("[data-collection-grid]");
+      const status = page.querySelector("[data-collection-status]");
+
+      if (grid) grid.replaceChildren();
+      if (status) {
+        status.textContent =
+          "Products could not be loaded. Please try again later.";
+      }
+    }
+
+    console.error("Could not load collection products:", error);
+  }
 }
+
+loadCollectionProducts();
