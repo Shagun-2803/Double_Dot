@@ -3,13 +3,42 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 
 const app = express();
-const port = 3000;
+const port = Number(process.env.PORT) || 3000;
+const allowedOrigins = (process.env.CORS_ORIGINS || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 const productsFilePath = path.join(
   __dirname,
   "data",
   "products.json"
 );
+
+app.use((request, response, next) => {
+  const origin = request.get("Origin");
+  response.vary("Origin");
+
+  if (origin && allowedOrigins.includes(origin)) {
+    response.setHeader("Access-Control-Allow-Origin", origin);
+    response.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+    response.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+
+  if (request.method === "OPTIONS") {
+    if (origin && !allowedOrigins.includes(origin)) {
+      return response.sendStatus(403);
+    }
+
+    return response.sendStatus(204);
+  }
+
+  next();
+});
+
+app.get("/health", (request, response) => {
+  response.json({ status: "ok" });
+});
 
 app.get("/api/products", async (request, response) => {
   try {
@@ -30,8 +59,8 @@ app.use((request, response) => {
   });
 });
 
-const server = app.listen(port, () => {
-  console.log(`Double Dot API is running at http://localhost:${port}`);
+const server = app.listen(port, "0.0.0.0", () => {
+  console.log(`Double Dot API is listening on port ${port}`);
 });
 
 server.on("error", (error) => {
