@@ -1,4 +1,4 @@
-const PRODUCTS_API_URL = "/api/products";
+const PRODUCTS_API_URL = "https://double-dot-api.onrender.com/api/products";
 
 const COLLECTION_IMAGE_OVERRIDES = {
   "retro-muse": "graphic-theme_4-3-2176.png",
