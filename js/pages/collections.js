@@ -70,6 +70,12 @@ function normalizeProduct(product) {
   };
 }
 
+function productMatchesAudience(product, audience) {
+  return Array.isArray(product.audience)
+    ? product.audience.includes(audience)
+    : product.audience === audience;
+}
+
 const imageUrl = (filename) =>
   new URL(`../../assets/images/${filename}`, import.meta.url).href;
 
@@ -340,7 +346,7 @@ function initializeCollectionPage(page, products, readFiltersFromUrl = false) {
     const visibleProducts = products.filter((product) => {
       const matchesAudience =
         activeFilters.audience === "all" ||
-        product.audience === activeFilters.audience;
+        productMatchesAudience(product, activeFilters.audience);
 
       const matchesFit =
         activeFilters.fit === "all" || product.fit === activeFilters.fit;
@@ -734,14 +740,14 @@ async function loadCollectionProducts() {
     if (menPage) {
       initializeCollectionPage(
         menPage,
-        products.filter((product) => product.audience === "men")
+        products.filter((product) => productMatchesAudience(product, "men"))
       );
     }
 
     if (womenPage) {
       initializeCollectionPage(
         womenPage,
-        products.filter((product) => product.audience === "women")
+        products.filter((product) => productMatchesAudience(product, "women"))
       );
     }
 

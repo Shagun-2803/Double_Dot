@@ -115,7 +115,10 @@
     ],
     "theme": null,
     "fit": null,
-    "audience": null,
+    "audience": [
+      "men",
+      "women"
+    ],
     "price": 1400,
     "originalPrice": null,
     "colors": null,
@@ -127,7 +130,6 @@
     "unconfirmedFields": [
       "theme",
       "fit",
-      "audience",
       "colors",
       "description",
       "fabric",
@@ -146,7 +148,10 @@
     ],
     "theme": "minimalism",
     "fit": null,
-    "audience": null,
+    "audience": [
+      "men",
+      "women"
+    ],
     "price": null,
     "originalPrice": null,
     "colors": null,
@@ -157,7 +162,6 @@
     "modelNotes": null,
     "unconfirmedFields": [
       "fit",
-      "audience",
       "price",
       "colors",
       "description",
