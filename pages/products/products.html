@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#ffffff">
     <meta
       name="description"
-      content="Discover the Double Dot Oversized Fit T-Shirt."
+      content="Discover Double Dot products."
     >
-    <title>Oversized Fit T-Shirt | Double Dot</title>
+    <title>Product | Double Dot</title>
 
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/responsive.css">
@@ -20,163 +20,67 @@
       <div id="site-header"></div>
 
       <main id="main-content" tabindex="-1">
-        <div id="product-page" data-page="product">
+        <div id="product-page" data-page="product" aria-busy="true">
           <nav class="product-breadcrumb" aria-label="Breadcrumb">
             <a href="../../index.html">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="../collections/all.html?audience=men">Men</a>
+            <a href="../collections/all.html">Collections</a>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Oversized Fit T-Shirt</span>
+            <span aria-current="page">Product</span>
           </nav>
 
-          <section class="product-detail" aria-labelledby="product-title">
+          <div class="product-load-state" data-product-load-state role="status" aria-live="polite">
+            <p class="product-info__description" data-product-load-message>Loading product details…</p>
+            <button class="product-actions__add" type="button" data-product-retry hidden>Try again</button>
+            <a class="product-info__description" href="../collections/all.html" data-product-collections hidden>Back to collections</a>
+          </div>
+
+          <section class="product-detail" aria-labelledby="product-title" hidden style="display: none">
             <div class="product-gallery">
               <div class="product-gallery__main">
                 <img
                   class="product-gallery__main-image"
-                  src="../../assets/images/rectangle-62-3609.png"
-                  alt="Double Dot Oversized Fit T-Shirt in charcoal black"
+                  alt=""
                   data-product-main-image
+                  hidden
                 >
+                <p class="product-info__size-note" data-product-image-status hidden></p>
               </div>
 
-              <div class="product-gallery__thumbnails" aria-label="Product images">
-                <button
-                  class="product-gallery__thumbnail is-active"
-                  type="button"
-                  aria-label="View product image 1"
-                  aria-pressed="true"
-                  data-product-image="../../assets/images/rectangle-62-3609.png"
-                >
-                  <img
-                    src="../../assets/images/rectangle-62-3609.png"
-                    alt=""
-                  >
-                </button>
-
-                <button
-                  class="product-gallery__thumbnail"
-                  type="button"
-                  aria-label="View product image 2"
-                  aria-pressed="false"
-                  data-product-image="../../assets/images/image-57-3614.png"
-                >
-                  <img
-                    src="../../assets/images/image-57-3614.png"
-                    alt=""
-                  >
-                </button>
-
-                <button
-                  class="product-gallery__thumbnail"
-                  type="button"
-                  aria-label="View product image 3"
-                  aria-pressed="false"
-                  data-product-image="../../assets/images/image-58-3616.png"
-                >
-                  <img
-                    src="../../assets/images/image-58-3616.png"
-                    alt=""
-                  >
-                </button>
-              </div>
+              <div class="product-gallery__thumbnails" aria-label="Product images"></div>
             </div>
 
             <div class="product-info">
-              <p class="product-info__eyebrow">Bestseller · Oversized Fit</p>
-              <h1 class="product-info__title" id="product-title">
-                Oversized Fit T-Shirt
-              </h1>
+              <p class="product-info__eyebrow"></p>
+              <h1 class="product-info__title" id="product-title">Product</h1>
 
               <div class="product-price" aria-label="Price">
-                <span class="product-price__current">₹1,404</span>
-                <span class="product-price__original">₹1,800</span>
+                <span class="product-price__current">Loading…</span>
+                <span class="product-price__original" hidden></span>
                 <span class="product-price__tax">Inclusive of all taxes</span>
-                <span class="product-price__discount">22% Discount</span>
+                <span class="product-price__discount" hidden></span>
               </div>
 
-              <p class="product-info__description">
-                Constructed with heavyweight 280 GSM cotton twill. Features
-                drop shoulders, dual patch chest pockets, and a clean,
-                structured boxy drape engineered for year-round layering.
-              </p>
+              <p class="product-info__description" data-product-description></p>
 
               <fieldset class="product-color">
                 <legend>
-                  Color: <span data-selected-color>Charcoal Black</span>
+                  Color: <span data-selected-color>Loading…</span>
                 </legend>
 
-                <div class="product-color__options">
-                  <button
-                    class="product-color__swatch is-active"
-                    type="button"
-                    aria-label="Charcoal Black"
-                    aria-pressed="true"
-                    data-color-name="Charcoal Black"
-                    data-color-value="#1c1c1c"
-                  ></button>
-                  <button
-                    class="product-color__swatch"
-                    type="button"
-                    aria-label="Stone Grey"
-                    aria-pressed="false"
-                    data-color-name="Stone Grey"
-                    data-color-value="#b5b5b5"
-                  ></button>
-                  <button
-                    class="product-color__swatch"
-                    type="button"
-                    aria-label="Ivory"
-                    aria-pressed="false"
-                    data-color-name="Ivory"
-                    data-color-value="#f0f0f0"
-                  ></button>
-                </div>
+                <div class="product-color__options"></div>
               </fieldset>
 
               <fieldset class="product-sizes">
                 <div class="product-sizes__heading">
                   <legend>Select Size</legend>
-                  <button class="product-size-guide-link" type="button" data-size-guide-open>Size Guide</button>
+                  <button class="product-size-guide-link" type="button" data-size-guide-open disabled>Size guide unavailable</button>
                 </div>
 
-                <div class="product-sizes__options">
-                  <button
-                    class="product-size is-active"
-                    type="button"
-                    aria-pressed="true"
-                    data-size="S"
-                  >S</button>
-                  <button
-                    class="product-size"
-                    type="button"
-                    aria-pressed="false"
-                    data-size="M"
-                  >M</button>
-                  <button
-                    class="product-size"
-                    type="button"
-                    aria-pressed="false"
-                    data-size="L"
-                  >L</button>
-                  <button
-                    class="product-size"
-                    type="button"
-                    aria-pressed="false"
-                    data-size="XL"
-                  >XL</button>
-                  <button
-                    class="product-size"
-                    type="button"
-                    aria-pressed="false"
-                    data-size="XXL"
-                  >XXL</button>
-                </div>
+                <div class="product-sizes__options"></div>
               </fieldset>
 
-              <p class="product-info__size-note">
-                Model is 6'1" and wears size L.
-              </p>
+              <p class="product-info__size-note" data-product-model-notes>Model information will appear when available.</p>
 
               <div class="product-quantity">
                 <span>Quantity</span>
@@ -192,10 +96,11 @@
                   class="product-actions__add"
                   type="button"
                   data-add-to-bag
+                  disabled
                 >
                   <span aria-hidden="true">▣</span> Add to Bag
                 </button>
-                <button class="product-actions__buy" type="button" data-buy-now>Buy Now</button>
+                <button class="product-actions__buy" type="button" data-buy-now disabled>Buy Now</button>
                 <button
                   class="product-actions__wishlist"
                   type="button"
@@ -214,16 +119,12 @@
               <div class="product-accordions">
                 <details class="product-accordion">
                   <summary>Fabric &amp; Composition</summary>
-                  <p>
-                    100% combed heavy cotton twill · 280 GSM. Made for a structured, heavyweight feel and everyday wear.
-                  </p>
+                  <p>Fabric information will appear when available.</p>
                 </details>
 
                 <details class="product-accordion">
                   <summary>Garment Care</summary>
-                  <p>
-                    Machine wash cold with like colors. Line dry inside out. Do not tumble dry or iron directly over the print.
-                  </p>
+                  <p>Care information will appear when available.</p>
                 </details>
 
                 <details class="product-accordion">
@@ -238,60 +139,19 @@
                 <form method="dialog"><button class="product-size-guide__close" aria-label="Close size guide">×</button></form>
                 <p class="product-info__eyebrow">Find your fit</p>
                 <h2>Size Guide</h2>
-                <p>Choose your usual size for the intended oversized fit. Exact garment measurements can be added once the product size chart is confirmed.</p>
+                <p>Size measurements are unavailable until confirmed product size information is provided.</p>
               </dialog>
             </div>
           </section>
 
-          <section class="product-recommendations" aria-labelledby="recommendations-title">
+          <section class="product-recommendations" aria-labelledby="recommendations-title" hidden style="display: none">
             <h2 id="recommendations-title">You May Like</h2>
 
             <div class="product-recommendations__grid">
-              <a class="product-card" href="./products.html">
-                <img
-                  src="../../assets/images/node-119.png"
-                  alt="Retro Muse oversized T-shirt"
-                  loading="lazy"
-                >
-                <span class="product-card__theme">Retro</span>
-                <span class="product-card__name">Oversized Fit T-Shirt</span>
-                <span class="product-card__price">₹1,299</span>
-              </a>
-
-              <a class="product-card" href="./products.html">
-                <img
-                  src="../../assets/images/top.png"
-                  alt="Everyday cap-sleeve top"
-                  loading="lazy"
-                >
-                <span class="product-card__theme">Minimalism</span>
-                <span class="product-card__name">Everyday Fit T-Shirt</span>
-                <span class="product-card__price">₹999</span>
-              </a>
-
-              <a class="product-card" href="./products.html">
-                <img
-                  src="../../assets/images/shirt.png"
-                  alt="Relaxed fit cotton-linen shirt"
-                  loading="lazy"
-                >
-                <span class="product-card__theme">Minimalism</span>
-                <span class="product-card__name">
-                  Relaxed Fit Cotton-Linen Shirt
-                </span>
-                <span class="product-card__price">₹1,599</span>
-              </a>
-
-              <a class="product-card" href="./products.html">
-                <img
-                  src="../../assets/images/graphic-theme_4-3-835.png"
-                  alt="Vintage phone graphic T-shirt"
-                  loading="lazy"
-                >
-                <span class="product-card__theme">Graphic</span>
-                <span class="product-card__name">Oversized T-Shirt</span>
-                <span class="product-card__price">₹1,249</span>
-              </a>
+              <a class="product-card" href="./products.html" hidden><img alt="" loading="lazy"><span class="product-card__theme"></span><span class="product-card__name"></span><span class="product-card__price"></span></a>
+              <a class="product-card" href="./products.html" hidden><img alt="" loading="lazy"><span class="product-card__theme"></span><span class="product-card__name"></span><span class="product-card__price"></span></a>
+              <a class="product-card" href="./products.html" hidden><img alt="" loading="lazy"><span class="product-card__theme"></span><span class="product-card__name"></span><span class="product-card__price"></span></a>
+              <a class="product-card" href="./products.html" hidden><img alt="" loading="lazy"><span class="product-card__theme"></span><span class="product-card__name"></span><span class="product-card__price"></span></a>
             </div>
           </section>
         </div>

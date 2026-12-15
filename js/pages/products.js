@@ -4,330 +4,23 @@
   const page = document.querySelector("#product-page[data-page='product']");
   if (!page) return;
 
-  const products = [
-    {
-      id: "retro-muse",
-      name: "Oversized Fit T-Shirt",
-      image: "rectangle-62-3609.png",
-      theme: "bestseller",
-      fit: "oversized",
-      audience: "men",
-      price: 1404,
-      originalPrice: 1800,
-      discount: "22% Discount",
-      gallery: ["rectangle-62-3609.png", "image-57-3614.png", "image-58-3616.png"],
-      colors: [
-        { name: "Charcoal Black", value: "#1c1c1c" },
-        { name: "Stone Grey", value: "#b5b5b5" },
-        { name: "Ivory", value: "#f0f0f0" },
-      ],
-    },
-    {
-      id: "everyday-cap-sleeve",
-      name: "Everyday Fit T-Shirt",
-      image: "top.png",
-      theme: "minimalism",
-      fit: "everyday",
-      audience: "men",
-      price: 999,
-      originalPrice: 1299,
-      discount: "20% Discount",
-      colors: [],
-    },
-    {
-      id: "relaxed-cotton-linen",
-      name: "Relaxed Fit Cotton-Linen Shirt",
-      image: "shirt.png",
-      theme: "minimalism",
-      fit: "relaxed",
-      audience: "men",
-      price: 1599,
-      originalPrice: 1899,
-      discount: "15% Discount",
-      colors: [],
-    },
-    {
-      id: "everyday-overshirt",
-      name: "Everyday Overshirt",
-      image: "overshirt.png",
-      gallery: ["overshirt.png"],
-      theme: "requires-confirmation",
-      fit: "requires-confirmation",
-      audience: "men",
-      price: 1400,
-      originalPrice: null,
-      discount: null,
-      colors: [],
-      description: null,
-      fabric: null,
-      care: null,
-      sizes: null,
-      modelNotes: null,
-      confirmationRequired: [
-        "theme",
-        "fit",
-        "available colours",
-        "fabric",
-        "product description",
-        "size range",
-        "model notes",
-      ],
-    },
-    {
-      id: "straight-fit-trousers",
-      name: "Straight Fit Trousers",
-      image: "trousers.png",
-      gallery: ["trousers.png"],
-      theme: "requires-confirmation",
-      fit: "requires-confirmation",
-      audience: "requires-confirmation",
-      price: 1400,
-      originalPrice: null,
-      discount: null,
-      colors: [],
-      description: null,
-      fabric: null,
-      care: null,
-      sizes: null,
-      modelNotes: null,
-      confirmationRequired: [
-        "audience",
-        "theme",
-        "fit",
-        "available colours",
-        "fabric",
-        "product description",
-        "size range",
-        "model notes",
-      ],
-    },
-    {
-      id: "brain-blossom-heavyweight-drape",
-      name: "Brain Blossom Heavyweight Drape",
-      image: "theme-minimalism.jpg",
-      gallery: ["theme-minimalism.jpg", "node-126.png"],
-      theme: "minimalism",
-      fit: "requires-confirmation",
-      audience: "requires-confirmation",
-      price: null,
-      originalPrice: null,
-      discount: null,
-      colors: [],
-      description: null,
-      fabric: null,
-      care: null,
-      sizes: null,
-      modelNotes: null,
-      confirmationRequired: [
-        "audience",
-        "fit",
-        "current price",
-        "available colours",
-        "fabric",
-        "product description",
-        "size range",
-        "model notes",
-      ],
-    },
-    {
-      id: "vintage-phone-whimsy",
-      name: "Oversized T-Shirt",
-      image: "graphic-theme_4-3-835.png",
-      theme: "graphic",
-      fit: "oversized",
-      audience: "men",
-      price: 1249,
-      originalPrice: 1549,
-      discount: "20% Discount",
-      colors: [
-        { name: "Slate", value: "#6c727a" },
-        { name: "Black", value: "#121212" },
-        { name: "White", value: "#f8f8f8" },
-      ],
-    },
-    {
-      id: "dotted-geometry",
-      name: "Relaxed Fit T-Shirt",
-      image: "tattoo_4-1-1353.png",
-      theme: "tattoo",
-      fit: "relaxed",
-      audience: "men",
-      price: 1149,
-      originalPrice: 1549,
-      discount: "25% Discount",
-      colors: [{ name: "White", value: "#f7f7f7" }],
-    },
-    {
-      id: "studio-pleated-typography",
-      name: "Everyday Fit T-Shirt",
-      image: "typo_5-2-1454.png",
-      theme: "typography",
-      fit: "everyday",
-      audience: "men",
-      price: 999,
-      originalPrice: 1299,
-      discount: "20% Discount",
-      colors: [],
-    },
-    {
-      id: "studio-pleated-retro",
-      name: "Oversized Fit T-Shirt",
-      image: "retro-theme_15-11-419.png",
-      theme: "retro",
-      fit: "oversized",
-      audience: "men",
-      price: 1299,
-      originalPrice: 1599,
-      discount: "18% Discount",
-      colors: [
-        { name: "Charcoal", value: "#303030" },
-        { name: "Sand", value: "#c19b62" },
-        { name: "Ivory", value: "#f7f7f7" },
-      ],
-    },
-    {
-      id: "studio-pleated-typography-2",
-      name: "Relaxed Fit T-Shirt",
-      image: "typo_7-2-1492.png",
-      theme: "typography",
-      fit: "relaxed",
-      audience: "men",
-      price: 1549,
-      originalPrice: 1899,
-      discount: "15% Discount",
-      colors: [
-        { name: "Black", value: "#121212" },
-        { name: "White", value: "#f8f8f8" },
-      ],
-    },
-    {
-      id: "women-retro-muse",
-      name: "Oversized Fit T-Shirt",
-      image: "node-119.png",
-      theme: "retro",
-      fit: "oversized",
-      audience: "women",
-      price: 1299,
-      originalPrice: 1599,
-      discount: "18% Discount",
-      colors: [
-        { name: "Charcoal", value: "#303030" },
-        { name: "Sand", value: "#c19b62" },
-        { name: "Ivory", value: "#f7f7f7" },
-      ],
-    },
-    {
-      id: "women-everyday-top",
-      name: "Everyday Fit T-Shirt",
-      image: "top.png",
-      theme: "minimalism",
-      fit: "everyday",
-      audience: "women",
-      price: 999,
-      originalPrice: 1299,
-      discount: "20% Discount",
-      colors: [],
-    },
-    {
-      id: "women-relaxed-shirt",
-      name: "Relaxed Fit Shirt",
-      image: "shirt.png",
-      theme: "minimalism",
-      fit: "relaxed",
-      audience: "women",
-      price: 1599,
-      originalPrice: 1899,
-      discount: "15% Discount",
-      colors: [],
-    },
-    {
-      id: "women-graphic-tee",
-      name: "Oversized Graphic T-Shirt",
-      image: "graphic-theme_4-3-835.png",
-      theme: "graphic",
-      fit: "oversized",
-      audience: "women",
-      price: 1249,
-      originalPrice: 1549,
-      discount: "20% Discount",
-      colors: [
-        { name: "Slate", value: "#6c727a" },
-        { name: "Black", value: "#121212" },
-        { name: "White", value: "#f8f8f8" },
-      ],
-    },
-    {
-      id: "women-tattoo-tee",
-      name: "Relaxed Fit T-Shirt",
-      image: "tattoo_4-1-1353.png",
-      theme: "tattoo",
-      fit: "relaxed",
-      audience: "women",
-      price: 1149,
-      originalPrice: 1549,
-      discount: "25% Discount",
-      colors: [{ name: "White", value: "#f7f7f7" }],
-    },
-    {
-      id: "women-typography-tee",
-      name: "Everyday Fit T-Shirt",
-      image: "typo_5-2-1454.png",
-      theme: "typography",
-      fit: "everyday",
-      audience: "women",
-      price: 999,
-      originalPrice: 1299,
-      discount: "20% Discount",
-      colors: [],
-    },
-    {
-      id: "women-retro-tee",
-      name: "Oversized Fit T-Shirt",
-      image: "retro-theme_15-11-419.png",
-      theme: "retro",
-      fit: "oversized",
-      audience: "women",
-      price: 1299,
-      originalPrice: 1599,
-      discount: "18% Discount",
-      colors: [
-        { name: "Charcoal", value: "#303030" },
-        { name: "Sand", value: "#c19b62" },
-        { name: "Ivory", value: "#f7f7f7" },
-      ],
-    },
-    {
-      id: "women-typography-tee-2",
-      name: "Relaxed Fit T-Shirt",
-      image: "typo_7-2-1492.png",
-      theme: "typography",
-      fit: "relaxed",
-      audience: "women",
-      price: 1549,
-      originalPrice: 1899,
-      discount: "15% Discount",
-      colors: [
-        { name: "Black", value: "#121212" },
-        { name: "White", value: "#f8f8f8" },
-      ],
-    },
-  ];
-
-  const fallbackProduct = products[0];
+  const PRODUCT_API_BASE = "https://double-dot-api.onrender.com/api/products";
+  const productDetail = page.querySelector(".product-detail");
+  const recommendationSection = page.querySelector(".product-recommendations");
+  const recommendationGrid = page.querySelector(
+    ".product-recommendations__grid"
+  );
+  const loadState = page.querySelector("[data-product-load-state]");
+  const loadMessage = page.querySelector("[data-product-load-message]");
+  const retryButton = page.querySelector("[data-product-retry]");
+  const collectionsLink = page.querySelector("[data-product-collections]");
   const requestedId = new URLSearchParams(window.location.search).get("product");
-  const product =
-    products.find((item) => item.id === requestedId) || fallbackProduct;
-  const imageUrl = (filename) =>
-    new URL(`../../assets/images/${filename}`, import.meta.url).href;
-  const money = (amount) => `₹${Number(amount).toLocaleString("en-IN")}`;
-  const capitalize = (value) =>
-    value.charAt(0).toUpperCase() + value.slice(1);
 
   const mainImage = page.querySelector("[data-product-main-image]");
   const thumbnailList = page.querySelector(".product-gallery__thumbnails");
+  const imageStatus = page.querySelector("[data-product-image-status]");
   const colorList = page.querySelector(".product-color__options");
   const colorLabel = page.querySelector("[data-selected-color]");
-  const sizeButtons = [...page.querySelectorAll("[data-size]")];
   const addToBagButton = page.querySelector("[data-add-to-bag]");
   const wishlistButton = page.querySelector("[data-add-to-wishlist]");
   const buyNowButton = page.querySelector("[data-buy-now]");
@@ -340,38 +33,37 @@
   const originalPrice = page.querySelector(".product-price__original");
   const discount = page.querySelector(".product-price__discount");
   const breadcrumb = page.querySelector(".product-breadcrumb");
-  const description = page.querySelector(".product-info__description");
-  const modelNotes = page.querySelector(".product-info__size-note");
+  const description = page.querySelector(".product-info__description[data-product-description]");
+  const modelNotes = page.querySelector("[data-product-model-notes]");
   const sizeOptions = page.querySelector(".product-sizes__options");
   const accordionParagraphs = [
     ...page.querySelectorAll(".product-accordion p"),
   ];
-  const recommendationGrid = page.querySelector(
-    ".product-recommendations__grid"
-  );
 
-  const status = document.createElement("p");
-  status.className = "visually-hidden";
-  status.setAttribute("role", "status");
-  status.setAttribute("aria-live", "polite");
-  page.querySelector(".product-actions")?.after(status);
+  const actionStatus = document.createElement("p");
+  actionStatus.className = "visually-hidden";
+  actionStatus.setAttribute("role", "status");
+  actionStatus.setAttribute("aria-live", "polite");
+  page.querySelector(".product-actions")?.after(actionStatus);
 
-  const hasPendingDetails = Boolean(product.confirmationRequired?.length);
-  let selectedSize = hasPendingDetails
-    ? ""
-    : page.querySelector("[data-size][aria-pressed='true']")?.dataset.size ||
-      "S";
-  let colors = product.colors.length
-    ? product.colors
-    : hasPendingDetails
-      ? []
-      : [{ name: "Black", value: "#121212" }];
-  let selectedColor = colors[0]?.name || "";
+  let product = null;
+  let selectedSize = "";
+  let selectedColor = "";
   let quantity = 1;
+  let colorButtons = [];
+  let sizeButtons = [];
+  let loadAttempt = 0;
+
+  const money = (amount) => `₹${Number(amount).toLocaleString("en-IN")}`;
+  const capitalize = (value) =>
+    value.charAt(0).toUpperCase() + value.slice(1);
+  const imageUrl = (filename) =>
+    new URL(`../../assets/images/${filename}`, import.meta.url).href;
 
   function readStorage(key, fallback) {
     try {
-      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+      const value = JSON.parse(localStorage.getItem(key));
+      return value ?? fallback;
     } catch {
       return fallback;
     }
@@ -386,30 +78,394 @@
     }
   }
 
-  function pendingLabel(value) {
-    return value === "requires-confirmation"
-      ? "Requires confirmation"
-      : capitalize(value || "");
+  function savedProductIds() {
+    const saved = readStorage("dd_wishlist", []);
+    if (!Array.isArray(saved)) return [];
+
+    return saved.map((item) =>
+      typeof item === "string" ? item : item?.id || item?.productId || ""
+    );
+  }
+
+  function isObject(value) {
+    return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function normalizeProduct(rawProduct, expectedId = null) {
+    if (
+      !isObject(rawProduct) ||
+      typeof rawProduct.id !== "string" ||
+      !rawProduct.id.trim() ||
+      typeof rawProduct.name !== "string" ||
+      !rawProduct.name.trim() ||
+      (expectedId && rawProduct.id !== expectedId)
+    ) {
+      throw new Error("The product API returned an invalid product.");
+    }
+
+    for (const field of ["images", "colors", "sizes", "unconfirmedFields"]) {
+      const value = rawProduct[field];
+      if (value != null && !Array.isArray(value)) {
+        throw new Error("The product API returned an invalid product.");
+      }
+    }
+
+    if (
+      rawProduct.audience != null &&
+      typeof rawProduct.audience !== "string" &&
+      !Array.isArray(rawProduct.audience)
+    ) {
+      throw new Error("The product API returned an invalid product.");
+    }
+
+    if (
+      Array.isArray(rawProduct.audience) &&
+      rawProduct.audience.some((audience) => typeof audience !== "string")
+    ) {
+      throw new Error("The product API returned an invalid product.");
+    }
+
+    for (const field of ["price", "originalPrice"]) {
+      if (
+        rawProduct[field] != null &&
+        (typeof rawProduct[field] !== "number" ||
+          !Number.isFinite(rawProduct[field]))
+      ) {
+        throw new Error("The product API returned an invalid product.");
+      }
+    }
+
+    const unconfirmedFields = Array.isArray(rawProduct.unconfirmedFields)
+      ? rawProduct.unconfirmedFields.filter(
+          (field) => typeof field === "string"
+        )
+      : [];
+    const unconfirmed = new Set(unconfirmedFields);
+    const images = (Array.isArray(rawProduct.images) ? rawProduct.images : [])
+      .filter((filename) => typeof filename === "string" && filename.trim());
+    const colors = (Array.isArray(rawProduct.colors) ? rawProduct.colors : [])
+      .filter(
+        (color) =>
+          isObject(color) &&
+          typeof color.name === "string" &&
+          color.name.trim() &&
+          typeof color.value === "string" &&
+          color.value.trim() &&
+          (color.image == null || typeof color.image === "string")
+      );
+    const sizes =
+      !unconfirmed.has("sizes") && Array.isArray(rawProduct.sizes)
+        ? rawProduct.sizes.filter(
+            (size) => typeof size === "string" && size.trim()
+          )
+        : [];
+    const audienceValues = Array.isArray(rawProduct.audience)
+      ? rawProduct.audience.filter((audience) => audience.trim())
+      : typeof rawProduct.audience === "string" && rawProduct.audience.trim()
+        ? [rawProduct.audience]
+        : [];
+    const priceConfirmed =
+      !unconfirmed.has("price") && typeof rawProduct.price === "number";
+    const originalPriceConfirmed =
+      !unconfirmed.has("originalPrice") &&
+      typeof rawProduct.originalPrice === "number";
+    const colorsConfirmed =
+      !unconfirmed.has("colors") && Array.isArray(rawProduct.colors);
+    const sizesConfirmed =
+      !unconfirmed.has("sizes") && Array.isArray(rawProduct.sizes);
+    const themeConfirmed =
+      !unconfirmed.has("theme") && typeof rawProduct.theme === "string";
+    const fitConfirmed =
+      !unconfirmed.has("fit") && typeof rawProduct.fit === "string";
+
+    let computedDiscount = null;
+    if (
+      priceConfirmed &&
+      originalPriceConfirmed &&
+      rawProduct.originalPrice > rawProduct.price &&
+      rawProduct.originalPrice > 0
+    ) {
+      computedDiscount = `${Math.round(
+        ((rawProduct.originalPrice - rawProduct.price) /
+          rawProduct.originalPrice) *
+          100
+      )}% Discount`;
+    }
+
+    return {
+      id: rawProduct.id,
+      name: rawProduct.name,
+      images,
+      image: images[0] || null,
+      gallery: images,
+      theme: themeConfirmed ? rawProduct.theme : null,
+      fit: fitConfirmed ? rawProduct.fit : null,
+      audience: unconfirmed.has("audience") ? null : rawProduct.audience ?? null,
+      audienceValues: unconfirmed.has("audience") ? [] : audienceValues,
+      price: priceConfirmed ? rawProduct.price : null,
+      originalPrice: originalPriceConfirmed ? rawProduct.originalPrice : null,
+      discount: computedDiscount,
+      priceConfirmed,
+      originalPriceConfirmed,
+      colors,
+      colorsConfirmed,
+      sizes,
+      sizesConfirmed,
+      description:
+        !unconfirmed.has("description") &&
+        typeof rawProduct.description === "string"
+          ? rawProduct.description
+          : null,
+      fabric:
+        !unconfirmed.has("fabric") && typeof rawProduct.fabric === "string"
+          ? rawProduct.fabric
+          : null,
+      care:
+        !unconfirmed.has("care") && typeof rawProduct.care === "string"
+          ? rawProduct.care
+          : null,
+      modelNotes:
+        !unconfirmed.has("modelNotes") &&
+        typeof rawProduct.modelNotes === "string"
+          ? rawProduct.modelNotes
+          : null,
+      unconfirmedFields,
+    };
+  }
+
+  function fieldLabel(value, confirmed, pendingText) {
+    return confirmed && value ? capitalize(value) : pendingText;
+  }
+
+  function setMainImage(filename, altText) {
+    if (!mainImage) return;
+
+    if (!filename) {
+      mainImage.removeAttribute("src");
+      mainImage.alt = "";
+      mainImage.hidden = true;
+      if (imageStatus) {
+        imageStatus.hidden = false;
+        imageStatus.textContent = "Product images are unavailable.";
+      }
+      return;
+    }
+
+    mainImage.hidden = false;
+    mainImage.src = imageUrl(filename);
+    mainImage.alt = altText;
+    mainImage.onerror = () => {
+      mainImage.removeAttribute("src");
+      mainImage.hidden = true;
+      if (imageStatus) {
+        imageStatus.hidden = false;
+        imageStatus.textContent = "This product image could not be loaded.";
+      }
+    };
+    if (imageStatus) imageStatus.hidden = true;
+  }
+
+  function renderGallery() {
+    const galleryImages = product.gallery;
+    setMainImage(
+      galleryImages[0],
+      galleryImages[0] ? product.name : ""
+    );
+
+    if (!thumbnailList) return;
+    thumbnailList.replaceChildren();
+    thumbnailList.hidden = galleryImages.length === 0;
+
+    galleryImages.forEach((filename, index) => {
+      const button = document.createElement("button");
+      button.className = `product-gallery__thumbnail${
+        index === 0 ? " is-active" : ""
+      }`;
+      button.type = "button";
+      button.setAttribute("aria-label", `View product image ${index + 1}`);
+      button.setAttribute("aria-pressed", String(index === 0));
+      button.dataset.productImage = imageUrl(filename);
+
+      const image = document.createElement("img");
+      image.src = imageUrl(filename);
+      image.alt = "";
+      image.onerror = () => {
+        button.hidden = true;
+      };
+      button.append(image);
+
+      button.addEventListener("click", () => {
+        setMainImage(filename, `${product.name} product view`);
+        thumbnailList
+          .querySelectorAll(".product-gallery__thumbnail")
+          .forEach((thumbnail) => {
+            const isActive = thumbnail === button;
+            thumbnail.classList.toggle("is-active", isActive);
+            thumbnail.setAttribute("aria-pressed", String(isActive));
+          });
+      });
+
+      thumbnailList.append(button);
+    });
+  }
+
+  function updatePurchaseControls() {
+    const sizesAvailable = product?.sizesConfirmed && product.sizes.length > 0;
+    const colorInformationAvailable = product?.colorsConfirmed;
+    const colorSelected = product?.colors.length === 0 || Boolean(selectedColor);
+    const canPurchase = Boolean(
+      product?.priceConfirmed &&
+        sizesAvailable &&
+        colorInformationAvailable &&
+        colorSelected
+    );
+
+    if (addToBagButton) addToBagButton.disabled = !canPurchase;
+    if (buyNowButton) buyNowButton.disabled = !canPurchase;
+  }
+
+  function renderSizes() {
+    if (!sizeOptions) return;
+    sizeOptions.replaceChildren();
+    sizeButtons = [];
+    selectedSize = "";
+
+    if (!product.sizesConfirmed) {
+      const pending = document.createElement("p");
+      pending.className = "product-info__size-note";
+      pending.textContent = "Size range requires confirmation.";
+      sizeOptions.append(pending);
+      if (sizeGuideButton) {
+        sizeGuideButton.disabled = true;
+        sizeGuideButton.textContent = "Size guide requires confirmation";
+      }
+      return;
+    }
+
+    if (product.sizes.length === 0) {
+      const unavailable = document.createElement("p");
+      unavailable.className = "product-info__size-note";
+      unavailable.textContent = "No sizes are currently listed.";
+      sizeOptions.append(unavailable);
+      if (sizeGuideButton) {
+        sizeGuideButton.disabled = true;
+        sizeGuideButton.textContent = "Size guide unavailable";
+      }
+      return;
+    }
+
+    if (sizeGuideButton) {
+      sizeGuideButton.disabled = false;
+      sizeGuideButton.textContent = "Size Guide";
+    }
+
+    product.sizes.forEach((size) => {
+      const button = document.createElement("button");
+      button.className = "product-size";
+      button.type = "button";
+      button.dataset.size = size;
+      button.setAttribute("aria-pressed", "false");
+      button.textContent = size;
+      button.addEventListener("click", () => {
+        selectedSize = size;
+        sizeButtons.forEach((sizeButton) => {
+          const isActive = sizeButton === button;
+          sizeButton.classList.toggle("is-active", isActive);
+          sizeButton.setAttribute("aria-pressed", String(isActive));
+        });
+        updatePurchaseControls();
+      });
+      sizeButtons.push(button);
+      sizeOptions.append(button);
+    });
+  }
+
+  function renderColors() {
+    if (!colorList) return;
+    colorList.replaceChildren();
+    colorButtons = [];
+    selectedColor = "";
+
+    if (!product.colorsConfirmed) {
+      if (colorLabel) colorLabel.textContent = "Colours require confirmation";
+      return;
+    }
+
+    if (product.colors.length === 0) {
+      if (colorLabel) colorLabel.textContent = "No colour variants listed";
+      return;
+    }
+
+    product.colors.forEach((color, index) => {
+      const button = document.createElement("button");
+      button.className = `product-color__swatch${index === 0 ? " is-active" : ""}`;
+      button.type = "button";
+      button.dataset.colorName = color.name;
+      button.dataset.colorValue = color.value;
+      button.style.setProperty("--swatch-color", color.value);
+      button.setAttribute("aria-label", color.name);
+      button.setAttribute("aria-pressed", String(index === 0));
+      button.addEventListener("click", () => {
+        selectedColor = color.name;
+        if (colorLabel) colorLabel.textContent = selectedColor;
+        colorButtons.forEach((swatch) => {
+          const isActive = swatch === button;
+          swatch.classList.toggle("is-active", isActive);
+          swatch.setAttribute("aria-pressed", String(isActive));
+        });
+        if (color.image) {
+          setMainImage(color.image, `${product.name} in ${selectedColor}`);
+        } else if (mainImage) {
+          mainImage.alt = `${product.name} in ${selectedColor}`;
+        }
+        updatePurchaseControls();
+      });
+      colorButtons.push(button);
+      colorList.append(button);
+    });
+
+    selectedColor = product.colors[0].name;
+    if (colorLabel) colorLabel.textContent = selectedColor;
+    updatePurchaseControls();
+  }
+
+  function audienceBreadcrumb() {
+    const audienceLink = breadcrumb?.querySelectorAll("a")[1];
+    if (!audienceLink) return;
+
+    const audiences = product.audienceValues;
+    if (audiences.length === 0) {
+      audienceLink.textContent = "Audience requires confirmation";
+      audienceLink.removeAttribute("href");
+      return;
+    }
+
+    audienceLink.textContent = audiences.length > 1
+      ? audiences.map(capitalize).join(" & ")
+      : capitalize(audiences[0]);
+    audienceLink.href = audiences.length > 1
+      ? "../collections/all.html"
+      : `../collections/all.html?audience=${encodeURIComponent(audiences[0])}`;
   }
 
   function renderProduct() {
     if (title) title.textContent = product.name;
+    document.title = `${product.name} | Double Dot`;
 
     if (eyebrow) {
-      const themeLabel = pendingLabel(product.theme);
-      const fitLabel = pendingLabel(product.fit);
-      eyebrow.textContent = `${themeLabel} · ${fitLabel}`;
+      const theme = fieldLabel(product.theme, Boolean(product.theme), "Theme pending confirmation");
+      const fit = fieldLabel(product.fit, Boolean(product.fit), "Fit pending confirmation");
+      eyebrow.textContent = `${theme} · ${fit}`;
     }
 
     if (currentPrice) {
-      currentPrice.textContent =
-        product.price == null
-          ? "Price requires confirmation"
-          : money(product.price);
+      currentPrice.textContent = product.priceConfirmed
+        ? money(product.price)
+        : "Price requires confirmation";
     }
 
     if (originalPrice) {
-      if (product.originalPrice == null) {
+      if (!product.originalPriceConfirmed) {
         originalPrice.hidden = true;
         originalPrice.textContent = "";
       } else {
@@ -428,201 +484,208 @@
       }
     }
 
-    document.title = `${product.name} | Double Dot`;
-
-    const audienceLink = breadcrumb?.querySelectorAll("a")[1];
-    if (audienceLink) {
-      if (
-        product.audience === "men" ||
-        product.audience === "women"
-      ) {
-        audienceLink.textContent = capitalize(product.audience);
-        audienceLink.href = `../collections/all.html?audience=${product.audience}`;
-      } else {
-        audienceLink.textContent = "Audience requires confirmation";
-        audienceLink.removeAttribute("href");
-      }
-    }
-
+    audienceBreadcrumb();
     const currentCrumb = breadcrumb?.querySelector("[aria-current='page']");
     if (currentCrumb) currentCrumb.textContent = product.name;
 
-    if (mainImage) {
-      mainImage.src = imageUrl(product.image);
-      mainImage.alt = selectedColor
-        ? `${product.name} in ${selectedColor}`
-        : product.name;
+    if (description) {
+      description.textContent = product.description ||
+        "Product description requires confirmation.";
+    }
+    if (modelNotes) {
+      modelNotes.textContent = product.modelNotes ||
+        "Model notes require confirmation.";
+    }
+    if (accordionParagraphs[0]) {
+      accordionParagraphs[0].textContent = product.fabric ||
+        "Fabric and composition require confirmation.";
+    }
+    if (accordionParagraphs[1]) {
+      accordionParagraphs[1].textContent = product.care ||
+        "Garment care details require confirmation.";
     }
 
-    if (thumbnailList) {
-      const galleryImages =
-        product.gallery ||
-        [product.image, product.image, product.image];
+    renderGallery();
+    renderColors();
+    renderSizes();
+    if (productDetail) {
+      productDetail.hidden = false;
+      productDetail.style.display = "";
+    }
+    page.setAttribute("aria-busy", "false");
+    updateWishlistButton();
+    updatePurchaseControls();
+  }
 
-      thumbnailList.replaceChildren(
-        ...galleryImages.map((filename, index) => {
-          const button = document.createElement("button");
-          button.className = `product-gallery__thumbnail${
-            index === 0 ? " is-active" : ""
-          }`;
-          button.type = "button";
-          button.setAttribute("aria-label", `View product image ${index + 1}`);
-          button.setAttribute("aria-pressed", String(index === 0));
-          button.dataset.productImage = imageUrl(filename);
+  function renderRecommendations(rawProducts) {
+    if (!recommendationGrid || !recommendationSection) return;
 
-          const image = document.createElement("img");
+    const cards = [...recommendationGrid.querySelectorAll(".product-card")];
+    const recommendations = rawProducts
+      .filter((item) => isObject(item) && item.id !== product.id)
+      .filter((item) => typeof item.id === "string" && typeof item.name === "string")
+      .slice(0, cards.length);
+
+    cards.forEach((card, index) => {
+      const recommendation = recommendations[index];
+      if (!recommendation) {
+        card.hidden = true;
+        card.style.display = "none";
+        return;
+      }
+
+      card.hidden = false;
+      card.style.display = "";
+      card.href = `./products.html?product=${encodeURIComponent(recommendation.id)}`;
+
+      const image = card.querySelector("img");
+      const theme = card.querySelector(".product-card__theme");
+      const name = card.querySelector(".product-card__name");
+      const price = card.querySelector(".product-card__price");
+      const filename = Array.isArray(recommendation.images)
+        ? recommendation.images.find((value) => typeof value === "string" && value.trim())
+        : null;
+      const pending = Array.isArray(recommendation.unconfirmedFields)
+        ? recommendation.unconfirmedFields
+        : [];
+
+      if (image) {
+        if (filename) {
           image.src = imageUrl(filename);
+          image.alt = recommendation.name;
+          image.hidden = false;
+          image.onerror = () => {
+            image.removeAttribute("src");
+            image.alt = "";
+            image.hidden = true;
+          };
+        } else {
+          image.removeAttribute("src");
           image.alt = "";
-          button.append(image);
+          image.hidden = true;
+        }
+      }
+      if (theme) {
+        theme.textContent =
+          !pending.includes("theme") && typeof recommendation.theme === "string"
+            ? capitalize(recommendation.theme)
+            : "Theme pending confirmation";
+      }
+      if (name) name.textContent = recommendation.name;
+      if (price) {
+        price.textContent =
+          !pending.includes("price") &&
+          typeof recommendation.price === "number" &&
+          Number.isFinite(recommendation.price)
+            ? money(recommendation.price)
+            : "Price requires confirmation";
+      }
+    });
 
-          button.addEventListener("click", () => {
-            if (mainImage) {
-              mainImage.src = button.dataset.productImage;
-              mainImage.alt = `${product.name} product view`;
-            }
+    recommendationSection.hidden = recommendations.length === 0;
+    recommendationSection.style.display = recommendations.length === 0 ? "none" : "";
+  }
 
-            thumbnailList
-              .querySelectorAll(".product-gallery__thumbnail")
-              .forEach((thumbnail) => {
-                const isActive = thumbnail === button;
-                thumbnail.classList.toggle("is-active", isActive);
-                thumbnail.setAttribute("aria-pressed", String(isActive));
-              });
-          });
+  async function loadRecommendations(currentAttempt) {
+    if (!recommendationSection || !recommendationGrid) return;
 
-          return button;
-        })
+    try {
+      const response = await fetch(PRODUCT_API_BASE, {
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error("Recommendations could not be loaded.");
+      const rawProducts = await response.json();
+      if (!Array.isArray(rawProducts)) {
+        throw new Error("The recommendation API returned invalid data.");
+      }
+      if (currentAttempt !== loadAttempt) return;
+      renderRecommendations(rawProducts);
+    } catch {
+      if (currentAttempt !== loadAttempt) return;
+      recommendationSection.hidden = true;
+      recommendationSection.style.display = "none";
+    }
+  }
+
+  function setLoadState(message, { retry = false, showCollections = false } = {}) {
+    if (loadState) loadState.hidden = false;
+    if (loadMessage) loadMessage.textContent = message;
+    if (retryButton) retryButton.hidden = !retry;
+    if (collectionsLink) collectionsLink.hidden = !showCollections;
+    if (productDetail) {
+      productDetail.hidden = true;
+      productDetail.style.display = "none";
+    }
+    if (recommendationSection) {
+      recommendationSection.hidden = true;
+      recommendationSection.style.display = "none";
+    }
+    page.setAttribute("aria-busy", "false");
+  }
+
+  async function loadProduct() {
+    const currentAttempt = ++loadAttempt;
+
+    if (!requestedId) {
+      setLoadState("No product was selected. Choose a product from the collections.", {
+        showCollections: true,
+      });
+      return;
+    }
+
+    if (retryButton) retryButton.disabled = true;
+    if (loadState) loadState.hidden = false;
+    if (loadMessage) loadMessage.textContent = "Loading product details…";
+    if (retryButton) retryButton.hidden = true;
+    if (collectionsLink) collectionsLink.hidden = true;
+    if (productDetail) {
+      productDetail.hidden = true;
+      productDetail.style.display = "none";
+    }
+    if (recommendationSection) {
+      recommendationSection.hidden = true;
+      recommendationSection.style.display = "none";
+    }
+    page.setAttribute("aria-busy", "true");
+
+    try {
+      const response = await fetch(
+        `${PRODUCT_API_BASE}/${encodeURIComponent(requestedId)}`,
+        { headers: { Accept: "application/json" } }
       );
-    }
 
-    if (colorList) {
-      colorList.replaceChildren(
-        ...colors.map((color, index) => {
-          const button = document.createElement("button");
-          button.className = `product-color__swatch${
-            index === 0 ? " is-active" : ""
-          }`;
-          button.type = "button";
-          button.dataset.colorName = color.name;
-          button.dataset.colorValue = color.value;
-          button.style.setProperty("--swatch-color", color.value);
-          button.setAttribute("aria-label", color.name);
-          button.setAttribute("aria-pressed", String(index === 0));
-
-          button.addEventListener("click", () => {
-            selectedColor = color.name;
-            if (colorLabel) colorLabel.textContent = selectedColor;
-            if (mainImage) {
-              mainImage.alt = `${product.name} in ${selectedColor}`;
-            }
-
-            colorList
-              .querySelectorAll(".product-color__swatch")
-              .forEach((swatch) => {
-                const isActive = swatch === button;
-                swatch.classList.toggle("is-active", isActive);
-                swatch.setAttribute("aria-pressed", String(isActive));
-              });
-          });
-
-          return button;
-        })
-      );
-    }
-
-    if (colorLabel) {
-      colorLabel.textContent = selectedColor || "Colours require confirmation";
-    }
-
-    if (hasPendingDetails) {
-      if (description) {
-        description.textContent =
-          product.description ||
-          "Product description requires confirmation.";
-      }
-
-      if (modelNotes) {
-        modelNotes.textContent =
-          product.modelNotes || "Model notes require confirmation.";
-      }
-
-      if (
-        product.confirmationRequired.includes("size range") &&
-        sizeOptions
-      ) {
-        const pendingSize = document.createElement("p");
-        pendingSize.textContent = "Size range requires confirmation.";
-        sizeOptions.replaceChildren(pendingSize);
-      }
-
-      if (
-        product.confirmationRequired.includes("size range") &&
-        sizeGuideButton
-      ) {
-        sizeGuideButton.disabled = true;
-        sizeGuideButton.textContent = "Size guide requires confirmation";
-      }
-
-      if (accordionParagraphs[0]) {
-        accordionParagraphs[0].textContent =
-          product.fabric || "Fabric and composition require confirmation.";
-      }
-
-      if (accordionParagraphs[1]) {
-        accordionParagraphs[1].textContent =
-          product.care || "Garment care details require confirmation.";
-      }
-
-      if (addToBagButton) addToBagButton.disabled = true;
-      if (buyNowButton) buyNowButton.disabled = true;
-    }
-
-    if (recommendationGrid) {
-      const recommendations = products
-        .filter((item) => item.id !== product.id)
-        .slice(0, 4);
-
-      recommendationGrid
-        .querySelectorAll(".product-card")
-        .forEach((card, index) => {
-          const recommendation = recommendations[index];
-          if (!recommendation) {
-            card.hidden = true;
-            return;
-          }
-
-          card.hidden = false;
-          card.href = `./products.html?product=${encodeURIComponent(
-            recommendation.id
-          )}`;
-
-          const image = card.querySelector("img");
-          const theme = card.querySelector(".product-card__theme");
-          const name = card.querySelector(".product-card__name");
-          const price = card.querySelector(".product-card__price");
-
-          if (image) {
-            image.src = imageUrl(recommendation.image);
-            image.alt = recommendation.name;
-          }
-          if (theme) theme.textContent = pendingLabel(recommendation.theme);
-          if (name) name.textContent = recommendation.name;
-          if (price) {
-            price.textContent =
-              recommendation.price == null
-                ? "Price requires confirmation"
-                : money(recommendation.price);
-          }
+      if (response.status === 404) {
+        setLoadState("Product not found. It may have been removed from the catalog.", {
+          showCollections: true,
         });
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(`Product request failed with status ${response.status}.`);
+      }
+
+      const rawProduct = await response.json();
+      product = normalizeProduct(rawProduct, requestedId);
+      renderProduct();
+      if (loadState) loadState.hidden = true;
+      void loadRecommendations(currentAttempt);
+    } catch {
+      if (currentAttempt !== loadAttempt) return;
+      setLoadState(
+        "We couldn't load this product. Check your connection and try again.",
+        { retry: true }
+      );
+    } finally {
+      if (currentAttempt === loadAttempt && retryButton) {
+        retryButton.disabled = false;
+      }
     }
   }
 
   function updateWishlistButton() {
-    if (!wishlistButton) return;
+    if (!wishlistButton || !product) return;
 
-    const savedIds = readStorage("dd_wishlist", []);
-    const isSaved = savedIds.includes(product.id);
-
+    const isSaved = savedProductIds().includes(product.id);
     wishlistButton.setAttribute("aria-pressed", String(isSaved));
     wishlistButton.setAttribute(
       "aria-label",
@@ -633,33 +696,17 @@
     wishlistButton.textContent = isSaved ? "♥" : "♡";
   }
 
-  sizeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      if (hasPendingDetails) return;
-
-      selectedSize = button.dataset.size || "";
-
-      sizeButtons.forEach((sizeButton) => {
-        const isActive = sizeButton === button;
-        sizeButton.classList.toggle("is-active", isActive);
-        sizeButton.setAttribute("aria-pressed", String(isActive));
-      });
-    });
-  });
-
   function addSelectedToBag({ openCart = true } = {}) {
-    if (
-      hasPendingDetails ||
-      product.price == null ||
-      !selectedColor
-    ) {
-      status.textContent =
-        "Product details require confirmation before this item can be purchased.";
+    if (!product) return false;
+    updatePurchaseControls();
+    if (addToBagButton?.disabled || buyNowButton?.disabled) {
+      actionStatus.textContent =
+        "Price, available sizes, or required colour information is not confirmed yet.";
       return false;
     }
 
     if (!selectedSize) {
-      status.textContent =
+      actionStatus.textContent =
         "Please select a size before adding this item to your bag.";
       page.querySelector(".product-sizes")?.scrollIntoView({
         behavior: "smooth",
@@ -669,6 +716,12 @@
     }
 
     const items = readStorage("dd_cart", []);
+    if (!Array.isArray(items)) {
+      actionStatus.textContent = "Could not update your shopping bag.";
+      return false;
+    }
+
+    const image = product.image ? imageUrl(product.image) : "";
     const existingItem = items.find(
       (item) =>
         item.productId === product.id &&
@@ -678,11 +731,14 @@
 
     if (existingItem) {
       existingItem.qty = (Number(existingItem.qty) || 0) + quantity;
+      existingItem.name = product.name;
+      existingItem.image = image;
+      existingItem.price = product.price;
     } else {
       items.push({
         productId: product.id,
         name: product.name,
-        image: imageUrl(product.image),
+        image,
         size: selectedSize,
         color: selectedColor,
         price: product.price,
@@ -691,7 +747,7 @@
     }
 
     if (!writeStorage("dd_cart", items)) {
-      status.textContent = "Could not update your shopping bag.";
+      actionStatus.textContent = "Could not update your shopping bag.";
       return false;
     }
 
@@ -699,7 +755,6 @@
       (total, item) => total + (Number(item.qty) || 0),
       0
     );
-
     window.dispatchEvent(
       new CustomEvent("site:cart:updated", {
         detail: { items, count },
@@ -712,12 +767,12 @@
       );
     }
 
-    status.textContent = `${quantity} × ${product.name}, size ${selectedSize}, added to your shopping bag.`;
+    actionStatus.textContent = `${quantity} × ${product.name}, size ${selectedSize}, added to your shopping bag.`;
     return true;
   }
 
+  retryButton?.addEventListener("click", loadProduct);
   addToBagButton?.addEventListener("click", () => addSelectedToBag());
-
   buyNowButton?.addEventListener("click", () => {
     if (addSelectedToBag({ openCart: false })) {
       window.location.assign("../checkout/checkout.html");
@@ -728,29 +783,27 @@
     quantity = Math.max(1, quantity - 1);
     if (quantityValue) quantityValue.textContent = String(quantity);
   });
-
   page.querySelector("[data-quantity-increase]")?.addEventListener("click", () => {
     quantity = Math.min(10, quantity + 1);
     if (quantityValue) quantityValue.textContent = String(quantity);
   });
-
   sizeGuideButton?.addEventListener("click", () => {
-    sizeGuide?.showModal();
+    if (!sizeGuideButton.disabled) sizeGuide?.showModal();
   });
-
   sizeGuide?.addEventListener("click", (event) => {
     if (event.target === sizeGuide) sizeGuide.close();
   });
 
   wishlistButton?.addEventListener("click", () => {
-    const savedIds = readStorage("dd_wishlist", []);
+    if (!product) return;
+    const savedIds = savedProductIds();
     const isSaved = savedIds.includes(product.id);
     const nextSavedIds = isSaved
       ? savedIds.filter((id) => id !== product.id)
       : [...savedIds, product.id];
 
     if (!writeStorage("dd_wishlist", nextSavedIds)) {
-      status.textContent = "Could not update your wishlist.";
+      actionStatus.textContent = "Could not update your wishlist.";
       return;
     }
 
@@ -759,14 +812,11 @@
         detail: { productIds: nextSavedIds },
       })
     );
-
-    status.textContent = isSaved
+    actionStatus.textContent = isSaved
       ? `${product.name} removed from your wishlist.`
       : `${product.name} added to your wishlist.`;
-
     updateWishlistButton();
   });
 
-  renderProduct();
-  updateWishlistButton();
+  loadProduct();
 })();
