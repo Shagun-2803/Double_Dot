@@ -1378,11 +1378,14 @@
 @media (min-width: 701px) {
   .home-themes {
     overflow: hidden;
+    overflow: clip;
     container-type: inline-size;
+    padding-top: 2.3cqw;
   }
 
   .home-themes .home-section-heading {
-    margin-inline: 3.5%;
+    margin: 0 3.5% 3.1cqw;
+    font-size: 3.2cqw;
   }
 
   .home-themes .home-themes__track {
@@ -1393,9 +1396,9 @@
     display: flex;
     align-items: flex-end;          /* hovered card rises upward */
     gap: 0;
-    width: 112.9cqw;
+    width: 100cqw;
     height: 18.4cqw;                /* fixed, so the page doesn't jump */
-    margin-left: -4.5cqw;
+    margin-left: 0;
     padding: 0;
     overflow: visible;
   }
@@ -1406,7 +1409,7 @@
 
     flex: 1 1 calc(var(--slant) - var(--t-gap));
     align-self: flex-start;
-    margin: calc(15.6cqw - var(--height)) calc(var(--t-gap) - var(--slant)) 0 0;
+    margin: calc(var(--t-height) - var(--height)) calc(var(--t-gap) - var(--slant)) 0 0;
     overflow: visible;
     pointer-events: none;           /* only the visible shape reacts */
     transition: all 400ms var(--home-ease);
@@ -1436,9 +1439,16 @@
     transition: font-size 400ms var(--home-ease);
   }
 
-  /* First card starts off-screen, so keep its title visible */
+  /* Keep the outer edges square while the inner panel edges stay angled. */
+  .home-themes .home-theme-card:first-child .home-theme-card__image-wrap {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+
+  .home-themes .home-theme-card:last-child .home-theme-card__image-wrap {
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  }
+
   .home-themes .home-theme-card:first-child .home-theme-card__name {
-    margin-left: 4.8cqw;
   }
 
   /* Hover and keyboard focus */
