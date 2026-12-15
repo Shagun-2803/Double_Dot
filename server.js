@@ -53,6 +53,27 @@ app.get("/api/products", async (request, response) => {
   }
 });
 
+app.get("/api/products/:id", async (request, response) => {
+  try {
+    const fileContents = await fs.readFile(productsFilePath, "utf8");
+    const products = JSON.parse(fileContents);
+    const product = products.find((item) => item.id === request.params.id);
+
+    if (!product) {
+      return response.status(404).json({
+        error: "Product not found."
+      });
+    }
+
+    return response.json(product);
+  } catch (error) {
+    console.error("Could not load the product catalog:", error.message);
+    return response.status(500).json({
+      error: "The product catalog could not be loaded."
+    });
+  }
+});
+
 app.use((request, response) => {
   response.status(404).json({
     error: "Route not found."
