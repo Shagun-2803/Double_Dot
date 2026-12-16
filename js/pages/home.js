@@ -1,6 +1,38 @@
 const image = (filename) => `assets/images/${filename}`;
+const PRODUCTS_API_URL = "https://double-dot-api.onrender.com/api/products";
+const ARRIVAL_PRODUCTS = [
+  { id: "women-everyday-top", displayName: "Everyday Top" },
+  { id: "straight-fit-trousers", displayName: "Straight Fit Trousers" },
+  { id: "women-relaxed-shirt", displayName: "Relaxed Fit Shirt" },
+  { id: "everyday-overshirt", displayName: "Everyday Overshirt" },
+];
 const productUrl = (productId) =>
   `pages/products/products.html?product=${encodeURIComponent(productId)}`;
+const money = (amount) => `₹${Number(amount).toLocaleString("en-IN")}`;
+
+async function loadHomepageProducts() {
+  const response = await fetch(PRODUCTS_API_URL, {
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) {
+    throw new Error(`Product request failed (${response.status}).`);
+  }
+
+  const products = await response.json();
+  if (
+    !Array.isArray(products) ||
+    products.some(
+      (product) =>
+        !product ||
+        typeof product.id !== "string" ||
+        typeof product.name !== "string"
+    )
+  ) {
+    throw new Error("The product API returned an invalid product list.");
+  }
+
+  return new Map(products.map((product) => [product.id, product]));
+}
 
 // rect = where the yellow rectangle (and the colour) sits, in % of the hero box.
 // caption = the two-line text on the bar that slides in (edit the words, or use [] for none).
@@ -25,37 +57,6 @@ const heroSlides = [
     alt: "Woman wearing a black Attention Wore Differently T-shirt",
     rect: { x: 3.5, y: 32.5, w: 43.5, h: 49.5 },
     caption: ["Oversized T-shirt", "Typography"],
-  },
-];
-
-const arrivals = [
-  {
-    id: "women-everyday-top",
-    name: "Everyday Top",
-    image: "rectangle-5-226.svg",
-    hoverImage: "top.png",
-    price: "₹999",
-  },
-  {
-    id: "straight-fit-trousers",
-    name: "Straight Fit Trousers",
-    image: "rectangle-6-218.svg",
-    hoverImage: "trousers.png",
-    price: "₹1,400",
-  },
-  {
-    id: "women-relaxed-shirt",
-    name: "Relaxed Fit Shirt",
-    image: "rectangle-7-211.svg",
-    hoverImage: "shirt.png",
-    price: "₹1,599",
-  },
-  {
-    id: "everyday-overshirt",
-    name: "Everyday Overshirt",
-    image: "rectangle-8-204.svg",
-    hoverImage: "overshirt.png",
-    price: "₹1,400",
   },
 ];
 
@@ -92,14 +93,34 @@ const curatedEdits = [
   },
 ];
 
-function arrivalCard(product) {
+function arrivalCard(config, product) {
+  const productImages = Array.isArray(product.images)
+    ? product.images.filter(
+        (filename) =>
+          typeof filename === "string" &&
+          filename.trim() &&
+          !filename.includes("/") &&
+          !filename.includes("\\")
+      )
+    : [];
+  const productImage = productImages[0];
+  if (!productImage || !Number.isFinite(product.price)) {
+    console.warn(
+      `Skipping homepage product with missing image or price: ${config.id}`
+    );
+    return "";
+  }
+
+  const name = config.displayName || product.name;
+  const isSaved = readWishlistIds().includes(product.id);
   return `
     <article class="home-product-card">
       <a class="home-product-card__link" href="${productUrl(product.id)}">
         <div class="home-product-card__image-wrap">
           <img
             class="home-product-card__image"
-            src="${image(product.hoverImage)}"
+            src="${image(productImage)}"
+            data-product-images="${productImages.map(encodeURIComponent).join(",")}"
             alt="${product.name}"
             loading="lazy"
           >
@@ -107,15 +128,15 @@ function arrivalCard(product) {
           <button
             class="home-product-card__favorite"
             type="button"
-            aria-label="Add ${product.name} to wishlist"
-            aria-pressed="false"
-            data-wishlist-toggle
-          >♡</button>
+            aria-label="${isSaved ? "Remove" : "Add"} ${name} ${isSaved ? "from" : "to"} wishlist"
+            aria-pressed="${isSaved}"
+            data-wishlist-toggle="${product.id}"
+          >${isSaved ? "♥" : "♡"}</button>
         </div>
 
         <div class="home-product-card__details">
-          <h3 class="home-product-card__name">${product.name}</h3>
-          <span class="home-product-card__price">${product.price}</span>
+          <h3 class="home-product-card__name">${name}</h3>
+          <span class="home-product-card__price">${money(product.price)}</span>
           <span class="home-product-card__indicators" aria-hidden="true">
             <span></span><span></span><span></span>
           </span>
@@ -145,7 +166,11 @@ function themeCard(theme) {
   `;
 }
 
-function curatedCard(edit) {
+function curatedCard(edit, product) {
+  if (!product) {
+    console.warn(`Skipping homepage product missing from API: ${edit.productId}`);
+    return "";
+  }
   return `
     <article class="home-curated-card">
       <a class="home-curated-card__link" href="${productUrl(edit.productId)}">
@@ -167,7 +192,7 @@ function curatedCard(edit) {
   `;
 }
 
-function homepageMarkup() {
+function homepageMarkup(products) {
   const tickerItems = Array.from(
     { length: 10 },
     () => `<span class="home-ticker__item">NEW ARRIVAL</span>`
@@ -202,7 +227,14 @@ function homepageMarkup() {
 
     <section class="home-arrivals" id="new-arrivals" aria-label="New arrivals">
       <div class="home-arrivals__grid">
-        ${arrivals.map(arrivalCard).join("")}
+        ${ARRIVAL_PRODUCTS.map((config) => {
+          const product = products.get(config.id);
+          if (!product) {
+            console.warn(`Skipping homepage product missing from API: ${config.id}`);
+            return "";
+          }
+          return arrivalCard(config, product);
+        }).join("")}
       </div>
     </section>
 
@@ -248,7 +280,7 @@ function homepageMarkup() {
     <section class="home-curated" aria-labelledby="home-curated-title">
       <h2 class="home-section-heading" id="home-curated-title">Curated Edit</h2>
       <div class="home-curated__grid">
-        ${curatedEdits.map(curatedCard).join("")}
+        ${curatedEdits.map((edit) => curatedCard(edit, products.get(edit.productId))).join("")}
       </div>
     </section>
 
@@ -326,28 +358,92 @@ function homepageMarkup() {
   `;
 }
 
+function readWishlistIds() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("dd_wishlist") || "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved
+      .map((item) => (typeof item === "string" ? item : item?.id || item?.productId || ""))
+      .filter((id) => typeof id === "string" && id);
+  } catch {
+    return [];
+  }
+}
+
+function updateWishlistButtons(root) {
+  const savedIds = readWishlistIds();
+  root.querySelectorAll("[data-wishlist-toggle]").forEach((button) => {
+    const isSaved = savedIds.includes(button.dataset.wishlistToggle);
+    const productName =
+      button.closest(".home-product-card")
+        ?.querySelector(".home-product-card__name")
+        ?.textContent.trim() ?? "item";
+    button.setAttribute("aria-pressed", String(isSaved));
+    button.textContent = isSaved ? "♥" : "♡";
+    button.setAttribute(
+      "aria-label",
+      `${isSaved ? "Remove" : "Add"} ${productName} ${isSaved ? "from" : "to"} wishlist`
+    );
+  });
+}
+
 function setupWishlistButtons(root) {
   root.querySelectorAll("[data-wishlist-toggle]").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
 
-      const isSaved = button.getAttribute("aria-pressed") === "true";
-      const productName =
-        button.closest(".home-product-card")
-          ?.querySelector(".home-product-card__name")
-          ?.textContent.trim() ?? "item";
+      const savedIds = readWishlistIds();
+      const productId = button.dataset.wishlistToggle;
+      const isSaved = savedIds.includes(productId);
+      const nextIds = isSaved
+        ? savedIds.filter((id) => id !== productId)
+        : [...savedIds, productId];
 
-      button.setAttribute("aria-pressed", String(!isSaved));
-      button.textContent = isSaved ? "♡" : "♥";
-      button.setAttribute(
-        "aria-label",
-        `${isSaved ? "Add" : "Remove"} ${productName} ${
-          isSaved ? "to" : "from"
-        } wishlist`
+      try {
+        localStorage.setItem("dd_wishlist", JSON.stringify(nextIds));
+      } catch (error) {
+        console.error("Could not update the homepage wishlist:", error);
+        return;
+      }
+
+      window.dispatchEvent(
+        new CustomEvent("site:wishlist:updated", {
+          detail: { productIds: nextIds },
+        })
       );
+      updateWishlistButtons(root);
     });
   });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "dd_wishlist") updateWishlistButtons(root);
+  });
+  window.addEventListener("site:wishlist:updated", () =>
+    updateWishlistButtons(root)
+  );
+}
+
+function setupProductImages(root) {
+  root
+    .querySelectorAll(".home-product-card__image[data-product-images]")
+    .forEach((productImage) => {
+      const candidates = productImage.dataset.productImages
+        .split(",")
+        .map((filename) => decodeURIComponent(filename));
+      let nextCandidate = 1;
+
+      productImage.addEventListener("error", () => {
+        if (nextCandidate < candidates.length) {
+          productImage.src = image(candidates[nextCandidate++]);
+          return;
+        }
+        console.warn(
+          `No available homepage image for ${productImage.alt || "product"}.`
+        );
+        productImage.remove();
+      });
+    });
 }
 function setupHeroSlider(root) {
   const slides = [...root.querySelectorAll(".home-hero__slide")];
@@ -373,14 +469,22 @@ function setupHeroSlider(root) {
     setTimeout(() => current.classList.remove("is-leaving"), 900);
   }, 3300);
 }
-export function mountHomePage() {
+export async function mountHomePage() {
   const root = document.getElementById("home-page");
   if (!root) return;
 
-  root.innerHTML = homepageMarkup();
+  let products = new Map();
+  try {
+    products = await loadHomepageProducts();
+  } catch (error) {
+    console.error("Could not load homepage products:", error);
+  }
+
+  root.innerHTML = homepageMarkup(products);
   root.removeAttribute("aria-busy");
 
   setupWishlistButtons(root);
+  setupProductImages(root);
     setupHeroSlider(root);
   const newsletterForm = root.querySelector("[data-newsletter-form]");
   const newsletterStatus = root.querySelector("[data-newsletter-status]");
