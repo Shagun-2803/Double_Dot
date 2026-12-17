@@ -19,6 +19,7 @@ const productSchema = z.object({
   sizes: z.array(z.string()).nullable().optional(),
   modelNotes: nullableText,
   unconfirmedFields: z.array(z.string()).nullable().optional()
+  ,recommendations: z.array(z.string().min(1)).nullable().optional()
 }).passthrough();
 
 function validateProduct(product) {

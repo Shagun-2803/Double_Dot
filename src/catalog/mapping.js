@@ -48,7 +48,7 @@ function mapProduct(product, catalogPosition = null) {
     images: images.map((filename, position) => ({ position, filename })),
     unconfirmedFields: unconfirmedFields.map((field_name, position) => ({ position, field_name })),
     variants: [],
-    recommendations: []
+    recommendations: (product.recommendations ?? []).map((recommended_product_id, position) => ({ recommended_product_id, position }))
   };
 }
 

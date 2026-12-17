@@ -64,6 +64,13 @@ app.get("/api/products/:id", async (request, response) => {
   }
 });
 
+// Phase 2 write boundary: enable only after Phase 3 authentication is installed.
+const writesDisabled = (_request, response) => response.status(501).json({ error: "Product write operations are not available." });
+app.post("/api/products", writesDisabled);
+app.put("/api/products/:id", writesDisabled);
+app.patch("/api/products/:id", writesDisabled);
+app.delete("/api/products/:id", writesDisabled);
+
 app.use((request, response) => {
   response.status(404).json({
     error: "Route not found."

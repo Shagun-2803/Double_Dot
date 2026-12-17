@@ -12,7 +12,7 @@
     "phase1a:rollback": "node --env-file=.env scripts/migrate.js down",
     "phase1a:import": "node --env-file=.env scripts/import-catalog.js",
     "phase1a:verify": "node --env-file=.env scripts/verify-catalog.js",
-    "test": "node --test test/catalog.test.js",
+    "test": "node --env-file-if-exists=.env --test test/*.test.js",
     "test:db": "node --env-file=.env --test test/database.integration.test.js"
   },
   "engines": {

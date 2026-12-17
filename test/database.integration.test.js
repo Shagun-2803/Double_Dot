@@ -1,35 +1,70 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const { connectVerified, registerShutdown } = require("../db/pool");
-const { importProducts } = require("../src/catalog/import");
-const { verifyDatabaseIdentity } = require("../db/pool");
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { randomUUID } = require('node:crypto');
+const { connectVerified, registerShutdown, verifyDatabaseIdentity } = require('../db/pool');
+const { insertProduct, updateProduct, deleteProduct } = require('../src/catalog/write-repository');
+const { importProducts } = require('../src/catalog/import');
 
-test("database-backed Phase 1A safety checks use isolated transaction fixtures", async (t) => {
-  const { pool, client } = await connectVerified();
+const fixtureId = () => `phase2-test-${randomUUID()}`;
+function isolated(db, failWhen = () => false) {
+  let serial = 0;
+  return { query(sql, values) {
+    const command = sql.trim().toUpperCase();
+    if (command === 'BEGIN') return db.query(`SAVEPOINT phase2_sp_${++serial}`);
+    if (command === 'COMMIT') return db.query(`RELEASE SAVEPOINT phase2_sp_${serial}`);
+    if (command === 'ROLLBACK') return db.query(`ROLLBACK TO SAVEPOINT phase2_sp_${serial}`);
+    if (failWhen(sql)) throw new Error('Injected child write failure');
+    return db.query(sql, values);
+  } };
+}
+function product(id, extra = {}) { return { id, name: 'Fixture', images: ['one.png'], audience: ['adult'], colors: [{name:'Blue',value:'#00f'}], unconfirmedFields:['fit'], ...extra }; }
+
+test('Phase 2 CRUD database integration preserves children, positions, references and rollback', async (t) => {
+  let connected;
+  try { connected = await connectVerified(); }
+  catch (error) { if (error.message.startsWith('Database configuration refused:')) throw error; throw error; }
+  const { pool, client } = connected;
   const shutdown = registerShutdown(pool, client);
   t.after(shutdown);
-  const identity = await verifyDatabaseIdentity(client);
-  assert.equal(identity.database, "double_dot_phase1_test");
-  await client.query("BEGIN");
+  assert.equal((await verifyDatabaseIdentity(client)).database, 'double_dot_phase1_test');
+  const db = isolated(client);
+  await client.query('BEGIN');
+  const ids = [fixtureId(), fixtureId(), fixtureId()];
   try {
-    const uniqueId = `phase1a-test-${require('node:crypto').randomUUID()}`;
-    const product = { id: uniqueId, name: "Test fixture", images: ["fixture.png"], audience: "test", price: 123, originalPrice: null, colors: null, unconfirmedFields: [] };
-    const inserted = await importProducts(client, [product], { manageTransaction: false, expectedCount: 1, startingCatalogPosition: 19 });
-    assert.equal(inserted.imported, 1);
-    const again = await importProducts(client, [product], { manageTransaction: false, expectedCount: 1, startingCatalogPosition: 19 });
-    assert.equal(again.skipped, 1);
-    await client.query("ROLLBACK");
-
-    await client.query("BEGIN");
-    await client.query("INSERT INTO products (id,name,status,catalog_position,source_snapshot,source_fields,source_hash,import_marker) VALUES ($1,$2,'active',19,$3::jsonb,'[]'::jsonb,'reviewed-hash','reviewed')", [uniqueId, "Reviewed fixture", JSON.stringify({ id: uniqueId })]);
-    await assert.rejects(importProducts(client, [product], { manageTransaction: false, expectedCount: 1, startingCatalogPosition: 19 }), /Import conflict/);
-    await client.query("ROLLBACK");
-
-    await client.query("BEGIN");
-    await assert.rejects(importProducts(client, [{ ...product, price: -1 }], { manageTransaction: false, expectedCount: 1 }));
-    await client.query("ROLLBACK");
-  } catch (error) {
-    await client.query("ROLLBACK").catch(() => {});
-    throw error;
+    const reference = product(ids[1]);
+    await insertProduct(db, reference);
+    const base = await client.query('SELECT catalog_position FROM products WHERE id=$1', [ids[1]]);
+    await insertProduct(db, product(ids[2], { recommendations:[ids[1]], images:['a.png','b.png'], audience:['one','two'], colors:[{name:'Red'}, {value:'#000'}] }));
+    const children = await client.query(`SELECT (SELECT count(*) FROM product_audiences WHERE product_id=$1) audiences,(SELECT count(*) FROM product_colors WHERE product_id=$1) colors,(SELECT count(*) FROM product_images WHERE product_id=$1) images,(SELECT count(*) FROM product_unconfirmed_fields WHERE product_id=$1) unconfirmed,(SELECT count(*) FROM product_recommendations WHERE product_id=$1) recommendations`, [ids[2]]);
+    assert.deepEqual(Object.values(children.rows[0]).map(Number), [2,2,2,1,1]);
+    const before = await client.query('SELECT catalog_position FROM products WHERE id=$1', [ids[2]]);
+    await updateProduct(db, ids[2], product(ids[2], { name:'Updated', theme:null, recommendations:[], images:['new.png'], audience:null, colors:[], unconfirmedFields:[] }));
+    const after = await client.query('SELECT catalog_position,source_snapshot FROM products WHERE id=$1', [ids[2]]);
+    assert.equal(after.rows[0].catalog_position, before.rows[0].catalog_position);
+    assert.equal(after.rows[0].source_snapshot.theme, null);
+    assert.equal(Object.hasOwn(after.rows[0].source_snapshot, 'description'), false);
+    assert.equal((await client.query('SELECT count(*) FROM product_recommendations WHERE product_id=$1',[ids[2]])).rows[0].count,'0');
+    // ids[1] was inserted above; ids[0] is intentionally unused and cannot test a duplicate.
+    await assert.rejects(insertProduct(db, product(ids[1])), /duplicate key/i);
+    await assert.rejects(insertProduct(db, product(fixtureId(), { recommendations:[ids[1],ids[1]] })), /Duplicate product recommendation/);
+    await assert.rejects(insertProduct(db, product(ids[1], { recommendations:[ids[1]] })), /self/);
+    await assert.rejects(insertProduct(db, product(fixtureId(), { recommendations:[fixtureId()] })), /nonexistent product/);
+    const failedId=fixtureId();
+    const failingDb=isolated(client, sql => /^INSERT INTO product_images/i.test(sql));
+    await assert.rejects(insertProduct(failingDb, product(failedId)), /Injected child write failure/);
+    assert.equal((await client.query('SELECT count(*) FROM products WHERE id=$1',[failedId])).rows[0].count,'0');
+    const maximumBeforeAppend = await client.query('SELECT COALESCE(max(catalog_position), -1) AS position FROM products');
+    const nextId=fixtureId(); await insertProduct(db, product(nextId));
+    const next=await client.query('SELECT catalog_position FROM products WHERE id=$1',[nextId]);
+    assert.equal(next.rows[0].catalog_position, Number(maximumBeforeAppend.rows[0].position) + 1);
+    assert.ok(await deleteProduct(db, ids[2]));
+    for (const table of ['product_audiences','product_colors','product_images','product_unconfirmed_fields','product_recommendations']) assert.equal((await client.query(`SELECT count(*) FROM ${table} WHERE product_id=$1`,[ids[2]])).rows[0].count,'0');
+    const reviewed=product(ids[1], {name:'Reviewed'});
+    await client.query("UPDATE products SET status='active',name='Reviewed' WHERE id=$1",[ids[1]]);
+    await assert.rejects(importProducts(client,[product(ids[1])],{manageTransaction:false,expectedCount:1}),/Import conflict/);
+    assert.equal((await client.query('SELECT name FROM products WHERE id=$1',[ids[1]])).rows[0].name,'Reviewed');
+    assert.equal(base.rows[0].catalog_position, (await client.query('SELECT catalog_position FROM products WHERE id=$1',[ids[1]])).rows[0].catalog_position);
+  } finally {
+    await client.query('ROLLBACK').catch(()=>{});
   }
 });

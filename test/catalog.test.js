@@ -5,6 +5,7 @@ const path = require("node:path");
 const { validateCatalog, validateProduct } = require("../src/catalog/schema");
 const { mapProduct, sourceHash, toPaise } = require("../src/catalog/mapping");
 const { connectionConfig } = require("../db/pool");
+const { validateCreate, validateUpdate } = require("../src/catalog/service");
 
 const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "products.json"), "utf8"));
 
@@ -44,4 +45,12 @@ test("database configuration guard accepts only the local Phase 1A target", () =
   assert.equal(connectionConfig({ PGHOST: "localhost", PGPORT: "5432", PGDATABASE: "double_dot_phase1_test" }).host, "localhost");
   assert.throws(() => connectionConfig({ PGHOST: "remote.example", PGPORT: "5432", PGDATABASE: "double_dot_phase1_test" }), /only the local Phase 1A test database/);
   assert.throws(() => connectionConfig({ PGHOST: "localhost", PGPORT: "5432", PGDATABASE: "production" }), /only the local Phase 1A test database/);
+});
+
+test("CRUD validation preserves omitted and explicit null source fields", () => {
+  const base = { id: "new", name: "New", images: [] };
+  assert.equal(Object.hasOwn(validateCreate(base), "theme"), false);
+  assert.equal(validateUpdate("new", { ...base, theme: null }).theme, null);
+  assert.throws(() => validateUpdate("new", { ...base, id: "other" }), /cannot be changed/);
+  assert.throws(() => validateCreate({ ...base, price: -1 }));
 });
