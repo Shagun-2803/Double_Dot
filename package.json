@@ -6,12 +6,22 @@
   "main": "server.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "phase1a:connection": "node --env-file=.env scripts/check-connection.js",
+    "phase1a:migrate": "node --env-file=.env scripts/migrate.js up",
+    "phase1a:rollback": "node --env-file=.env scripts/migrate.js down",
+    "phase1a:import": "node --env-file=.env scripts/import-catalog.js",
+    "phase1a:verify": "node --env-file=.env scripts/verify-catalog.js",
+    "test": "node --test test/catalog.test.js",
+    "test:db": "node --env-file=.env --test test/database.integration.test.js"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
-    "express": "5.3.0"
+    "express": "5.3.0",
+    "node-pg-migrate": "^9.0.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   }
 }

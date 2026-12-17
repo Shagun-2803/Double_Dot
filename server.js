@@ -1,6 +1,5 @@
 const express = require("express");
-const fs = require("node:fs/promises");
-const path = require("node:path");
+const { getProducts, getProductById } = require("./src/catalog/repository");
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
@@ -8,12 +7,6 @@ const allowedOrigins = (process.env.CORS_ORIGINS || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
-
-const productsFilePath = path.join(
-  __dirname,
-  "data",
-  "products.json"
-);
 
 app.use((request, response, next) => {
   const origin = request.get("Origin");
@@ -42,8 +35,7 @@ app.get("/health", (request, response) => {
 
 app.get("/api/products", async (request, response) => {
   try {
-    const fileContents = await fs.readFile(productsFilePath, "utf8");
-    const products = JSON.parse(fileContents);
+    const products = await getProducts();
     response.json(products);
   } catch (error) {
     console.error("Could not load the product catalog:", error.message);
@@ -55,9 +47,7 @@ app.get("/api/products", async (request, response) => {
 
 app.get("/api/products/:id", async (request, response) => {
   try {
-    const fileContents = await fs.readFile(productsFilePath, "utf8");
-    const products = JSON.parse(fileContents);
-    const product = products.find((item) => item.id === request.params.id);
+    const product = await getProductById(request.params.id);
 
     if (!product) {
       return response.status(404).json({
