@@ -1,9 +1,18 @@
 const { mapProduct } = require('./mapping');
 
 async function transaction(db, callback) {
-  await db.query('BEGIN');
-  try { const value = await callback(db); await db.query('COMMIT'); return value; }
-  catch (error) { await db.query('ROLLBACK').catch(() => {}); throw error; }
+  const tx = typeof db.connect === 'function' ? await db.connect() : db;
+  try {
+    await tx.query('BEGIN');
+    const value = await callback(tx);
+    await tx.query('COMMIT');
+    return value;
+  } catch (error) {
+    await tx.query('ROLLBACK').catch(() => {});
+    throw error;
+  } finally {
+    if (tx !== db) tx.release();
+  }
 }
 
 async function insertProduct(db, product) {

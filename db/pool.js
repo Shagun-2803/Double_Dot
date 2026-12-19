@@ -48,7 +48,7 @@ async function verifyDatabaseIdentity(client) {
 }
 
 async function connectVerified() {
-  const pool = new Pool(connectionConfig());
+  const pool = new Pool({ ...connectionConfig(), max: 1 });
   try {
     const client = await pool.connect();
     try {
