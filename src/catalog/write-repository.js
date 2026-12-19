@@ -1,4 +1,11 @@
 const { mapProduct } = require('./mapping');
+const { validatePatch } = require('./service');
+const { validateProduct, catalogOrderSchema } = require('./schema');
+
+const POSTGRES_INTEGER_MAX = 2147483647;
+const lockCatalog = tx => tx.query('LOCK TABLE products IN SHARE ROW EXCLUSIVE MODE');
+
+class InvalidCatalogOrderError extends Error {}
 
 async function transaction(db, callback) {
   const tx = typeof db.connect === 'function' ? await db.connect() : db;
@@ -18,6 +25,7 @@ async function transaction(db, callback) {
 async function insertProduct(db, product) {
   const mapped = mapProduct(product);
   return transaction(db, async (tx) => {
+    await lockCatalog(tx);
     const position = await tx.query('SELECT COALESCE(MAX(catalog_position), -1) + 1 AS next FROM products');
     const p = mapped.product;
     await validateRecommendations(tx, p.id, mapped.recommendations);
@@ -27,11 +35,42 @@ async function insertProduct(db, product) {
   });
 }
 
-async function insertChildren(tx, m) {
-  for (const [table, rows, fields] of [['product_audiences',m.audiences,['audience']],['product_colors',m.colors,['name','value','source_snapshot']],['product_images',m.images,['filename']],['product_unconfirmed_fields',m.unconfirmedFields,['field_name']]]) {
+async function reorderCatalog(db, input) {
+  const { productIds } = catalogOrderSchema.parse(input);
+  return transaction(db, async tx => {
+    await lockCatalog(tx);
+    const catalog = await tx.query('SELECT id, catalog_position FROM products');
+    const existing = new Set(catalog.rows.map(row => row.id));
+    if (productIds.length !== existing.size || productIds.some(id => !existing.has(id))) {
+      throw new InvalidCatalogOrderError('Product IDs must include every catalog product exactly once.');
+    }
+    if (!productIds.length) return { productIds };
+
+    const maximum = catalog.rows.reduce((max, row) => Math.max(max, row.catalog_position), -1);
+    if (maximum > POSTGRES_INTEGER_MAX - productIds.length) {
+      throw new RangeError('Insufficient integer positions for catalog reordering.');
+    }
+    const temporary = productIds.map((_, index) => maximum + 1 + index);
+    const final = productIds.map((_, index) => index);
+    const assign = `UPDATE products AS p SET catalog_position = positions.position
+      FROM unnest($1::text[], $2::integer[]) AS positions(id, position)
+      WHERE p.id = positions.id`;
+    for (const positions of [temporary, final]) {
+      const result = await tx.query(assign, [productIds, positions]);
+      if (result.rowCount !== productIds.length) throw new Error('Catalog changed during reordering.');
+    }
+    return { productIds };
+  });
+}
+
+async function insertChildren(tx, m, collections = null) {
+  for (const [table, rows, fields, key] of [['product_audiences',m.audiences,['audience'],'audience'],['product_colors',m.colors,['name','value','source_snapshot'],'colors'],['product_images',m.images,['filename'],'images'],['product_unconfirmed_fields',m.unconfirmedFields,['field_name'],'unconfirmedFields']]) {
+    if (collections && !collections.has(key)) continue;
     for (const row of rows) await tx.query(`INSERT INTO ${table} (product_id,position,${fields.join(',')}) VALUES ($1,$2,${fields.map((_,i)=>`$${i+3}`).join(',')})`, [m.product.id,row.position,...fields.map(f=>f==='source_snapshot'?JSON.stringify(row[f]):row[f])]);
   }
-  for (const row of m.recommendations) await tx.query('INSERT INTO product_recommendations (product_id,recommended_product_id,position) VALUES ($1,$2,$3)', [m.product.id,row.recommended_product_id,row.position]);
+  if (!collections || collections.has('recommendations')) {
+    for (const row of m.recommendations) await tx.query('INSERT INTO product_recommendations (product_id,recommended_product_id,position) VALUES ($1,$2,$3)', [m.product.id,row.recommended_product_id,row.position]);
+  }
 }
 
 async function validateRecommendations(tx, id, recommendations) {
@@ -44,17 +83,66 @@ async function validateRecommendations(tx, id, recommendations) {
 }
 
 async function updateProduct(db, id, product) {
-  const m = mapProduct(product);
   return transaction(db, async tx => {
+    await tx.query('LOCK TABLE products IN ROW EXCLUSIVE MODE');
     const old = await tx.query('SELECT catalog_position FROM products WHERE id=$1 FOR UPDATE',[id]);
     if (!old.rowCount) return null;
-    await validateRecommendations(tx, id, m.recommendations);
-    const p=m.product;
+    return persistProduct(tx, id, product);
+  });
+}
+
+const childCollections = [
+  ['audience', 'product_audiences'], ['colors', 'product_colors'],
+  ['images', 'product_images'], ['unconfirmedFields', 'product_unconfirmed_fields'],
+  ['recommendations', 'product_recommendations']
+];
+
+async function persistProduct(tx, id, product, collections = null) {
+  const m = mapProduct(product);
+  if (!collections || collections.has('recommendations')) await validateRecommendations(tx, id, m.recommendations);
+  const p=m.product;
+  if (collections) {
+    const columns = [
+      ['name','name'], ['theme','theme'], ['fit','fit'], ['description','description'],
+      ['fabric','fabric'], ['care','care'], ['modelNotes','model_notes'],
+      ['price','price_paise'], ['originalPrice','original_price_paise']
+    ];
+    const values = [id];
+    const assignments = [];
+    for (const [field, column] of columns) {
+      if (!collections.has(field)) continue;
+      values.push(p[column]);
+      assignments.push(`${column}=$${values.length}`);
+    }
+    for (const [column, value, cast] of [
+      ['source_snapshot', JSON.stringify(product), '::jsonb'],
+      ['source_fields', JSON.stringify(Object.keys(product)), '::jsonb'],
+      ['source_hash', p.source_hash, '']
+    ]) {
+      values.push(value);
+      assignments.push(`${column}=$${values.length}${cast}`);
+    }
+    await tx.query(`UPDATE products SET ${assignments.join(',')},updated_at=now() WHERE id=$1`, values);
+  } else {
     await tx.query(`UPDATE products SET name=$2,theme=$3,fit=$4,description=$5,fabric=$6,care=$7,model_notes=$8,price_paise=$9,original_price_paise=$10,source_snapshot=$11::jsonb,source_fields=$12::jsonb,source_hash=$13,updated_at=now() WHERE id=$1`,[id,p.name,p.theme,p.fit,p.description,p.fabric,p.care,p.model_notes,p.price_paise,p.original_price_paise,JSON.stringify(product),JSON.stringify(Object.keys(product)),p.source_hash]);
-    for (const t of ['product_audiences','product_colors','product_images','product_unconfirmed_fields','product_recommendations']) await tx.query(`DELETE FROM ${t} WHERE product_id=$1`,[id]);
-    await insertChildren(tx,m); return product;
+  }
+  for (const [key, table] of childCollections) {
+    if (!collections || collections.has(key)) await tx.query(`DELETE FROM ${table} WHERE product_id=$1`,[id]);
+  }
+  await insertChildren(tx,m,collections);
+  return product;
+}
+
+async function patchProduct(db, id, input) {
+  const patch = validatePatch(id, input);
+  return transaction(db, async tx => {
+    await tx.query('LOCK TABLE products IN ROW EXCLUSIVE MODE');
+    const old = await tx.query('SELECT source_snapshot FROM products WHERE id=$1 FOR UPDATE', [id]);
+    if (!old.rowCount) return null;
+    const product = validateProduct({ ...old.rows[0].source_snapshot, ...patch, id });
+    return persistProduct(tx, id, product, new Set(Object.keys(patch)));
   });
 }
 
 async function deleteProduct(db,id) { return transaction(db,async tx=>{const r=await tx.query('DELETE FROM products WHERE id=$1',[id]);return r.rowCount>0;}); }
-module.exports={transaction,insertProduct,updateProduct,deleteProduct};
+module.exports={transaction,insertProduct,updateProduct,patchProduct,deleteProduct,reorderCatalog,InvalidCatalogOrderError};

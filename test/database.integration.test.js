@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
 const { connectVerified, registerShutdown, verifyDatabaseIdentity } = require('../db/pool');
-const { insertProduct, updateProduct, deleteProduct } = require('../src/catalog/write-repository');
+const { insertProduct, updateProduct, patchProduct, deleteProduct, reorderCatalog, InvalidCatalogOrderError } = require('../src/catalog/write-repository');
 const { importProducts } = require('../src/catalog/import');
 
 const fixtureId = () => `phase2-test-${randomUUID()}`;
@@ -18,6 +18,105 @@ function isolated(db, failWhen = () => false) {
   } };
 }
 function product(id, extra = {}) { return { id, name: 'Fixture', images: ['one.png'], audience: ['adult'], colors: [{name:'Blue',value:'#00f'}], unconfirmedFields:['fit'], ...extra }; }
+
+test('Stage 4 catalog ordering preserves data and rolls back failed reorders', async (t) => {
+  const { pool, client } = await connectVerified();
+  t.after(registerShutdown(pool, client));
+  assert.equal((await verifyDatabaseIdentity(client)).database, 'double_dot_phase1_test');
+  const read = async () => (await client.query(
+    'SELECT id, catalog_position, to_jsonb(p) - \'catalog_position\' AS other FROM products p ORDER BY catalog_position'
+  )).rows;
+  const original = await read();
+  await client.query('BEGIN');
+  const db = isolated(client);
+  try {
+    const ids = original.map(row => row.id).reverse();
+    assert.deepEqual(await reorderCatalog(db, { productIds: ids }), { productIds: ids });
+    const reordered = await read();
+    assert.deepEqual(reordered.map(row => row.id), ids);
+    assert.deepEqual(reordered.map(row => row.catalog_position), ids.map((_, index) => index));
+    assert.equal(new Set(reordered.map(row => row.catalog_position)).size, ids.length);
+    const originalData = new Map(original.map(row => [row.id, row.other]));
+    for (const row of reordered) assert.deepEqual(row.other, originalData.get(row.id));
+
+    const invalid = [
+      ids.slice(1),
+      [...ids, fixtureId()],
+      [...ids.slice(1), fixtureId()]
+    ];
+    for (const productIds of invalid) {
+      await assert.rejects(reorderCatalog(db, { productIds }), InvalidCatalogOrderError);
+      assert.deepEqual(await read(), reordered);
+    }
+
+    // Fail in PostgreSQL after the temporary assignment has succeeded.
+    if (ids.length) {
+      const savepoints = isolated(client);
+      let assignments = 0;
+      const failing = { async query(sql, values) {
+        if (sql.startsWith('UPDATE products AS p') && ++assignments === 2) {
+          return client.query('SELECT 1 / 0');
+        }
+        return savepoints.query(sql, values);
+      } };
+      await assert.rejects(reorderCatalog(failing, { productIds: [...ids].reverse() }), /division by zero/i);
+      assert.deepEqual(await read(), reordered);
+    }
+
+    const newId = fixtureId();
+    await insertProduct(db, product(newId));
+    const appended = (await client.query('SELECT catalog_position FROM products WHERE id=$1', [newId])).rows[0];
+    assert.equal(appended.catalog_position, ids.length);
+    const positions = await client.query('SELECT count(*) AS total, count(DISTINCT catalog_position) AS distinct_count FROM products');
+    assert.equal(positions.rows[0].total, positions.rows[0].distinct_count);
+  } finally {
+    await client.query('ROLLBACK');
+  }
+  assert.deepEqual(await read(), original);
+});
+
+test('Stage 2 PATCH preserves omitted data and rolls back failed child writes', async (t) => {
+  const { pool, client } = await connectVerified();
+  t.after(registerShutdown(pool, client));
+  await client.query('BEGIN');
+  const db = isolated(client);
+  const reference = fixtureId();
+  const id = fixtureId();
+  try {
+    await insertProduct(db, product(reference));
+    await insertProduct(db, product(id, { price: 999, description: 'Cotton', recommendations: [reference] }));
+    const read = async () => (await client.query(
+      'SELECT source_snapshot, catalog_position FROM products WHERE id=$1', [id])).rows[0];
+    const children = async () => {
+      const result = {};
+      for (const table of ['product_audiences', 'product_colors', 'product_images', 'product_recommendations', 'product_unconfirmed_fields', 'product_variants']) {
+        result[table] = (await client.query(`SELECT * FROM ${table} WHERE product_id=$1 ORDER BY 1, 2`, [id])).rows;
+      }
+      return result;
+    };
+    const before = await read();
+    const originalChildren = await children();
+    await patchProduct(db, id, { name: 'Renamed' });
+    const renamed = await read();
+    assert.deepEqual(renamed.source_snapshot, { ...before.source_snapshot, name: 'Renamed' });
+    assert.equal(renamed.catalog_position, before.catalog_position);
+    assert.deepEqual(await children(), originalChildren);
+    await patchProduct(db, id, { description: null, images: [], colors: [{ name: 'Red' }] });
+    const changed = await read();
+    const changedChildren = await children();
+    assert.equal(changed.source_snapshot.description, null);
+    assert.deepEqual(changedChildren.product_images, []);
+    assert.deepEqual(changedChildren.product_audiences, originalChildren.product_audiences);
+    assert.deepEqual(changedChildren.product_recommendations, originalChildren.product_recommendations);
+    await assert.rejects(patchProduct(db, id, { recommendations: [id] }));
+    const failing = isolated(client, sql => /^INSERT INTO product_images/i.test(sql));
+    await assert.rejects(patchProduct(failing, id, { name: 'Failed', images: ['new.png'] }), /Injected/);
+    assert.deepEqual(await read(), changed);
+    assert.deepEqual(await children(), changedChildren);
+  } finally {
+    await client.query('ROLLBACK').catch(() => {});
+  }
+});
 
 test('Phase 2 CRUD database integration preserves children, positions, references and rollback', async (t) => {
   let connected;

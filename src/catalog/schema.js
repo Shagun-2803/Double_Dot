@@ -1,13 +1,33 @@
 const { z } = require("zod");
 
+const statusUpdateSchema = z.object({
+  status: z.enum(["draft", "active", "archived"])
+}).strict();
+const catalogOrderSchema = z.object({
+  productIds: z.array(z.string().min(1))
+}).strict().refine(({ productIds }) => new Set(productIds).size === productIds.length, {
+  message: "Product IDs must be unique."
+});
+const imageFilenameSchema = z.string()
+  .min(1)
+  .max(255)
+  .regex(
+    /^[A-Za-z0-9][A-Za-z0-9._-]*\.(png|jpg|jpeg)$/i,
+    "Image must be a filename ending in .png, .jpg, or .jpeg."
+  )
+  .refine(
+    (filename) => !filename.includes(".."),
+    "Image filename cannot contain consecutive periods."
+  );
 const nullableText = z.string().nullable().optional();
-const nullablePrice = z.number().int().nonnegative().nullable().optional();
+// Prices are whole rupees in the API and safe integer paise in storage.
+const maxPriceRupees = Math.floor(Number.MAX_SAFE_INTEGER / 100);
+const nullablePrice = z.number().int().nonnegative().max(maxPriceRupees).nullable().optional();
 const colorSchema = z.object({ name: z.string().optional(), value: z.string().optional() }).passthrough();
 const productSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
-  images: z.array(z.string()),
-  audience: z.union([z.string(), z.array(z.string())]).nullable().optional(),
+images: z.array(imageFilenameSchema),  audience: z.union([z.string(), z.array(z.string())]).nullable().optional(),
   colors: z.array(colorSchema).nullable().optional(),
   price: nullablePrice,
   originalPrice: nullablePrice,
@@ -40,4 +60,4 @@ function validateCatalog(catalog, expectedCount = 19) {
   return validated;
 }
 
-module.exports = { productSchema, validateProduct, validateCatalog };
+module.exports = { productSchema, statusUpdateSchema, catalogOrderSchema, validateProduct, validateCatalog };

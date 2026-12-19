@@ -15,23 +15,24 @@ function getDatabase() {
 const PRODUCT_QUERY = `
   SELECT p.source_snapshot
   FROM products AS p
+  WHERE p.status = 'active'
   ORDER BY p.catalog_position
 `;
 
 const PRODUCT_BY_ID_QUERY = `
   SELECT p.source_snapshot
   FROM products AS p
-  WHERE p.id = $1
+  WHERE p.id = $1 AND p.status = 'active'
 `;
 
-async function getProducts() {
-  const client = await getDatabase();
+async function getProducts(database) {
+  const client = database || await getDatabase();
   const result = await client.query(PRODUCT_QUERY);
   return result.rows.map(({ source_snapshot: product }) => product);
 }
 
-async function getProductById(id) {
-  const client = await getDatabase();
+async function getProductById(id, database) {
+  const client = database || await getDatabase();
   const result = await client.query(PRODUCT_BY_ID_QUERY, [id]);
   return result.rows[0]?.source_snapshot ?? null;
 }

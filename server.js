@@ -1,12 +1,16 @@
 const express = require("express");
 const { getProducts, getProductById } = require("./src/catalog/repository");
-const { insertProduct, updateProduct, deleteProduct } = require("./src/catalog/write-repository");
+const { insertProduct, updateProduct, patchProduct, deleteProduct, reorderCatalog, InvalidCatalogOrderError } = require("./src/catalog/write-repository");
 const { validateCreate, validateUpdate } = require("./src/catalog/service");
 const { connectVerified, registerShutdown } = require("./db/pool");
 const { createSessionMiddleware, createAuthRouter } = require("./src/auth/router");
 const { requireActiveAdmin } = require("./src/auth/middleware");
-
-function createApp({ db, sessionStore, sessionSecret, secureCookies = process.env.NODE_ENV === "production", allowedOrigins = (process.env.CORS_ORIGINS || "").split(",").map((origin) => origin.trim()).filter(Boolean), throttle, catalog = { getProducts, getProductById }, writes = { insertProduct, updateProduct, deleteProduct } } = {}) {
+const {
+  listAdminProducts,
+  getAdminProduct,
+  updateProductStatus
+} = require("./src/catalog/admin-repository");
+function createApp({ db, sessionStore, sessionSecret, secureCookies = process.env.NODE_ENV === "production", allowedOrigins = (process.env.CORS_ORIGINS || "").split(",").map((origin) => origin.trim()).filter(Boolean), throttle, catalog = { getProducts, getProductById }, writes = { insertProduct, updateProduct, patchProduct, deleteProduct } } = {}) {
   if (!db || !sessionStore) throw new Error("Authentication database and PostgreSQL session store are required.");
   const app = express();
   app.set("secureCookies", secureCookies);
@@ -37,6 +41,82 @@ function createApp({ db, sessionStore, sessionSecret, secureCookies = process.en
 
   app.get("/health", (_request, response) => response.json({ status: "ok" }));
   app.use("/api/admin", createAuthRouter({ db, throttle }));
+    // Protected admin product listing
+  app.get("/api/admin/products", adminOnly, async (request, response, next) => {
+    try {
+      const result = await listAdminProducts(db, request.query);
+      return response.json(result);
+    } catch (error) {
+      if (error.name === "ZodError") {
+        return response.status(400).json({
+          error: {
+            code: "INVALID_QUERY",
+            message: "Product query parameters are invalid."
+          }
+        });
+      }
+      return next(error);
+    }
+  });
+
+  // Protected admin product details
+  app.get("/api/admin/products/:id", adminOnly, async (request, response, next) => {
+    try {
+      const product = await getAdminProduct(db, request.params.id);
+
+      if (!product) {
+        return response.status(404).json({
+          error: {
+            code: "NOT_FOUND",
+            message: "Product not found."
+          }
+        });
+      }
+
+      return response.json(product);
+    } catch (error) {
+      return next(error);
+    }
+  });
+  app.put("/api/admin/products/order", adminOnly, async (request, response, next) => {
+    try {
+      return response.json(await reorderCatalog(db, request.body));
+    } catch (error) {
+      if (error.name === "ZodError" || error instanceof InvalidCatalogOrderError) {
+        return response.status(400).json({ error: { code: "INVALID_CATALOG_ORDER", message: "Provide every product ID exactly once." } });
+      }
+      return next(error);
+    }
+  });
+
+  // Protected admin product status update
+app.patch("/api/admin/products/:id/status", adminOnly, async (request, response, next) => {
+  try {
+    const product = await updateProductStatus(db, request.params.id, request.body);
+
+    if (!product) {
+      return response.status(404).json({
+        error: {
+          code: "NOT_FOUND",
+          message: "Product not found."
+        }
+      });
+    }
+
+    return response.json(product);
+  } catch (error) {
+    if (error.name === "ZodError") {
+      return response.status(400).json({
+        error: {
+          code: "INVALID_STATUS",
+          message: "Product status must be draft, active, or archived."
+        }
+      });
+    }
+
+    return next(error);
+  }
+});
 
   app.get("/api/products", async (_request, response, next) => {
     try { return response.json(await catalog.getProducts()); } catch (error) { return next(error); }
@@ -60,10 +140,11 @@ function createApp({ db, sessionStore, sessionSecret, secureCookies = process.en
       return next(error);
     }
   });
-  const updateHandler = async (request, response, next) => {
+  const updateHandler = (partial) => async (request, response, next) => {
     try {
-      const product = validateUpdate(request.params.id, request.body);
-      const updated = await writes.updateProduct(db, request.params.id, product);
+      const updated = partial
+        ? await writes.patchProduct(db, request.params.id, request.body)
+        : await writes.updateProduct(db, request.params.id, validateUpdate(request.params.id, request.body));
       if (!updated) return response.status(404).json({ error: { code: "NOT_FOUND", message: "Product not found." } });
       return response.json(updated);
     } catch (error) {
@@ -71,8 +152,8 @@ function createApp({ db, sessionStore, sessionSecret, secureCookies = process.en
       return next(error);
     }
   };
-  app.put("/api/products/:id", adminOnly, updateHandler);
-  app.patch("/api/products/:id", adminOnly, updateHandler);
+  app.put("/api/products/:id", adminOnly, updateHandler(false));
+  app.patch("/api/products/:id", adminOnly, updateHandler(true));
   app.delete("/api/products/:id", adminOnly, async (request, response, next) => {
     try {
       if (!(await writes.deleteProduct(db, request.params.id))) return response.status(404).json({ error: { code: "NOT_FOUND", message: "Product not found." } });

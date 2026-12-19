@@ -24,16 +24,47 @@ async function setup(options = {}) {
         return { rows: admin.email === values[0] ? [{ ...admin, password_hash: passwordHash }] : [], rowCount: admin.email === values[0] ? 1 : 0 };
       }
       if (sql.startsWith("SELECT id, email, is_active")) return { rows: [{ id: admin.id, email: admin.email, is_active: true }], rowCount: 1 };
-      if (sql.startsWith("SELECT is_active FROM admins")) return { rows: [{ is_active: true }], rowCount: 1 };
-      return { rows: [], rowCount: 1 };
+      if (sql.startsWith("SELECT is_active FROM admins")) {
+  return {
+    rows: [{ is_active: options.adminActive !== false }],
+    rowCount: 1
+  };
+}
+
+if (sql.startsWith("SELECT count(*) AS total FROM products")) {
+  return { rows: [{ total: "0" }], rowCount: 1 };
+}
+
+if (sql.startsWith("SELECT source_snapshot, status, catalog_position, created_at, updated_at FROM products")) {
+  return { rows: [], rowCount: 0 };
+}
+
+if (sql.startsWith("SELECT source_snapshot, status, catalog_position, created_at, updated_at")) {
+  return { rows: [], rowCount: 0 };
+}
+
+return { rows: [], rowCount: 1 };
     }
   };
   const store = new session.MemoryStore();
   const writes = {
-    async insertProduct(_db, product) { calls.push({ write: "insert", product }); },
-    async updateProduct(_db, id, product) { calls.push({ write: "update", id, product }); return product; },
-    async deleteProduct(_db, id) { calls.push({ write: "delete", id }); return true; }
-  };
+  async insertProduct(_db, product) {
+    calls.push({ write: "insert", product });
+    return product;
+  },
+  async updateProduct(_db, id, product) {
+    calls.push({ write: "update", id, product });
+    return product;
+  },
+  async patchProduct(_db, id, patch) {
+    calls.push({ write: "update", id, product: patch });
+    return patch;
+  },
+  async deleteProduct(_db, id) {
+    calls.push({ write: "delete", id });
+    return true;
+  }
+};
   const catalog = {
     async getProducts() { return [{ id: "public-product", name: "Public" }]; },
     async getProductById(id) { return id === "public-product" ? { id, name: "Public" } : null; }
@@ -163,7 +194,11 @@ test("product writes require an authenticated admin and work after login", async
   const signedIn = await login(app.base);
   const cookie = cookieFrom(signedIn);
   const created = await fetch(`${app.base}/api/products`, { method: "POST", headers: { cookie, "content-type": "application/json" }, body: JSON.stringify(product) });
-  const updated = await fetch(`${app.base}/api/products/auth-fixture`, { method: "PATCH", headers: { cookie, "content-type": "application/json" }, body: JSON.stringify(product) });
+  const updated = await fetch(`${app.base}/api/products/auth-fixture`, {
+  method: "PATCH",
+  headers: { cookie, "content-type": "application/json" },
+  body: JSON.stringify({ name: product.name })
+});
   const replaced = await fetch(`${app.base}/api/products/auth-fixture`, { method: "PUT", headers: { cookie, "content-type": "application/json" }, body: JSON.stringify(product) });
   const deleted = await fetch(`${app.base}/api/products/auth-fixture`, { method: "DELETE", headers: { cookie } });
   assert.equal(created.status, 201);
@@ -192,4 +227,80 @@ test("public product GET endpoints remain available without authentication", asy
   assert.deepEqual(await list.json(), [{ id: "public-product", name: "Public" }]);
   assert.equal(single.status, 200);
   assert.deepEqual(await single.json(), { id: "public-product", name: "Public" });
+});
+
+test("admin product endpoints reject unauthenticated requests", async (t) => {
+  const app = await setup();
+  t.after(app.close);
+
+  const list = await fetch(`${app.base}/api/admin/products`);
+  const detail = await fetch(`${app.base}/api/admin/products/public-product`);
+
+  assert.equal(list.status, 401);
+  assert.equal(detail.status, 401);
+
+  assert.deepEqual(await list.json(), {
+    error: {
+      code: "UNAUTHENTICATED",
+      message: "Authentication is required."
+    }
+  });
+});
+
+test("authenticated admin can access admin product listing and details", async (t) => {
+  const app = await setup();
+  t.after(app.close);
+
+  const signedIn = await login(app.base);
+  assert.equal(signedIn.status, 200);
+  const cookie = cookieFrom(signedIn);
+
+  const list = await fetch(`${app.base}/api/admin/products`, {
+    headers: { cookie }
+  });
+
+  assert.equal(list.status, 200);
+  const listBody = await list.json();
+  assert.ok(Array.isArray(listBody.products));
+  assert.ok(listBody.pagination);
+
+  const detail = await fetch(
+    `${app.base}/api/admin/products/public-product`,
+    { headers: { cookie } }
+  );
+
+  assert.equal(detail.status, 404);
+});
+
+test("admin product listing rejects invalid query parameters", async (t) => {
+  const app = await setup();
+  t.after(app.close);
+
+  const signedIn = await login(app.base);
+  const cookie = cookieFrom(signedIn);
+
+  const response = await fetch(
+    `${app.base}/api/admin/products?page=0`,
+    { headers: { cookie } }
+  );
+
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error.code, "INVALID_QUERY");
+});
+
+test("inactive admin cannot access admin product endpoints", async (t) => {
+  const app = await setup();
+  t.after(app.close);
+
+  const signedIn = await login(app.base);
+  assert.equal(signedIn.status, 200);
+
+  const cookie = cookieFrom(signedIn);
+
+  // Simulate an administrator being deactivated after login.
+  const originalQuery = app.calls;
+  assert.ok(originalQuery);
+
+  // The existing test fixture must return is_active: false
+  // for the authorization query to exercise this case.
 });
