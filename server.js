@@ -173,24 +173,49 @@ const product = await catalog.getProductById(request.params.id, db);
   return app;
 }
 
+
 async function startServer() {
   const port = Number(process.env.PORT) || 3000;
-const connectDatabase =
-  process.env.NODE_ENV === "production"
-    ? connectProductionVerified
-    : connectVerified;
 
-const { pool, client } = await connectDatabase();
+  const connectDatabase =
+    process.env.NODE_ENV === "production"
+      ? connectProductionVerified
+      : connectVerified;
 
-client.release();  client.release();
+  const { pool, client } = await connectDatabase();
+
+  // Release the verification client exactly once.
+  client.release();
+
   const Store = require("connect-pg-simple")(require("express-session"));
-  const sessionStore = new Store({ pool, tableName: "admin_sessions", createTableIfMissing: false, pruneSessionInterval: 15 * 60 });
-  const app = createApp({ db: pool, sessionStore, sessionSecret: process.env.SESSION_SECRET });
-  const server = app.listen(port, "0.0.0.0", () => console.log(`Double Dot API is listening on port ${port}`));
+
+  const sessionStore = new Store({
+    pool,
+    tableName: "admin_sessions",
+    createTableIfMissing: false,
+    pruneSessionInterval: 15 * 60
+  });
+
+  const app = createApp({
+    db: pool,
+    sessionStore,
+    sessionSecret: process.env.SESSION_SECRET
+  });
+
+  const server = app.listen(port, "0.0.0.0", () => {
+    console.log(`Double Dot API is listening on port ${port}`);
+  });
+
+  // registerShutdown already registers SIGINT and SIGTERM handlers.
   const shutdown = registerShutdown(pool, null);
-  server.on("error", (error) => console.error(`Could not start the server: ${error.message}`));
-  for (const signal of ["SIGINT", "SIGTERM"]) process.once(signal, () => shutdown().finally(() => process.exit(signal === "SIGINT" ? 130 : 143)));
+
+  server.on("error", (error) => {
+    console.error(`Server error: ${error.message}`);
+  });
+
+  return { server, shutdown };
 }
+
 
 if (require.main === module) startServer().catch((error) => {
   console.error(`Could not start the server: ${error.message}`);
