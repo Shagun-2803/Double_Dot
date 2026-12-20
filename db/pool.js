@@ -1,3 +1,5 @@
+const fs = require("node:fs");
+const path = require("node:path");
 const { Pool } = require("pg");
 const databaseConfig = require("../database.json").dev;
 
@@ -83,4 +85,95 @@ function registerShutdown(pool, client) {
   return shutdown;
 }
 
-module.exports = { DATABASE_NAME, DATABASE_PORT, connectionConfig, verifyDatabaseIdentity, connectVerified, registerShutdown };
+
+
+async function connectProductionVerified(env = process.env) {
+  const connectionString = env.SUPABASE_DATABASE_URL;
+  const expectedHost = String(env.SUPABASE_DB_HOST || "").toLowerCase();
+
+  if (!connectionString || !expectedHost) {
+    throw new Error("Production database configuration is incomplete.");
+  }
+
+  let url;
+
+  try {
+    url = new URL(connectionString);
+  } catch {
+    throw new Error("Production database URL is invalid.");
+  }
+
+  const host = url.hostname.toLowerCase();
+  const port = Number(url.port || 5432);
+  const database = decodeURIComponent(url.pathname.slice(1));
+
+  if (
+    !["postgres:", "postgresql:"].includes(url.protocol) ||
+    host !== expectedHost ||
+    port !== 5432 ||
+    database !== "postgres" ||
+    !url.username ||
+    !url.password
+  ) {
+    throw new Error("Production database configuration refused.");
+  }
+
+  const pool = new Pool({
+    connectionString,
+    ssl: {
+      ca: fs.readFileSync(
+        path.resolve(__dirname, "../certs/supabase-ca.crt"),
+        "utf8"
+      ),
+      rejectUnauthorized: true
+    },
+    max: 5,
+    connectionTimeoutMillis: 10000,
+    idleTimeoutMillis: 30000,
+    application_name: "double-dot-production"
+  });
+
+  try {
+    const client = await pool.connect();
+
+    try {
+      const result = await client.query(`
+        SELECT
+          current_database() AS database,
+          current_user AS username
+      `);
+
+      const identity = result.rows[0];
+      const tlsVerified =
+        client.connection?.stream?.encrypted === true;
+
+      if (
+        !identity ||
+        identity.database !== "postgres" ||
+        identity.username !== "postgres" ||
+        !tlsVerified
+      ) {
+        throw new Error("Production database identity verification failed.");
+      }
+
+      return {
+        pool,
+        client,
+        identity: {
+          ...identity,
+          ssl: tlsVerified
+        }
+      };
+    } catch (error) {
+      client.release();
+      throw error;
+    }
+  } catch (error) {
+    await pool.end();
+    throw error;
+  }
+}
+
+
+
+module.exports = { DATABASE_NAME, DATABASE_PORT, connectionConfig, verifyDatabaseIdentity, connectVerified, connectProductionVerified,registerShutdown };

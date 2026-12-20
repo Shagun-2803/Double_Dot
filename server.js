@@ -2,8 +2,11 @@ const express = require("express");
 const { getProducts, getProductById } = require("./src/catalog/repository");
 const { insertProduct, updateProduct, patchProduct, deleteProduct, reorderCatalog, InvalidCatalogOrderError } = require("./src/catalog/write-repository");
 const { validateCreate, validateUpdate } = require("./src/catalog/service");
-const { connectVerified, registerShutdown } = require("./db/pool");
-const { createSessionMiddleware, createAuthRouter } = require("./src/auth/router");
+const {
+  connectVerified,
+  connectProductionVerified,
+  registerShutdown
+} = require("./db/pool");const { createSessionMiddleware, createAuthRouter } = require("./src/auth/router");
 const { requireActiveAdmin } = require("./src/auth/middleware");
 const {
   listAdminProducts,
@@ -119,11 +122,11 @@ app.patch("/api/admin/products/:id/status", adminOnly, async (request, response,
 });
 
   app.get("/api/products", async (_request, response, next) => {
-    try { return response.json(await catalog.getProducts()); } catch (error) { return next(error); }
+    try { return response.json(await catalog.getProducts(db)); } catch (error) { return next(error); }
   });
   app.get("/api/products/:id", async (request, response, next) => {
     try {
-      const product = await catalog.getProductById(request.params.id);
+const product = await catalog.getProductById(request.params.id, db);
       if (!product) return response.status(404).json({ error: { code: "NOT_FOUND", message: "Product not found." } });
       return response.json(product);
     } catch (error) { return next(error); }
@@ -172,8 +175,14 @@ app.patch("/api/admin/products/:id/status", adminOnly, async (request, response,
 
 async function startServer() {
   const port = Number(process.env.PORT) || 3000;
-  const { pool, client } = await connectVerified();
-  client.release();
+const connectDatabase =
+  process.env.NODE_ENV === "production"
+    ? connectProductionVerified
+    : connectVerified;
+
+const { pool, client } = await connectDatabase();
+
+client.release();  client.release();
   const Store = require("connect-pg-simple")(require("express-session"));
   const sessionStore = new Store({ pool, tableName: "admin_sessions", createTableIfMissing: false, pruneSessionInterval: 15 * 60 });
   const app = createApp({ db: pool, sessionStore, sessionSecret: process.env.SESSION_SECRET });

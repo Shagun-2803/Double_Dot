@@ -14,10 +14,10 @@
     "phase1a:verify": "node --env-file=.env scripts/verify-catalog.js",
     "phase3:provision-admin": "node --env-file=.env scripts/provision-admin.js",
     "test": "node --env-file-if-exists=.env --test test/*.test.js",
-    "test:db": "node --env-file=.env --test test/database.integration.test.js test/auth.database.integration.test.js"
-  },
-  "engines": {
-    "node": ">=18"
+    "test:db": "node --env-file=.env --test test/database.integration.test.js test/auth.database.integration.test.js",
+"production:migrate": "node --env-file-if-exists=.env scripts/migrate-production.js",
+"production:import": "node --env-file-if-exists=.env scripts/import-catalog-production.js",
+"production:provision-admin": "node --env-file-if-exists=.env scripts/provision-admin-production.js"
   },
   "dependencies": {
     "argon2": "^0.44.0",

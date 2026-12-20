@@ -1,0 +1,48 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Sign In | Double Dot</title>
+  <link rel="stylesheet" href="./css/admin.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="admin-header">
+    <img src="../assets/images/Logo.png" alt="Double Dot" width="152">
+    <span class="header-label">Admin</span>
+  </header>
+  
+<main id="main" class="login-layout" tabindex="-1">
+  <section class="login-panel" aria-labelledby="login-title">
+    <p class="eyebrow">Double Dot Admin</p>
+    <h1 id="login-title">Sign In</h1>
+    <p class="login-intro">Enter your admin account details to continue.</p>
+
+    <form id="admin-login-form" class="login-fields">
+      <div class="login-field">
+        <label for="admin-email">Email address</label>
+        <input id="admin-email" name="email" type="email"
+          autocomplete="username" required aria-describedby="login-message">
+      </div>
+
+      <div class="login-field">
+        <label for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password"
+          autocomplete="current-password" required aria-describedby="login-message">
+      </div>
+
+      <div id="login-message" class="login-message"
+        role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <button id="sign-in-button" class="sign-in-button" type="submit">
+        Sign In
+      </button>
+    </form>
+  </section>
+</main>
+
+</body>
+</html>
