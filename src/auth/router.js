@@ -17,8 +17,13 @@ function createSessionMiddleware({ store, secret, secureCookie = false }) {
     resave: false,
     saveUninitialized: false,
     rolling: false,
-    cookie: { httpOnly: true, sameSite: "lax", secure: secureCookie, maxAge: SESSION_TTL_MS, path: "/" }
-  });
+cookie: {
+  httpOnly: true,
+  sameSite: secureCookie ? "none" : "lax",
+  secure: secureCookie,
+  maxAge: SESSION_TTL_MS,
+  path: "/"
+}  });
 }
 
 function createAuthRouter({ db, throttle = new LoginThrottle() }) {
@@ -57,12 +62,12 @@ function createAuthRouter({ db, throttle = new LoginThrottle() }) {
 
   router.post("/logout", (request, response, next) => {
     if (!request.sessionID || !request.session?.adminId) {
-      response.clearCookie("double_dot.sid", { httpOnly: true, sameSite: "lax", secure: request.app.get("secureCookies"), path: "/" });
+      response.clearCookie("double_dot.sid", { httpOnly: true, sameSite: request.app.get("secureCookies") ? "none" : "lax", secure: request.app.get("secureCookies"), path: "/" });
       return response.status(204).end();
     }
     request.session.destroy((error) => {
       if (error) return next(error);
-      response.clearCookie("double_dot.sid", { httpOnly: true, sameSite: "lax", secure: request.app.get("secureCookies"), path: "/" });
+      response.clearCookie("double_dot.sid", { httpOnly: true, sameSite: request.app.get("secureCookies") ? "none" : "lax", secure: request.app.get("secureCookies"), path: "/" });
       return response.status(204).end();
     });
   });
