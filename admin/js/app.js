@@ -320,8 +320,22 @@ function createProductRow(item) {
     deleteProductFromAdmin(product);
   });
 
-  actionsCell.append(editButton, deleteButton);
+  if (item.status === "draft" || item.status === "active") {
+    const statusButton = createElement(
+      "button",
+      "edit-product-button",
+      item.status === "draft" ? "Publish" : "Unpublish"
+    );
 
+    statusButton.type = "button";
+    statusButton.addEventListener("click", () => {
+      updateProductStatusFromAdmin(product, item.status);
+    });
+
+    actionsCell.appendChild(statusButton);
+  }
+
+  actionsCell.append(editButton, deleteButton);
   row.append(
     imageCell,
     productCell,
@@ -373,7 +387,56 @@ async function deleteProductFromAdmin(product) {
     }
   }
 }
+async function updateProductStatusFromAdmin(product, currentStatus) {
+  const nextStatus = currentStatus === "draft" ? "active" : "draft";
+  const action = nextStatus === "active" ? "publish" : "unpublish";
 
+  const confirmed = window.confirm(
+    `Are you sure you want to ${action} "${product.name}"?`
+  );
+
+  if (!confirmed) return;
+
+  const dashboardMessage = document.querySelector("#dashboard-message");
+
+  if (dashboardMessage) {
+    dashboardMessage.textContent =
+      nextStatus === "active" ? "Publishing product..." : "Unpublishing product...";
+    delete dashboardMessage.dataset.state;
+  }
+
+  try {
+    await api.patch(
+      `/admin/products/${encodeURIComponent(product.id)}/status`,
+      { status: nextStatus }
+    );
+
+    await loadProducts();
+
+    const message = document.querySelector("#dashboard-message");
+
+    if (message) {
+      message.textContent =
+        nextStatus === "active"
+          ? `"${product.name}" was published successfully.`
+          : `"${product.name}" was moved back to Draft.`;
+
+      message.dataset.state = "success";
+    }
+  } catch (error) {
+    if (error.status === 401 || error.status === 403) {
+      showLogin();
+      showMessage("Your admin session has expired. Please sign in again.");
+      return;
+    }
+
+    if (dashboardMessage) {
+      dashboardMessage.textContent =
+        error.message || "Unable to update product status.";
+      dashboardMessage.dataset.state = "error";
+    }
+  }
+}
 async function loadProducts() {
   const dashboard = document.querySelector("#admin-dashboard");
   if (!dashboard) return;
