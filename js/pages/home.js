@@ -166,11 +166,7 @@ function themeCard(theme) {
   `;
 }
 
-function curatedCard(edit, product) {
-  if (!product) {
-    console.warn(`Skipping homepage product missing from API: ${edit.productId}`);
-    return "";
-  }
+function curatedCard(edit) {
   return `
     <article class="home-curated-card">
       <a class="home-curated-card__link" href="${productUrl(edit.productId)}">
@@ -190,6 +186,13 @@ function curatedCard(edit, product) {
       </a>
     </article>
   `;
+}
+
+function arrivalCards(products) {
+  return ARRIVAL_PRODUCTS.map((config) => {
+    const product = products.get(config.id);
+    return product ? arrivalCard(config, product) : "";
+  }).join("");
 }
 
 function homepageMarkup(products) {
@@ -225,16 +228,9 @@ function homepageMarkup(products) {
       <div class="home-ticker__track">${tickerItems}${tickerItems}</div>
     </div>
 
-    <section class="home-arrivals" id="new-arrivals" aria-label="New arrivals">
+    <section class="home-arrivals" id="new-arrivals" aria-label="New arrivals" hidden>
       <div class="home-arrivals__grid">
-        ${ARRIVAL_PRODUCTS.map((config) => {
-          const product = products.get(config.id);
-          if (!product) {
-            console.warn(`Skipping homepage product missing from API: ${config.id}`);
-            return "";
-          }
-          return arrivalCard(config, product);
-        }).join("")}
+        ${arrivalCards(products)}
       </div>
     </section>
 
@@ -280,7 +276,7 @@ function homepageMarkup(products) {
     <section class="home-curated" aria-labelledby="home-curated-title">
       <h2 class="home-section-heading" id="home-curated-title">Curated Edit</h2>
       <div class="home-curated__grid">
-        ${curatedEdits.map((edit) => curatedCard(edit, products.get(edit.productId))).join("")}
+        ${curatedEdits.map(curatedCard).join("")}
       </div>
     </section>
 
@@ -473,19 +469,10 @@ export async function mountHomePage() {
   const root = document.getElementById("home-page");
   if (!root) return;
 
-  let products = new Map();
-  try {
-    products = await loadHomepageProducts();
-  } catch (error) {
-    console.error("Could not load homepage products:", error);
-  }
-
-  root.innerHTML = homepageMarkup(products);
+  // Render the editorial sections immediately, even while products load.
+  root.innerHTML = homepageMarkup(new Map());
   root.removeAttribute("aria-busy");
-
-  setupWishlistButtons(root);
-  setupProductImages(root);
-    setupHeroSlider(root);
+  setupHeroSlider(root);
   const newsletterForm = root.querySelector("[data-newsletter-form]");
   const newsletterStatus = root.querySelector("[data-newsletter-status]");
 
@@ -501,4 +488,18 @@ export async function mountHomePage() {
 
     newsletterForm.reset();
   });
+
+  try {
+    const products = await loadHomepageProducts();
+    const arrivals = root.querySelector(".home-arrivals");
+    const grid = arrivals?.querySelector(".home-arrivals__grid");
+    if (grid) {
+      grid.innerHTML = arrivalCards(products);
+      arrivals.hidden = !grid.querySelector(".home-product-card");
+      setupWishlistButtons(grid);
+      setupProductImages(grid);
+    }
+  } catch (error) {
+    console.error("Could not load homepage products:", error);
+  }
 }
