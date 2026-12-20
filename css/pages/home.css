@@ -1146,79 +1146,234 @@
     font-size: 10px;
   }
 }
-/* Keep arrival cards at a consistent width, including when only one loads. */
+/* Angled, expanding new-arrival cards */
 .home-arrivals__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: 18px;
+  --card-height: 31.5cqw;
+  --card-slant: 9.6cqw;
+  --card-overlap: calc((var(--card-slant) - 2.1cqw) / 2);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  min-height: 45cqw;
+  container-type: inline-size;
 }
 
-.home-arrivals__grid .home-product-card {
+.home-product-card {
+  --height: var(--card-height);
+  --slant: var(--card-slant);
+  --overlap: var(--card-overlap);
+
+  flex: 1 1 0;
   min-width: 0;
-  margin: 0;
+  margin: 0 calc(-1 * var(--overlap));
+  transition:
+    flex-grow 450ms var(--home-ease),
+    margin 450ms var(--home-ease);
 }
 
-.home-arrivals__grid .home-product-card__image-wrap {
-  height: auto;
-  aspect-ratio: 0.78;
-  clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
+.home-product-card:first-child {
+  margin-left: 0;
 }
 
-.home-arrivals__grid .home-product-card:is(:hover, :focus-within) .home-product-card__image-wrap {
-  aspect-ratio: 0.78;
+.home-product-card:last-child {
+  margin-right: 0;
 }
 
-.home-arrivals__grid .home-product-card__image {
+.home-product-card__image-wrap {
+  height: var(--height);
+  aspect-ratio: auto;
+  overflow: hidden;
+  clip-path: polygon(
+    var(--slant) 0,
+    100% 0,
+    calc(100% - var(--slant)) 100%,
+    0 100%
+  );
+  transition:
+    height 450ms var(--home-ease),
+    clip-path 450ms var(--home-ease);
+}
+
+.home-product-card:first-child .home-product-card__image-wrap {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--slant)) 100%,
+    0 100%
+  );
+}
+
+.home-arrivals__grid > .home-product-card:first-child .home-product-card__image-wrap {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--slant)) 100%,
+    0 100%
+  );
+}
+
+.home-product-card:last-child .home-product-card__image-wrap {
+  clip-path: polygon(
+    var(--slant) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.home-product-card__image {
   filter: grayscale(1);
-  transition: filter 350ms ease;
+  transition:
+    opacity 350ms ease,
+    filter 450ms ease,
+    transform 500ms var(--home-ease);
 }
 
-.home-arrivals__grid .home-product-card:is(:hover, :focus-within) .home-product-card__image {
+.home-product-card:hover,
+.home-product-card:focus-within {
+  --height: 40cqw;
+  --slant: 11.8cqw;
+  --overlap: calc((var(--slant) - 2.1cqw) / 2);
+
+  flex-grow: 1.33;
+  margin-left: calc(-1 * (var(--overlap) + 2.6cqw));
+  z-index: 2;
+}
+
+.home-product-card:first-child:hover,
+.home-product-card:first-child:focus-within {
+  margin-left: 0;
+}
+
+.home-product-card:hover .home-product-card__image,
+.home-product-card:focus-within .home-product-card__image {
   filter: grayscale(0);
 }
 
-.home-arrivals__grid .home-product-card__favorite {
-  top: 12px;
-  right: 14px;
-  width: 38px;
-  height: 38px;
+.home-product-card:hover .home-product-card__image-wrap,
+.home-product-card:focus-within .home-product-card__image-wrap {
+  aspect-ratio: auto;
 }
 
-.home-arrivals__grid .home-product-card__details {
-  width: 100%;
+.home-product-card:hover .home-product-card__name,
+.home-product-card:focus-within .home-product-card__name {
+  font-size: 21px;
 }
 
-.home-arrivals__grid .home-product-card__name,
-.home-arrivals__grid .home-product-card:is(:hover, :focus-within) .home-product-card__name {
-  font-size: 18px;
+.home-product-card__favorite {
+  right: calc(var(--slant) + 12px);
 }
 
-.home-arrivals__grid .home-product-card__price {
-  opacity: 1;
-  transform: none;
-}
-
-@media (max-width: 900px) {
-  .home-arrivals__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 14px;
-  }
-}
-
+/* Keep the cards easy to browse on phones */
 @media (max-width: 700px) {
-  .home-arrivals__grid .home-product-card__name,
-  .home-arrivals__grid .home-product-card:is(:hover, :focus-within) .home-product-card__name {
-    font-size: 14px;
+  .home-arrivals__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+    min-height: 0;
   }
 
-  .home-arrivals__grid .home-product-card__favorite {
-    top: 8px;
+  .home-product-card,
+  .home-product-card:hover,
+  .home-product-card:focus-within {
+    --height: 58vw;
+    --slant: 7vw;
+    --overlap: 0;
+
+    flex: initial;
+    margin: 0;
+  }
+
+  .home-product-card__image-wrap {
+    height: var(--height);
+  }
+
+  .home-product-card:hover .home-product-card__name,
+  .home-product-card:focus-within .home-product-card__name {
+    font-size: 16px;
+  }
+
+  .home-product-card__favorite {
     right: 9px;
-    width: 30px;
-    height: 30px;
   }
 }
+/* ===== Fix for angled arrival cards (desktop and tablet) ===== */
+@media (min-width: 701px) {
+  .home-arrivals { container-type: inline-size; }
+
+  /* Card spacing: keeps the white stripes even */
+  .home-arrivals__grid .home-product-card {
+    flex-basis: calc(2 * var(--card-overlap));
+    margin: 0 calc(-1 * var(--card-overlap));
+    transition:
+      flex-grow 450ms var(--home-ease),
+      flex-basis 450ms var(--home-ease),
+      margin 450ms var(--home-ease);
+  }
+  .home-arrivals__grid .home-product-card:first-child {
+    flex-basis: var(--card-overlap);
+    margin-left: 0;
+  }
+  .home-arrivals__grid .home-product-card:last-child {
+    flex-basis: var(--card-overlap);
+    margin-right: 0;
+  }
+  .home-arrivals__grid .home-product-card:is(:hover, :focus-within) {
+    flex-basis: calc(2 * var(--card-overlap) + 2.6cqw);
+    margin: 0 calc(-1 * var(--card-overlap)) 0
+            calc(-1 * (var(--card-overlap) + 2.6cqw));
+  }
+  .home-arrivals__grid .home-product-card:first-child:is(:hover, :focus-within) {
+    flex-basis: var(--card-overlap);
+    margin-left: 0;
+  }
+  .home-arrivals__grid .home-product-card:last-child:is(:hover, :focus-within) {
+    flex-basis: calc(var(--card-overlap) + 2.6cqw);
+    margin-right: 0;
+  }
+
+  /* Heart: top-right corner (#home-page beats your button font rule) */
+  #home-page .home-product-card .home-product-card__favorite {
+    top: 0.8cqw;
+    right: 2.2cqw;
+    width: 2.5cqw;
+    height: 2.5cqw;
+    font-family: Arial, sans-serif;
+    font-size: 1.9cqw;
+    line-height: 1;
+  }
+  #home-page .home-product-card:last-child .home-product-card__favorite {
+    right: 1.2cqw;
+  }
+  #home-page .home-product-card__favorite svg {
+    width: 56%;
+    height: 56%;
+  }
+  #home-page .home-product-card:is(:hover, :focus-within) .home-product-card__favorite {
+    width: 3cqw;
+    height: 3cqw;
+    font-size: 2.3cqw;
+  }
+
+  /* Title and dots in one row, ending at the slanted bottom corner */
+  .home-arrivals__grid .home-product-card__details {
+    width: calc(100% - var(--slant));
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .home-arrivals__grid .home-product-card:last-child .home-product-card__details {
+    width: 100%;
+  }
+  .home-arrivals__grid .home-product-card__indicators {
+    grid-row: 1;
+    gap: 0.4cqw;
+  }
+  .home-arrivals__grid .home-product-card__indicators span {
+    width: 1.3cqw;
+    height: 1.3cqw;
+  }
+}
+
 /* ===== Shop by Theme: angled strip with hover ===== */
 @media (min-width: 701px) {
   .home-themes {
