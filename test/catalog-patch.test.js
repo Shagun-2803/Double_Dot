@@ -22,7 +22,8 @@ function fixture() {
     if (sql === 'COMMIT') { backup = null; return {}; }
     if (sql === 'ROLLBACK') { state = backup; return {}; }
     if (sql.startsWith('SELECT source_snapshot')) return { rowCount: values[0] === 'shirt' ? 1 : 0, rows: [{ source_snapshot: structuredClone(state.snapshot) }] };
-    if (sql.startsWith('SELECT catalog_position')) return { rowCount: 1, rows: [{ catalog_position: state.position }] };
+    if (sql.startsWith('SELECT catalog_position')) return { rowCount: 1, rows: [{ catalog_position: state.position, source_snapshot: structuredClone(state.snapshot) }] };
+    if (sql.startsWith('SELECT id::text AS id')) return { rows: state.children.product_colors.map((color, position) => ({ id: String(position + 1), position, name: color.name ?? null, value: color.value ?? null, source_snapshot: color })) };
     if (sql.startsWith('SELECT id FROM products')) return { rowCount: values[0].filter(id => id === 'other').length };
     if (sql.startsWith('UPDATE products')) { state.snapshot = JSON.parse(values.at(-3)); return {}; }
     const deletion = sql.match(/^DELETE FROM (product_\w+)/);
@@ -59,10 +60,10 @@ test('name-only patch retains omitted data and does not rewrite children', async
 test('explicit null and empty arrays replace only supplied fields', async () => {
   const f = fixture();
   const before = f.state();
-  const result = await patchProduct(f.db, 'shirt', { description: null, images: [], colors: [{ name: 'Red' }] });
+  const result = await patchProduct(f.db, 'shirt', { description: null, images: [] });
   assert.equal(result.description, null);
   assert.deepEqual(f.state().children.product_images, []);
-  assert.deepEqual(f.state().children.product_colors, [{ name: 'Red' }]);
+  assert.deepEqual(f.state().children.product_colors, before.children.product_colors);
   assert.deepEqual(f.state().children.product_audiences, before.children.product_audiences);
   assert.deepEqual(f.state().children.product_recommendations, before.children.product_recommendations);
 });
@@ -103,12 +104,12 @@ test('invalid recommendations and failed child inserts leave the entire product 
   assert.deepEqual(f.state(), before);
 });
 
-test('PUT still requires a full product and replaces omitted optional collections', async () => {
+test('PUT requires a full product and preserves omitted colour identities', async () => {
   const f = fixture();
   assert.throws(() => validateUpdate('shirt', { name: 'New' }));
   const replacement = validateUpdate('shirt', { name: 'New', images: [] });
   await updateProduct(f.db, 'shirt', replacement);
-  assert.deepEqual(f.state().snapshot, replacement);
+  assert.deepEqual(f.state().snapshot, { ...replacement, colors: [{ name: 'Blue' }] });
   assert.deepEqual(f.state().children.product_audiences, []);
   assert.deepEqual(f.state().children.product_recommendations, []);
   assert.equal(f.state().position, 7);

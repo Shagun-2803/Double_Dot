@@ -1,6 +1,6 @@
 const express = require("express");
 const { getProducts, getProductById } = require("./src/catalog/repository");
-const { insertProduct, updateProduct, patchProduct, deleteProduct, reorderCatalog, InvalidCatalogOrderError } = require("./src/catalog/write-repository");
+const { insertProduct, updateProduct, patchProduct, deleteProduct, deactivateVariant, reorderCatalog, InvalidCatalogOrderError } = require("./src/catalog/write-repository");
 const { validateCreate, validateUpdate } = require("./src/catalog/service");
 const {
   connectVerified,
@@ -161,6 +161,22 @@ const product = await catalog.getProductById(request.params.id, db);
     try {
       if (!(await writes.deleteProduct(db, request.params.id))) return response.status(404).json({ error: { code: "NOT_FOUND", message: "Product not found." } });
       return response.status(204).end();
+    } catch (error) {
+      if (["23503", "23001"].includes(error.code)) return response.status(409).json({ error: {
+        code: "PRODUCT_HAS_DEPENDENCIES", message: "This product has related records and cannot be deleted. Archive it instead."
+      } });
+      return next(error);
+    }
+  });
+
+  app.patch("/api/admin/products/:id/variants/:variantId/deactivate", adminOnly, async (request, response, next) => {
+    if (!/^[1-9][0-9]*$/.test(request.params.variantId)) return response.status(400).json({ error: {
+      code: "INVALID_VARIANT_ID", message: "Invalid variant ID."
+    } });
+    try {
+      const variant = await deactivateVariant(db, request.params.id, request.params.variantId);
+      if (!variant) return response.status(404).json({ error: { code: "NOT_FOUND", message: "Variant not found for this product." } });
+      return response.json(variant);
     } catch (error) { return next(error); }
   });
 

@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { validateCatalog, validateProduct } = require("../src/catalog/schema");
 const { mapProduct, sourceHash, toPaise } = require("../src/catalog/mapping");
-const { connectionConfig } = require("../db/pool");
+const { connectionConfig, DATABASE_PORT } = require("../db/pool");
 const { validateCreate, validateUpdate } = require("../src/catalog/service");
 
 const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "products.json"), "utf8"));
@@ -42,9 +42,9 @@ test("source hash is stable for object key order and changes with content", () =
 });
 
 test("database configuration guard accepts only the local Phase 1A target", () => {
-  assert.equal(connectionConfig({ PGHOST: "localhost", PGPORT: "5432", PGDATABASE: "double_dot_phase1_test" }).host, "localhost");
-  assert.throws(() => connectionConfig({ PGHOST: "remote.example", PGPORT: "5432", PGDATABASE: "double_dot_phase1_test" }), /only the local Phase 1A test database/);
-  assert.throws(() => connectionConfig({ PGHOST: "localhost", PGPORT: "5432", PGDATABASE: "production" }), /only the local Phase 1A test database/);
+  assert.equal(connectionConfig({ PGHOST: "localhost", PGPORT: String(DATABASE_PORT), PGDATABASE: "double_dot_phase1_test" }).host, "localhost");
+  assert.throws(() => connectionConfig({ PGHOST: "remote.example", PGPORT: String(DATABASE_PORT), PGDATABASE: "double_dot_phase1_test" }), /only the local Phase 1A test database/);
+  assert.throws(() => connectionConfig({ PGHOST: "localhost", PGPORT: String(DATABASE_PORT), PGDATABASE: "production" }), /only the local Phase 1A test database/);
 });
 
 test("CRUD validation preserves omitted and explicit null source fields", () => {

@@ -40,9 +40,11 @@ async function listAdminProducts(db, input) {
 }
 
 async function getAdminProduct(db, id) {
-  const result = await db.query(`SELECT source_snapshot, status, catalog_position, created_at, updated_at
-    FROM products WHERE id = $1`, [id]);
-  return result.rows[0] ? mapAdminProduct(result.rows[0]) : null;
+  const result = await db.query(`SELECT p.source_snapshot, p.status, p.catalog_position, p.created_at, p.updated_at,
+    COALESCE((SELECT jsonb_agg(jsonb_build_object('id', c.id::text, 'name', c.name, 'value', c.value) ORDER BY c.position)
+      FROM product_colors c WHERE c.product_id=p.id), '[]'::jsonb) AS color_records
+    FROM products p WHERE p.id = $1`, [id]);
+  return result.rows[0] ? { ...mapAdminProduct(result.rows[0]), colorRecords: result.rows[0].color_records ?? [] } : null;
 }
 
 async function updateProductStatus(db, id, input) {

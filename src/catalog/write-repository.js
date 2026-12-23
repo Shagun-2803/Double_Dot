@@ -1,6 +1,7 @@
 const { mapProduct } = require('./mapping');
 const { validatePatch } = require('./service');
 const { validateProduct, catalogOrderSchema } = require('./schema');
+const { editColors, checkLegacyColors } = require('./color-repository');
 
 const POSTGRES_INTEGER_MAX = 2147483647;
 const lockCatalog = tx => tx.query('LOCK TABLE products IN SHARE ROW EXCLUSIVE MODE');
@@ -85,19 +86,25 @@ async function validateRecommendations(tx, id, recommendations) {
 async function updateProduct(db, id, product) {
   return transaction(db, async tx => {
     await tx.query('LOCK TABLE products IN ROW EXCLUSIVE MODE');
-    const old = await tx.query('SELECT catalog_position FROM products WHERE id=$1 FOR UPDATE',[id]);
+    const old = await tx.query('SELECT catalog_position, source_snapshot FROM products WHERE id=$1 FOR UPDATE',[id]);
     if (!old.rowCount) return null;
+    if (!Object.hasOwn(product, 'colors') && Object.hasOwn(old.rows[0].source_snapshot || {}, 'colors')) {
+      product = { ...product, colors: old.rows[0].source_snapshot.colors };
+    }
     return persistProduct(tx, id, product);
   });
 }
 
 const childCollections = [
-  ['audience', 'product_audiences'], ['colors', 'product_colors'],
+  ['audience', 'product_audiences'],
   ['images', 'product_images'], ['unconfirmedFields', 'product_unconfirmed_fields'],
   ['recommendations', 'product_recommendations']
 ];
 
-async function persistProduct(tx, id, product, collections = null) {
+async function persistProduct(tx, id, product, collections = null, colorsAlreadyEdited = false) {
+  if ((!collections || collections.has('colors')) && !colorsAlreadyEdited) {
+    await checkLegacyColors(tx, id, product.colors);
+  }
   const m = mapProduct(product);
   if (!collections || collections.has('recommendations')) await validateRecommendations(tx, id, m.recommendations);
   const p=m.product;
@@ -129,7 +136,9 @@ async function persistProduct(tx, id, product, collections = null) {
   for (const [key, table] of childCollections) {
     if (!collections || collections.has(key)) await tx.query(`DELETE FROM ${table} WHERE product_id=$1`,[id]);
   }
-  await insertChildren(tx,m,collections);
+  const otherCollections = collections ? new Set([...collections].filter(key => key !== 'colors')) :
+    new Set(['audience', 'images', 'unconfirmedFields', 'recommendations']);
+  await insertChildren(tx,m,otherCollections);
   return product;
 }
 
@@ -139,10 +148,18 @@ async function patchProduct(db, id, input) {
     await tx.query('LOCK TABLE products IN ROW EXCLUSIVE MODE');
     const old = await tx.query('SELECT source_snapshot FROM products WHERE id=$1 FOR UPDATE', [id]);
     if (!old.rowCount) return null;
-    const product = validateProduct({ ...old.rows[0].source_snapshot, ...patch, id });
-    return persistProduct(tx, id, product, new Set(Object.keys(patch)));
+    const { colorEdits, ...fields } = patch;
+    if (colorEdits !== undefined) fields.colors = await editColors(tx, id, colorEdits);
+    const product = validateProduct({ ...old.rows[0].source_snapshot, ...fields, id });
+    return persistProduct(tx, id, product, new Set(Object.keys(fields)), colorEdits !== undefined);
   });
 }
 
 async function deleteProduct(db,id) { return transaction(db,async tx=>{const r=await tx.query('DELETE FROM products WHERE id=$1',[id]);return r.rowCount>0;}); }
-module.exports={transaction,insertProduct,updateProduct,patchProduct,deleteProduct,reorderCatalog,InvalidCatalogOrderError};
+async function deactivateVariant(db, productId, variantId) {
+  if (!/^[1-9][0-9]*$/.test(String(variantId))) throw new TypeError('Invalid variant ID.');
+  const result = await db.query(`UPDATE product_variants SET is_active=false
+    WHERE product_id=$1 AND id=$2 RETURNING id::text AS id, product_id, is_active`, [productId, variantId]);
+  return result.rows[0] ?? null;
+}
+module.exports={transaction,insertProduct,updateProduct,patchProduct,deleteProduct,deactivateVariant,reorderCatalog,InvalidCatalogOrderError};

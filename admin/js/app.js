@@ -335,6 +335,13 @@ function createProductRow(item) {
     actionsCell.appendChild(statusButton);
   }
 
+  if (item.status !== "archived") {
+    const archiveButton = createElement("button", "editor-secondary-button", "Archive");
+    archiveButton.type = "button";
+    archiveButton.addEventListener("click", () => updateProductStatusFromAdmin(product, item.status, "archived"));
+    actionsCell.appendChild(archiveButton);
+  }
+
   actionsCell.append(editButton, deleteButton);
   row.append(
     imageCell,
@@ -387,9 +394,9 @@ async function deleteProductFromAdmin(product) {
     }
   }
 }
-async function updateProductStatusFromAdmin(product, currentStatus) {
-  const nextStatus = currentStatus === "draft" ? "active" : "draft";
-  const action = nextStatus === "active" ? "publish" : "unpublish";
+async function updateProductStatusFromAdmin(product, currentStatus, targetStatus) {
+  const nextStatus = targetStatus ?? (currentStatus === "draft" ? "active" : "draft");
+  const action = nextStatus === "archived" ? "archive" : nextStatus === "active" ? "publish" : "unpublish";
 
   const confirmed = window.confirm(
     `Are you sure you want to ${action} "${product.name}"?`
@@ -400,7 +407,7 @@ async function updateProductStatusFromAdmin(product, currentStatus) {
   const dashboardMessage = document.querySelector("#dashboard-message");
 
   if (dashboardMessage) {
-    dashboardMessage.textContent =
+    dashboardMessage.textContent = nextStatus === "archived" ? "Archiving product..." :
       nextStatus === "active" ? "Publishing product..." : "Unpublishing product...";
     delete dashboardMessage.dataset.state;
   }
@@ -417,7 +424,7 @@ async function updateProductStatusFromAdmin(product, currentStatus) {
 
     if (message) {
       message.textContent =
-        nextStatus === "active"
+        nextStatus === "archived" ? `"${product.name}" was archived.` : nextStatus === "active"
           ? `"${product.name}" was published successfully.`
           : `"${product.name}" was moved back to Draft.`;
 
@@ -872,7 +879,47 @@ function addEditorField(form, {
   return field;
 }
 
-function buildEditorForm(product, mode) {
+function addColorEditor(container, records, form) {
+  const panel = createElement("div", "editor-field");
+  panel.appendChild(createElement("h3", "", "Colors"));
+  const list = createElement("div");
+  const rows = records.map(record => ({ ...record }));
+  let dirty = false;
+  function render() {
+    list.replaceChildren();
+    rows.forEach((record, index) => {
+      const row = createElement("div", "editor-actions");
+      for (const key of ["name", "value"]) {
+        const input = createElement("input");
+        input.placeholder = key === "name" ? "Color name" : "Color value";
+        input.setAttribute("aria-label", input.placeholder);
+        input.value = record[key] ?? "";
+        input.addEventListener("input", () => { record[key] = input.value; dirty = true; });
+        row.appendChild(input);
+      }
+      for (const [label, action] of [
+        ["Up", () => { if (index > 0) [rows[index - 1], rows[index]] = [rows[index], rows[index - 1]]; }],
+        ["Down", () => { if (index + 1 < rows.length) [rows[index + 1], rows[index]] = [rows[index], rows[index + 1]]; }],
+        ["Remove", () => rows.splice(index, 1)]
+      ]) {
+        const button = createElement("button", "editor-secondary-button", label);
+        button.type = "button";
+        button.addEventListener("click", () => { action(); dirty = true; render(); });
+        row.appendChild(button);
+      }
+      list.appendChild(row);
+    });
+  }
+  const add = createElement("button", "editor-secondary-button", "Add color");
+  add.type = "button";
+  add.addEventListener("click", () => { rows.push({ id: null, name: null, value: null }); dirty = true; render(); });
+  panel.append(list, add);
+  container.appendChild(panel);
+  render();
+  form.getColorEdits = () => dirty ? rows.map(({ id, name, value }) => ({ id, name: name ?? null, ...(value == null ? {} : { value }) })) : undefined;
+}
+
+function buildEditorForm(product, mode, colorRecords = []) {
   const form = createElement("form", "editor-form");
   form.id = "product-form";
 
@@ -1015,7 +1062,9 @@ function buildEditorForm(product, mode) {
     help: "One field name per line."
   });
 
-  addEditorField(collectionsGrid, {
+  if (mode === "edit") {
+    addColorEditor(collectionsGrid, colorRecords, form);
+  } else addEditorField(collectionsGrid, {
     key: "colors",
     label: "Colors",
     value: colorLines(product?.colors),
@@ -1145,6 +1194,7 @@ function openProductEditor(productId = null) {
 
 async function loadEditor(productId, editor) {
   let product = null;
+  let colorRecords = [];
 
   if (productId) {
     const message = document.querySelector("#editor-message");
@@ -1160,6 +1210,7 @@ async function loadEditor(productId, editor) {
       }
 
       product = result.product;
+      colorRecords = result.colorRecords ?? [];
     } catch (error) {
       if (error.status === 401 || error.status === 403) {
         showLogin();
@@ -1176,7 +1227,7 @@ async function loadEditor(productId, editor) {
 
   if (!document.querySelector("#product-editor")) return;
 
-  const form = buildEditorForm(product, productId ? "edit" : "create");
+  const form = buildEditorForm(product, productId ? "edit" : "create", colorRecords);
 
   if (productId) {
     const idInput = form.querySelector('[name="id"]');
@@ -1218,6 +1269,8 @@ async function loadEditor(productId, editor) {
       const payload = {};
 
       if (productId) {
+        const colorEdits = form.getColorEdits?.();
+        if (colorEdits !== undefined) payload.colorEdits = colorEdits;
         for (const field of fields) {
           if (field.disabled || field.dataset.dirty !== "true") continue;
 

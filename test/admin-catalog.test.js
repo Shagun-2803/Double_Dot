@@ -42,7 +42,7 @@ test('search, status and pagination use query parameters', async () => {
 test('detail maps administrative metadata and returns null when missing', async () => {
   const db = { async query(_sql, values) { return { rows: values[0] === 'p1' ? [row('active', 1)] : [] }; } };
   assert.deepEqual(await getAdminProduct(db, 'p1'), {
-    product: { id: 'p1' }, status: 'active', catalog_position: 1, created_at: 'created', updated_at: 'updated'
+    product: { id: 'p1' }, status: 'active', catalog_position: 1, created_at: 'created', updated_at: 'updated', colorRecords: []
   });
   assert.equal(await getAdminProduct(db, 'missing'), null);
 });

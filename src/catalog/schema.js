@@ -24,6 +24,16 @@ const nullableText = z.string().nullable().optional();
 const maxPriceRupees = Math.floor(Number.MAX_SAFE_INTEGER / 100);
 const nullablePrice = z.number().int().nonnegative().max(maxPriceRupees).nullable().optional();
 const colorSchema = z.object({ name: z.string().optional(), value: z.string().optional() }).passthrough();
+// PostgreSQL bigint identities travel as strings to avoid numeric precision loss.
+const colorEditSchema = z.object({
+  id: z.string().regex(/^[1-9][0-9]*$/).nullable(),
+  name: z.string().nullable(),
+  value: z.string().optional()
+}).strict();
+const colorEditsSchema = z.array(colorEditSchema).refine(rows => {
+  const ids = rows.map(row => row.id).filter(id => id !== null);
+  return new Set(ids).size === ids.length;
+}, { message: 'Duplicate colour IDs.' });
 const productSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -60,4 +70,4 @@ function validateCatalog(catalog, expectedCount = 19) {
   return validated;
 }
 
-module.exports = { productSchema, statusUpdateSchema, catalogOrderSchema, validateProduct, validateCatalog };
+module.exports = { productSchema, statusUpdateSchema, catalogOrderSchema, colorEditsSchema, validateProduct, validateCatalog };
